@@ -1,0 +1,54 @@
+@namespace Dtoriki.Mud.Authentication.Components
+
+<MudPaper Class="pa-8" Elevation="4" MaxWidth="420px">
+    <EditForm Model="@Model" OnValidSubmit="@SubmitAsync">
+        <DataAnnotationsValidator />
+
+        <MudText Typo="Typo.h5" Class="mb-6">@Title</MudText>
+
+        @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+        {
+            <MudAlert Severity="Severity.Error" Class="mb-4" Dense="true">@ErrorMessage</MudAlert>
+        }
+
+        <MudTextField @bind-Value="Model.UserName"
+                      For="@(() => Model.UserName)"
+                      Label="Имя пользователя или email"
+                      Variant="Variant.Outlined"
+                      Immediate="true"
+                      Disabled="@IsBusy"
+                      Class="mb-4"
+                      UserAttributes="@(new Dictionary<string, object> { ["autocomplete"] = "username" })" />
+
+        <MudTextField @bind-Value="Model.Password"
+                      For="@(() => Model.Password)"
+                      Label="Пароль"
+                      Variant="Variant.Outlined"
+                      InputType="InputType.Password"
+                      Immediate="true"
+                      Disabled="@IsBusy"
+                      Class="mb-2"
+                      UserAttributes="@(new Dictionary<string, object> { ["autocomplete"] = "current-password" })" />
+
+        <MudCheckBox @bind-Value="Model.RememberMe"
+                     Label="Запомнить меня"
+                     Disabled="@IsBusy"
+                     Class="mb-4" />
+
+        <MudButton ButtonType="ButtonType.Submit"
+                   Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   FullWidth="true"
+                   Disabled="@IsBusy">
+            @if (IsBusy)
+            {
+                <MudProgressCircular Class="mr-2" Size="Size.Small" Indeterminate="true" />
+                <MudText>Вход…</MudText>
+            }
+            else
+            {
+                <MudText>Войти</MudText>
+            }
+        </MudButton>
+    </EditForm>
+</MudPaper>

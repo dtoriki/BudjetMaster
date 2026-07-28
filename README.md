@@ -32,10 +32,11 @@
 |------|-----------|
 | Веб-клиент | Blazor WebAssembly (.NET 10) |
 | API | ASP.NET Core 10 |
-| Авторизация | ASP.NET Core Identity + OpenIddict 5.x |
+| Авторизация | ASP.NET Core Identity + OpenIddict 7.x |
+| Интерфейс входа | Blazor Server + MudBlazor 9.x |
 | База данных | PostgreSQL 16 |
 | ORM | Entity Framework Core 10 |
-| Тесты | xUnit, Moq |
+| Тесты | xUnit v3, Moq |
 
 ---
 
@@ -45,15 +46,29 @@
 Dtoriki.BudjetMaster/
 ├── src/
 │   ├── libs/
-│   │   └── Dtoriki.Data.Core/           — базовые EF Core абстракции
+│   │   ├── Dtoriki.Data.Core/                          — базовые EF Core абстракции
+│   │   ├── Dtoriki.Data.Npgsql/                        — настройка EF Core под PostgreSQL
+│   │   ├── Dtoriki.Extensions.Assembly/                — чтение встроенных ресурсов
+│   │   ├── Dtoriki.Hosting/                            — контракты хоста и резолверов миграций
+│   │   ├── Dtoriki.Identity.HostDefault/               — основной и резервный хосты
+│   │   ├── Dtoriki.Identity.Data/                      — сущности и контексты Identity
+│   │   ├── Dtoriki.Identity.Services/                  — регистрация и вход по одноразовому токену
+│   │   ├── Dtoriki.OpenIddict.Data/                    — сущности OpenIddict
+│   │   ├── Dtoriki.Mud.Authentication/                 — форма входа на MudBlazor
+│   │   ├── Dtoriki.BudjetMaster.Identity.Data/         — контекст Identity + OpenIddict
+│   │   └── Dtoriki.BudjetMaster.Identity.Data.Migrations/
 │   └── apps/
-│       ├── Dtoriki.BudjetMaster.Auth/   — сервер авторизации (OpenIddict)
-│       ├── Dtoriki.BudjetMaster.Api/    — REST API
-│       └── Dtoriki.BudjetMaster.Web/    — Blazor WebAssembly клиент
+│       ├── Dtoriki.BudjetMaster.Auth/                  — сервер авторизации (OpenIddict)
+│       ├── Dtoriki.BudjetMaster.Api/                   — REST API (планируется)
+│       └── Dtoriki.BudjetMaster.Web/                   — Blazor WebAssembly (планируется)
 ├── tests/
+├── tools/
+│   ├── MigrationHelp/                                  — утилита создания миграций
+│   ├── MigrationHelp.Design/                           — design-time фабрики контекстов
+│   └── MigrationHelp.Common/
 ├── docs/
-│   └── architecture/
-│       └── auth-server.md
+│   ├── architecture/auth-server.md
+│   └── src/README.md
 ├── Directory.Build.props
 ├── Directory.Packages.props
 ├── Dtoriki.BudjetMaster.slnx
@@ -70,9 +85,37 @@ Dtoriki.BudjetMaster/
 
 ## Запуск
 
-> Инструкция будет дополнена по мере реализации.
-
 Предварительные требования: .NET 10 SDK, PostgreSQL 16.
+
+Сборка решения:
+
+```bash
+dotnet build Dtoriki.BudjetMaster.slnx
+```
+
+Запуск тестов:
+
+```bash
+dotnet test Dtoriki.BudjetMaster.slnx
+```
+
+Создание миграции для контекста Identity:
+
+```bash
+pwsh ./run-migrationhelp.ps1
+```
+
+Утилита предложит выбрать операцию и контекст. Перед генерацией она требует чистого рабочего
+каталога: незафиксированные изменения нужно закоммитить или убрать в стеш.
+
+Запуск сервера авторизации:
+
+```bash
+dotnet run --project src/apps/Dtoriki.BudjetMaster.Auth
+```
+
+В среде разработки миграции применяются автоматически, а клиенты и области регистрируются
+из секции конфигурации `AuthServer`.
 
 ---
 

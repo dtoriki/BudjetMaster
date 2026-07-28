@@ -1,6 +1,6 @@
 # Dtoriki.Data.Core
 
-**Платформа:** .NET 10 · [EntityFrameworkCore](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore) · [EntityFrameworkCore.Relational](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Relational) · [Microsoft.Extensions.DependencyInjection.Abstractions](https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.Abstractions) · [Microsoft.Extensions.Configuration](https://www.nuget.org/packages/Microsoft.Extensions.Configuration)
+**Платформа:** .NET 10 · [EntityFrameworkCore](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore) · [EntityFrameworkCore.Relational](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Relational) · [Microsoft.Extensions.Configuration](https://www.nuget.org/packages/Microsoft.Extensions.Configuration)
 
 [← Свод кодовой базы](../../docs/src/README.md)
 

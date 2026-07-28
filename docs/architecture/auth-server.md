@@ -1,6 +1,6 @@
 # Архитектура сервера авторизации — Dtoriki.BudjetMaster
 
-**Платформа:** .NET 10 · ASP.NET Core Identity · OpenIddict · PostgreSQL
+**Платформа:** .NET 10 · ASP.NET Core Identity · OpenIddict 7.x · PostgreSQL
 
 [← Назад к README](../../README.md)
 
@@ -33,7 +33,7 @@
 Цели auth-сервера:
 
 - Единая точка выдачи токенов для всех клиентов (Blazor WASM, CLI, в будущем MAUI).
-- Поддержка стандартных протоколов OAuth 2.0 + OpenID Connect.
+- Поддержка стандартных протоколов OAuth 2.0 + OpenID Connect поверх HTTP.
 - Управление пользователями через ASP.NET Core Identity.
 - Масштабируемость: добавление нового клиента — только регистрация нового `client_id`.
 
@@ -46,9 +46,10 @@
 | Веб-клиент | Blazor WebAssembly (.NET 10) | Основной клиент |
 | Фреймворк auth-сервера | ASP.NET Core 10 | Хост сервера авторизации |
 | Управление пользователями | ASP.NET Core Identity | Хранение, хэши паролей, роли |
-| OAuth 2.0 / OIDC сервер | OpenIddict 5.x | Выдача и валидация токенов |
+| OAuth 2.0 / OIDC сервер | OpenIddict 7.x | Выдача и валидация токенов |
 | OIDC-клиент (WASM) | `Microsoft.AspNetCore.Components.WebAssembly.Authentication` | PKCE, хранение токенов |
 | Хранилище | PostgreSQL + EF Core 10 | Пользователи, приложения, токены |
+| Интерфейс входа | Blazor Server + MudBlazor 9.x | Форма входа сервера авторизации |
 | Токены | JWT (access) + opaque (refresh) | Стандартные форматы |
 
 ---
@@ -251,56 +252,139 @@ stateDiagram-v2
 
 ```
 src/
+├── libs/
+│   ├── Dtoriki.Data.Core/                              ← базовые абстракции EF Core
+│   ├── Dtoriki.Data.Npgsql/                            ← настройка EF Core под PostgreSQL
+│   ├── Dtoriki.Extensions.Assembly/                    ← чтение встроенных ресурсов сборки
+│   ├── Dtoriki.Hosting/                                ← контракты хост-билдера, раннера и резолверов
+│   ├── Dtoriki.Identity.HostDefault/                   ← основной и резервный хосты
+│   ├── Dtoriki.Identity.Data/                          ← generic-слой Identity
+│   ├── Dtoriki.Identity.Services/                      ← регистрация и вход по одноразовому токену
+│   ├── Dtoriki.OpenIddict.Data/                        ← сущности OpenIddict (snake_case, аудит)
+│   ├── Dtoriki.Mud.Authentication/                     ← форма входа на MudBlazor
+│   ├── Dtoriki.BudjetMaster.Identity.Data/             ← контекст Identity + OpenIddict
+│   └── Dtoriki.BudjetMaster.Identity.Data.Migrations/  ← миграции контекста
+│
 └── apps/
-    ├── Dtoriki.BudjetMaster.Auth/          ← Auth Server (отдельное приложение)
-    │   ├── Controllers/
-    │   │   └── AuthorizationController.cs  ← обработка /connect/* эндпоинтов
-    │   ├── Data/
-    │   │   └── AuthDbContext.cs            ← Identity + OpenIddict таблицы
-    │   ├── Models/
-    │   │   └── ApplicationUser.cs          ← расширение IdentityUser
-    │   ├── Seed/
-    │   │   └── ClientSeeder.cs             ← регистрация клиентских приложений
-    │   ├── appsettings.json
-    │   └── Program.cs
-    │
-    ├── Dtoriki.BudjetMaster.Api/           ← Resource API (отдельное приложение)
-    │   ├── Program.cs                      ← AddAuthentication().AddJwtBearer(...)
-    │   └── ...
-    │
-    └── Dtoriki.BudjetMaster.Web/           ← Blazor WebAssembly (основной клиент)
-        ├── Pages/
-        ├── Shared/
-        ├── wwwroot/
-        ├── Program.cs                      ← AddOidcAuthentication(...)
-        └── ...
+    └── Dtoriki.BudjetMaster.Auth/                      ← Auth Server
+        ├── Program.cs                                  ← точка входа: хост-билдер и хост-раннер
+        ├── AppStartup.cs                               ← регистрация служб и конвейер запросов
+        ├── SchemaMigrationResolver.cs                  ← применение миграций схемы
+        ├── DataFixMigrationResolver.cs                 ← регистрация клиентов и областей
+        ├── Controllers/AuthorizationController.cs      ← эндпоинты /connect/*
+        ├── Pages/Login.razor                           ← форма входа на MudBlazor
+        ├── appsettings.json                            ← общая часть конфигурации
+        ├── appsettings.Development.json                ← локальная база и подробная диагностика
+        ├── appsettings.Staging.json                    ← стенд
+        └── appsettings.Production.json                 ← рабочая среда
+```
+
+### Запуск и конфигурация
+
+Файлы `appsettings*.json` встроены в сборку как ресурсы и читаются потоком, поэтому набор
+настроек не зависит от рабочего каталога процесса. Источники применяются в порядке возрастания
+приоритета: общий файл, файл окружения, переменные окружения, аргументы командной строки.
+
+Общий файл содержит только значения, одинаковые во всех средах: размеры пула, таймауты,
+время жизни токенов. Хосты, учётные данные и адреса перенаправления заданы в файлах окружений,
+поэтому в рабочей конфигурации нет локальных данных, а в локальной — рабочих.
+
+Построение и запуск хоста разделены. При сбое конфигурации поднимается резервный хост,
+отвечающий кодом 503: балансировщик получает корректный ответ, а причина остаётся в журнале.
+Миграции схемы и регистрация клиентов выполняются до приёма первого запроса.
+
+### Вход пользователя
+
+Форма входа реализована на Blazor Server с MudBlazor. Компонент не выдаёт аутентификационную
+куку напрямую: к моменту его работы заголовки ответа уже отправлены через SignalR-соединение.
+Вместо этого компонент проверяет учётные данные, получает одноразовый токен и выполняет полную
+навигацию браузера на страницу `/account/perform-login`, которая обрабатывает обычный
+HTTP-запрос и обменивает токен на куку.
+
+```mermaid
+sequenceDiagram
+    actor User as Пользователь
+    participant Form as Форма входа (Blazor)
+    participant Cache as Хранилище токенов
+    participant Page as /account/perform-login
+    participant Auth as OpenIddict
+
+    User->>Form: Логин и пароль
+    Form->>Form: Проверка учётных данных в изолированной области служб
+    Form->>Cache: Сохранить одноразовый токен
+    Form-->>User: Полная навигация на /account/perform-login?token=…
+    User->>Page: GET с токеном
+    Page->>Cache: Потребить токен (однократно)
+    Page-->>User: Set-Cookie и редирект на returnUrl
+    User->>Auth: Продолжение потока Authorization Code
 ```
 
 ---
 
 ## Схема базы данных
 
-Auth-сервер использует отдельную PostgreSQL-базу (или отдельную схему `auth`).
+Auth-сервер использует отдельную базу PostgreSQL. Таблицы Identity именуются в стиле
+`lower_snake_case`, поддерживают аудит времени (`created_at_utc`, `last_updated_at_utc`)
+и мягкое удаление (`is_deleted`, `deleted_at_utc`, `recovered_at_utc`).
+
+Уникальность имени пользователя, адреса электронной почты и имени роли обеспечивается
+частичными уникальными индексами с фильтром `not(is_deleted)`: удалённая запись освобождает
+своё имя для повторной регистрации, но остаётся в базе для аудита.
 
 ```mermaid
 erDiagram
-    AspNetUsers {
-        uuid Id PK
-        text UserName
-        text Email
-        text PasswordHash
-        text NormalizedEmail
-        bool EmailConfirmed
+    identity_users {
+        uuid id PK
+        text user_name
+        text normalized_user_name
+        text email
+        text normalized_email
+        text password_hash
+        bool email_confirmed
+        bool is_deleted
     }
 
-    AspNetRoles {
-        uuid Id PK
-        text Name
+    identity_roles {
+        uuid id PK
+        text name
+        text normalized_name
+        bool is_deleted
     }
 
-    AspNetUserRoles {
-        uuid UserId FK
-        uuid RoleId FK
+    identity_user_roles {
+        uuid id PK
+        uuid user_id FK
+        uuid role_id FK
+        bool is_deleted
+    }
+
+    identity_user_claims {
+        int id PK
+        uuid user_id FK
+        text claim_type
+        text claim_value
+    }
+
+    identity_role_claims {
+        int id PK
+        uuid role_id FK
+        text claim_type
+        text claim_value
+    }
+
+    identity_user_logins {
+        uuid id PK
+        uuid user_id FK
+        text login_provider
+        text provider_key
+    }
+
+    identity_user_tokens {
+        uuid id PK
+        uuid user_id FK
+        text login_provider
+        text name
+        text value
     }
 
     OpenIddictApplications {
@@ -310,18 +394,7 @@ erDiagram
         text DisplayName
         text RedirectUris
         text Permissions
-        text Type
-    }
-
-    OpenIddictTokens {
-        uuid Id PK
-        uuid ApplicationId FK
-        uuid AuthorizationId FK
-        uuid SubjectId FK
-        text Type
-        text Status
-        text Payload
-        timestamp ExpirationDate
+        text ClientType
     }
 
     OpenIddictAuthorizations {
@@ -332,17 +405,40 @@ erDiagram
         text Scopes
     }
 
+    OpenIddictTokens {
+        uuid Id PK
+        uuid ApplicationId FK
+        uuid AuthorizationId FK
+        text Subject
+        text Type
+        text Status
+        text Payload
+        timestamptz ExpirationDate
+    }
+
     OpenIddictScopes {
         uuid Id PK
         text Name
         text Resources
     }
 
-    AspNetUsers ||--o{ AspNetUserRoles : "имеет"
-    AspNetRoles ||--o{ AspNetUserRoles : "включает"
+    identity_users ||--o{ identity_user_roles : "состоит в"
+    identity_roles ||--o{ identity_user_roles : "включает"
+    identity_users ||--o{ identity_user_claims : "имеет"
+    identity_roles ||--o{ identity_role_claims : "имеет"
+    identity_users ||--o{ identity_user_logins : "имеет"
+    identity_users ||--o{ identity_user_tokens : "имеет"
     OpenIddictApplications ||--o{ OpenIddictTokens : "выдаёт"
     OpenIddictApplications ||--o{ OpenIddictAuthorizations : "авторизует"
     OpenIddictAuthorizations ||--o{ OpenIddictTokens : "порождает"
+```
+
+Миграции создаются утилитой `MigrationHelp`: она обнаруживает design-time фабрику
+`BudjetMasterIdentityContextFactory` и размещает результат в сборке
+`Dtoriki.BudjetMaster.Identity.Data.Migrations`.
+
+```bash
+pwsh ./run-migrationhelp.ps1
 ```
 
 ---
@@ -406,53 +502,48 @@ builder.Services.AddOidcAuthentication(options =>
 
 ## Конфигурация клиентов
 
-Клиенты регистрируются через `ClientSeeder` при старте auth-сервера.
+Клиенты описываются в конфигурации и регистрируются фоновой службой `OpenIddictSeeder`
+при старте приложения. Регистрация идемпотентна: существующие записи обновляются,
+отсутствующие создаются.
 
-```csharp
-// Blazor WASM — публичный клиент (без secret), Authorization Code + PKCE
-await manager.CreateAsync(new OpenIddictApplicationDescriptor
-{
-    ClientId    = "budjetmaster-web",
-    DisplayName = "BudjetMaster Web",
-    ClientType  = ClientTypes.Public,
-    RedirectUris =
-    {
-        new Uri("https://app.budjetmaster.local/authentication/login-callback"),
-        new Uri("https://localhost:5001/authentication/login-callback"), // локальная отладка
-    },
-    PostLogoutRedirectUris =
-    {
-        new Uri("https://app.budjetmaster.local/authentication/logout-callback"),
-    },
-    Permissions =
-    {
-        Permissions.Endpoints.Authorization,
-        Permissions.Endpoints.Token,
-        Permissions.GrantTypes.AuthorizationCode,
-        Permissions.GrantTypes.RefreshToken,
-        Permissions.ResponseTypes.Code,
-        Permissions.Scopes.OpenId,
-        Permissions.Scopes.Profile,
-        Permissions.Prefixes.Scope + "api",
-    },
-    Requirements = { Requirements.Features.ProofKeyForCodeExchange },
-}, cancellationToken);
+Клиент считается публичным, если у него не задан `ClientSecret`. Для публичного клиента
+автоматически включаются поток Authorization Code, обновление токена и обязательный PKCE.
+Для конфиденциального клиента включается только поток Client Credentials.
 
-// Машинный клиент (CLI / фоновые задачи) — Client Credentials
-await manager.CreateAsync(new OpenIddictApplicationDescriptor
+```json
 {
-    ClientId     = "budjetmaster-cli",
-    ClientSecret = "<generated-secret>",
-    DisplayName  = "BudjetMaster CLI",
-    ClientType   = ClientTypes.Confidential,
-    Permissions  =
-    {
-        Permissions.Endpoints.Token,
-        Permissions.GrantTypes.ClientCredentials,
-        Permissions.Prefixes.Scope + "api",
-    },
-}, cancellationToken);
+  "AuthServer": {
+    "Issuer": "https://auth.budjetmaster.local",
+    "ApiResources": [ "budjetmaster-api" ],
+    "AccessTokenLifetime": "01:00:00",
+    "RefreshTokenLifetime": "30.00:00:00",
+    "Clients": [
+      {
+        "ClientId": "budjetmaster-web",
+        "DisplayName": "BudjetMaster Web",
+        "RedirectUris": [
+          "https://app.budjetmaster.local/authentication/login-callback",
+          "https://localhost:5001/authentication/login-callback"
+        ],
+        "PostLogoutRedirectUris": [
+          "https://app.budjetmaster.local/authentication/logout-callback"
+        ],
+        "Scopes": [ "api" ]
+      },
+      {
+        "ClientId": "budjetmaster-cli",
+        "DisplayName": "BudjetMaster CLI",
+        "ClientSecret": "<из пользовательских секретов или переменных окружения>",
+        "Scopes": [ "api" ]
+      }
+    ]
+  }
+}
 ```
+
+> Секрет конфиденциального клиента не должен храниться в `appsettings.json`.
+> Используйте пользовательские секреты (`dotnet user-secrets`), переменные окружения
+> или внешнее хранилище секретов.
 
 ---
 
@@ -461,14 +552,18 @@ await manager.CreateAsync(new OpenIddictApplicationDescriptor
 | Область | Ограничение |
 |---------|------------|
 | Implicit flow | Не используется — устарел в OAuth 2.1 |
-| `client_secret` у Blazor WASM | Отсутствует — браузер не может безопасно хранить секрет |
+| `client_secret` у Blazor WASM | Отсутствует — браузер не может безопасно хранить секрет; PKCE обязателен |
 | Хранение токенов | Управляется фреймворком в памяти браузера — не использовать `localStorage` напрямую (XSS) |
 | Обновление страницы | Токены не переживают перезагрузку — пользователь повторно аутентифицируется (можно смягчить через silent refresh) |
 | Несколько устройств / вкладок | Каждая сессия получает свой `refresh_token`; отзыв одного не влияет на остальные |
-| 2FA | Не реализовано в первой фазе; `SignInManager` поддерживает расширение |
-| Внешние провайдеры (Google, Apple) | Не реализовано; OpenIddict поддерживает через `AddGoogle()` / `AddApple()` |
+| Шифрование access-токена | Отключено: ресурсный сервер валидирует подпись локально по JWKS без обращения к auth-серверу |
+| Сертификаты | В среде разработки используются сертификаты разработки OpenIddict; для рабочей среды требуется настроить загрузку из защищённого хранилища |
+| Применение миграций при старте | Выполняется только в среде разработки; в рабочей среде схема накатывается отдельным шагом развёртывания |
+| 2FA | Ввод второго фактора не реализован; пользователю с включённым 2FA вход отклоняется |
+| Внешние провайдеры (Google, Apple) | Не реализовано |
 | MAUI | Будущее; потребует регистрации отдельного `client_id` с redirect URI `budjetmaster://callback` |
-| Отдельная БД | Auth-сервер использует отдельную базу (или схему `auth`) — не смешивать с бизнес-данными |
+| Отдельная БД | Auth-сервер использует отдельную базу — не смешивать с бизнес-данными |
+| gRPC | Не применяется для выдачи токенов: OAuth 2.0 / OIDC — протокол поверх HTTP, а поток Authorization Code требует редиректов браузера |
 
 ---
 

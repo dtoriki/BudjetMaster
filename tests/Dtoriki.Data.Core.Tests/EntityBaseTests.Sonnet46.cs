@@ -30,7 +30,7 @@ public partial class EntityBaseTests
      * Этот тест проверяет, что после создания сущности
      * CreatedAtUtc имеет Kind == Utc, а не Kind == Unspecified.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void Constructor_SetsCreatedAtUtcKindToUtc()
     {
         // Arrange & Act
@@ -44,7 +44,7 @@ public partial class EntityBaseTests
      * Этот тест проверяет, что после создания сущности
      * LastUpdatedAtUtc имеет Kind == Utc.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void Constructor_SetsLastUpdatedAtUtcKindToUtc()
     {
         // Arrange & Act
@@ -58,7 +58,7 @@ public partial class EntityBaseTests
      * Этот тест проверяет, что SetCreated корректно устанавливает
      * CreatedAtUtc при допустимом UTC-значении.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void SetCreated_SetsCreatedAtUtc_WhenValueIsUtc()
     {
         // Arrange
@@ -76,7 +76,7 @@ public partial class EntityBaseTests
      * Этот тест проверяет, что SetCreated выбрасывает ArgumentException,
      * если переданное значение не является UTC.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void SetCreated_ThrowsArgumentException_WhenValueIsNotUtc()
     {
         // Arrange
@@ -93,7 +93,7 @@ public partial class EntityBaseTests
      * Для воспроизведения устанавливаем _lastUpdatedAtTicks напрямую
      * и помечаем инфраструктурный flush завершённым, чтобы он не сбросил значение.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void SetCreated_ThrowsArgumentOutOfRangeException_WhenValueIsAfterLastUpdated()
     {
         // Arrange
@@ -111,7 +111,7 @@ public partial class EntityBaseTests
      * Этот тест проверяет, что Touch обновляет LastUpdatedAtUtc
      * до значения, не меньшего предыдущего (монотонность).
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void Touch_UpdatesLastUpdatedAtUtc_ToCurrentOrLater()
     {
         // Arrange
@@ -131,7 +131,7 @@ public partial class EntityBaseTests
      * Этот тест проверяет, что повторный вызов Touch не уменьшает LastUpdatedAtUtc
      * (монотонность).
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void Touch_IsMonotone_DoesNotDecreaseLastUpdatedAtUtc()
     {
         // Arrange
@@ -152,7 +152,7 @@ public partial class EntityBaseTests
      * Этот тест проверяет, что сеттер LastUpdatedAtUtc выбрасывает ArgumentException
      * при значении не в формате UTC.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void LastUpdatedAtUtcSetter_ThrowsArgumentException_WhenValueIsNotUtc()
     {
         // Arrange
@@ -167,7 +167,7 @@ public partial class EntityBaseTests
      * Этот тест проверяет, что сеттер LastUpdatedAtUtc выбрасывает ArgumentOutOfRangeException,
      * если значение раньше CreatedAtUtc.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void LastUpdatedAtUtcSetter_ThrowsArgumentOutOfRangeException_WhenValueIsBeforeCreatedAt()
     {
         // Arrange
@@ -184,7 +184,7 @@ public partial class EntityBaseTests
      * Этот тест проверяет, что SetLastUpdatedAtUtcUnsafe допускает
      * понижение метки (не монотонно), если значение не раньше CreatedAtUtc.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void SetLastUpdatedAtUtcUnsafe_AllowsLowerValue_WhenNotBeforeCreatedAt()
     {
         // Arrange
@@ -206,7 +206,7 @@ public partial class EntityBaseTests
      * Этот тест проверяет, что SetLastUpdatedAtUtcUnsafe выбрасывает ArgumentOutOfRangeException,
      * если переданное значение раньше CreatedAtUtc.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void SetLastUpdatedAtUtcUnsafe_ThrowsArgumentOutOfRangeException_WhenValueBeforeCreatedAt()
     {
         // Arrange
@@ -225,7 +225,7 @@ public partial class EntityBaseTests
      * и _lastUpdatedAtInfrastructure в рабочие поля.
      * Значения устанавливаются до первого обращения к свойству, имитируя загрузку из EF.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void FlushInfrastructure_TransfersCreatedAtUtc_FromInfrastructureField()
     {
         // Arrange
@@ -244,7 +244,7 @@ public partial class EntityBaseTests
      * Этот тест проверяет, что при первом обращении к LastUpdatedAtUtc
      * ленивый перенос корректно копирует _lastUpdatedAtInfrastructure в _lastUpdatedAtTicks.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void FlushInfrastructure_TransfersLastUpdatedAtUtc_FromInfrastructureField()
     {
         // Arrange
@@ -265,7 +265,7 @@ public partial class EntityBaseTests
     /*
      * Этот тест проверяет, что сущность корректно хранит Id.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void Id_CanBeSetAndRead()
     {
         // Arrange

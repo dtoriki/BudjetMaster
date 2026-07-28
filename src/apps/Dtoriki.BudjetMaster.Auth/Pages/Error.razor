@@ -1,0 +1,11 @@
+@page "/error"
+@namespace Dtoriki.BudjetMaster.Auth.Pages
+@using Microsoft.AspNetCore.Authorization
+@attribute [AllowAnonymous]
+
+<PageTitle>Ошибка — BudjetMaster</PageTitle>
+
+<MudPaper Class="pa-8" Elevation="4">
+    <MudText Typo="Typo.h5" Class="mb-4">Произошла ошибка</MudText>
+    <MudText>Повторите попытку позже или обратитесь к администратору.</MudText>
+</MudPaper>

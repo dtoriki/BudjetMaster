@@ -185,16 +185,38 @@ internal class Program
     private static string? FindProjectByAssemblyName(string root, string assemblyName)
     {
         string[] projects = Directory.GetFiles(root, "*.csproj", SearchOption.AllDirectories);
-        foreach (string proj in projects)
+
+        // Точное совпадение имени проекта имеет приоритет: при нескольких контекстах
+        // подстрочный поиск может вернуть посторонний проект (например, тестовый).
+        string? exact = projects.FirstOrDefault(
+            proj => Path.GetFileNameWithoutExtension(proj).Equals(assemblyName, StringComparison.OrdinalIgnoreCase));
+
+        if (exact != null)
         {
-            string projName = Path.GetFileNameWithoutExtension(proj);
-            if (projName.Equals(assemblyName, StringComparison.OrdinalIgnoreCase) || projName.Contains(assemblyName, StringComparison.OrdinalIgnoreCase))
-            {
-                return proj;
-            }
+            return exact;
         }
 
-        return null;
+        string[] partial = projects
+            .Where(proj => Path.GetFileNameWithoutExtension(proj).Contains(assemblyName, StringComparison.OrdinalIgnoreCase))
+            .ToArray();
+
+        if (partial.Length == 1)
+        {
+            return partial[0];
+        }
+
+        if (partial.Length == 0)
+        {
+            return null;
+        }
+
+        string[] choiceItems = partial.Select(Path.GetFileName).Where(s => s != null).Select(s => s!).ToArray();
+        string pick = AnsiConsole.Prompt(
+            new SelectionPrompt<string>()
+                .Title($"Найдено несколько проектов для сборки миграций '{assemblyName}'. Выберите нужный:")
+                .AddChoices(choiceItems));
+
+        return partial.First(proj => Path.GetFileName(proj) == pick);
     }
 
     private static async Task CreateSnapshotInteractive()
@@ -372,33 +394,45 @@ internal class Program
             switchedToMaster = true;
         }
 
+        // SnapshotOnly нужен только когда мы переключились на master (чтобы зафиксировать его
+        // состояние без изменений ветки) или убрали изменения в stash (чтобы снапшот не включал
+        // незакоммиченные правки модели). Если мы уже на master и stash пуст — создание SnapshotOnly
+        // из той же самой модели приведёт к тому, что EF не найдёт разницы и создаст пустую миграцию.
+        bool needsSnapshot = switchedToMaster || !string.IsNullOrEmpty(stashName);
         bool snapshotReady = false;
 
         try
         {
-            string snapshotMigrationName = $"SnapshotOnly_{DateTime.UtcNow:yyyyMMddHHmmss}";
-
-            MigrationSnapshotHelper.RemoveExistingModelSnapshots(projectDir);
-            MigrationSnapshotHelper.RemoveExistingSnapshotMigrations(projectDir);
-
-            string[] snapshotArgs = ["ef", "migrations", "add", snapshotMigrationName, "--context", contextType.FullName!, "--project", projectPath, "--startup-project", startupProjectPath ?? "MigrationHelp.Design"];
-            int snapshotExitCode = await RunDotnetCommand(snapshotArgs, projectDir);
-
-            if (snapshotExitCode != 0)
+            if (needsSnapshot)
             {
-                AnsiConsole.MarkupLineInterpolated($"[red]Не удалось создать снепшот (код {snapshotExitCode}). Миграция не будет создана.[/]");
-                return;
-            }
+                string snapshotMigrationName = $"SnapshotOnly_{DateTime.UtcNow:yyyyMMddHHmmss}";
 
-            try
-            {
-                MigrationSnapshotHelper.CleanupMigrationToSnapshot(projectDir, snapshotMigrationName);
+                MigrationSnapshotHelper.RemoveExistingModelSnapshots(projectDir);
                 MigrationSnapshotHelper.RemoveExistingSnapshotMigrations(projectDir);
-                snapshotReady = true;
+
+                string[] snapshotArgs = ["ef", "migrations", "add", snapshotMigrationName, "--context", contextType.FullName!, "--project", projectPath, "--startup-project", startupProjectPath ?? "MigrationHelp.Design"];
+                int snapshotExitCode = await RunDotnetCommand(snapshotArgs, projectDir);
+
+                if (snapshotExitCode != 0)
+                {
+                    AnsiConsole.MarkupLineInterpolated($"[red]Не удалось создать снепшот (код {snapshotExitCode}). Миграция не будет создана.[/]");
+                    return;
+                }
+
+                try
+                {
+                    MigrationSnapshotHelper.CleanupMigrationToSnapshot(projectDir, snapshotMigrationName);
+                    MigrationSnapshotHelper.RemoveExistingSnapshotMigrations(projectDir);
+                    snapshotReady = true;
+                }
+                catch (Exception ex)
+                {
+                    AnsiConsole.MarkupLineInterpolated($"[red]Не удалось преобразовать миграцию в снепшот: {ex.Message}[/]");
+                }
             }
-            catch (Exception ex)
+            else
             {
-                AnsiConsole.MarkupLineInterpolated($"[red]Не удалось преобразовать миграцию в снепшот: {ex.Message}[/]");
+                snapshotReady = true;
             }
         }
         finally

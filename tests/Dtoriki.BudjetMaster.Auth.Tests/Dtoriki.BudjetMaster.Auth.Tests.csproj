@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\apps\Dtoriki.BudjetMaster.Auth\Dtoriki.BudjetMaster.Auth.csproj" />
+  </ItemGroup>
+
+</Project>

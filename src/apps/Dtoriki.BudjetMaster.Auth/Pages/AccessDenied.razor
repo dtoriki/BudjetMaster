@@ -1,0 +1,11 @@
+@page "/access-denied"
+@namespace Dtoriki.BudjetMaster.Auth.Pages
+@using Microsoft.AspNetCore.Authorization
+@attribute [AllowAnonymous]
+
+<PageTitle>Доступ запрещён — BudjetMaster</PageTitle>
+
+<MudPaper Class="pa-8" Elevation="4">
+    <MudText Typo="Typo.h5" Class="mb-4">Доступ запрещён</MudText>
+    <MudText>У вашей учётной записи нет прав на выполнение этого действия.</MudText>
+</MudPaper>

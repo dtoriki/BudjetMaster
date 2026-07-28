@@ -13,17 +13,38 @@
     <File Path="CLAUDE.md" />
     <File Path="Directory.Build.props" />
     <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
     <File Path="LICENSE" />
     <File Path="README.md" />
   </Folder>
   <Folder Name="/src/" />
+  <Folder Name="/src/apps/">
+    <Project Path="src/apps/Dtoriki.BudjetMaster.AppHost/Dtoriki.BudjetMaster.AppHost.csproj" />
+    <Project Path="src/apps/Dtoriki.BudjetMaster.Auth/Dtoriki.BudjetMaster.Auth.csproj" />
+  </Folder>
   <Folder Name="/src/libs/">
+    <Project Path="src/libs/Dtoriki.BudjetMaster.ServiceDefaults/Dtoriki.BudjetMaster.ServiceDefaults.csproj" />
+    <Project Path="src/libs/Dtoriki.BudjetMaster.Identity.Data/Dtoriki.BudjetMaster.Identity.Data.csproj" />
+    <Project Path="src/libs/Dtoriki.BudjetMaster.Identity.Data.Migrations/Dtoriki.BudjetMaster.Identity.Data.Migrations.csproj" />
     <Project Path="src/libs/Dtoriki.Data.Core/Dtoriki.Data.Core.csproj" />
+    <Project Path="src/libs/Dtoriki.Extensions.Assembly/Dtoriki.Extensions.Assembly.csproj" />
+    <Project Path="src/libs/Dtoriki.Hosting/Dtoriki.Hosting.csproj" />
+    <Project Path="src/libs/Dtoriki.Identity.HostDefault/Dtoriki.Identity.HostDefault.csproj" />
+    <Project Path="src/libs/Dtoriki.OpenIddict.Data/Dtoriki.OpenIddict.Data.csproj" />
+    <Project Path="src/libs/Dtoriki.Data.Npgsql/Dtoriki.Data.Npgsql.csproj" />
+    <Project Path="src/libs/Dtoriki.Identity.Data/Dtoriki.Identity.Data.csproj" />
+    <Project Path="src/libs/Dtoriki.Identity.Services/Dtoriki.Identity.Services.csproj" />
+    <Project Path="src/libs/Dtoriki.Mud.Authentication/Dtoriki.Mud.Authentication.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Dtoriki.BudjetMaster.Auth.Tests/Dtoriki.BudjetMaster.Auth.Tests.csproj" />
     <Project Path="tests/Dtoriki.Data.Core.Tests/Dtoriki.Data.Core.Tests.csproj" />
+    <Project Path="tests/Dtoriki.Identity.Data.Tests/Dtoriki.Identity.Data.Tests.csproj" />
+    <Project Path="tests/Dtoriki.Identity.Services.Tests/Dtoriki.Identity.Services.Tests.csproj" />
   </Folder>
   <Folder Name="/tests/items/">
+    <File Path="tests/Shared/TestTimeouts.cs" />
+    <File Path="tests/xunit.runner.json" />
     <File Path="tests/Directory.Build.props" />
   </Folder>
   <Folder Name="/tools/">

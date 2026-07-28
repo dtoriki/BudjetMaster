@@ -43,7 +43,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что после создания сущности
      * IsDeleted равен false.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void Constructor_SetsIsDeleted_ToFalse()
     {
         // Arrange & Act
@@ -57,7 +57,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что после создания сущности
      * DeletedAtUtc равен null.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void Constructor_SetsDeletedAtUtc_ToNull()
     {
         // Arrange & Act
@@ -71,7 +71,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что после создания сущности
      * RecoveredAtUtc равен null.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void Constructor_SetsRecoveredAtUtc_ToNull()
     {
         // Arrange & Act
@@ -85,7 +85,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что установка IsDeleted = true
      * переводит сущность в удалённое состояние.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void IsDeletedSetter_SetToTrue_SetsIsDeletedToTrue()
     {
         // Arrange
@@ -102,7 +102,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что после soft-delete
      * DeletedAtUtc имеет значение в UTC.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void IsDeletedSetter_SetToTrue_SetsDeletedAtUtcToUtcNow()
     {
         // Arrange
@@ -122,7 +122,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что после soft-delete
      * RecoveredAtUtc равен null.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void IsDeletedSetter_SetToTrue_ClearsRecoveredAtUtc()
     {
         // Arrange
@@ -141,7 +141,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что восстановление (IsDeleted = false)
      * переводит сущность в активное состояние.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void IsDeletedSetter_SetToFalse_AfterDelete_SetsIsDeletedToFalse()
     {
         // Arrange
@@ -159,7 +159,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что после восстановления
      * RecoveredAtUtc имеет значение в UTC.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void IsDeletedSetter_SetToFalse_AfterDelete_SetsRecoveredAtUtcToUtcNow()
     {
         // Arrange
@@ -180,7 +180,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что после восстановления
      * DeletedAtUtc равен null.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void IsDeletedSetter_SetToFalse_AfterDelete_ClearsDeletedAtUtc()
     {
         // Arrange
@@ -198,7 +198,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что повторная установка IsDeleted = true
      * не изменяет DeletedAtUtc (идемпотентность).
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void IsDeletedSetter_SetToTrue_Twice_IsIdempotent()
     {
         // Arrange
@@ -217,7 +217,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что повторная установка IsDeleted = false
      * для активной сущности не изменяет RecoveredAtUtc (идемпотентность).
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void IsDeletedSetter_SetToFalse_WhenAlreadyActive_IsIdempotent()
     {
         // Arrange
@@ -235,7 +235,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что сеттер DeletedAtUtc выбрасывает InvalidOperationException,
      * если пытается установить null при IsDeleted == true.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void DeletedAtUtcSetter_ThrowsInvalidOperationException_WhenNullAndIsDeletedTrue()
     {
         // Arrange
@@ -250,7 +250,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что сеттер DeletedAtUtc выбрасывает InvalidOperationException,
      * если пытается установить значение при IsDeleted == false.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void DeletedAtUtcSetter_ThrowsInvalidOperationException_WhenValueAndIsDeletedFalse()
     {
         // Arrange
@@ -265,7 +265,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что сеттер DeletedAtUtc выбрасывает InvalidOperationException,
      * если значение не в формате UTC.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void DeletedAtUtcSetter_ThrowsInvalidOperationException_WhenValueIsNotUtc()
     {
         // Arrange
@@ -280,7 +280,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что сеттер DeletedAtUtc выбрасывает InvalidOperationException,
      * если значение раньше CreatedAtUtc.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void DeletedAtUtcSetter_ThrowsInvalidOperationException_WhenValueBeforeCreatedAt()
     {
         // Arrange
@@ -297,7 +297,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что сеттер RecoveredAtUtc выбрасывает InvalidOperationException,
      * если значение раньше DeletedAtUtc.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void RecoveredAtUtcSetter_ThrowsInvalidOperationException_WhenValueBeforeDeletedAt()
     {
         // Arrange
@@ -315,7 +315,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что сеттер RecoveredAtUtc выбрасывает InvalidOperationException,
      * если значение не в формате UTC.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void RecoveredAtUtcSetter_ThrowsInvalidOperationException_WhenValueIsNotUtc()
     {
         // Arrange
@@ -329,7 +329,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что установка null в RecoveredAtUtc разрешена
      * и не выбрасывает исключений.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void RecoveredAtUtcSetter_AllowsNull()
     {
         // Arrange
@@ -344,7 +344,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что _isDeletedInfrastructure = true
      * при ленивом переносе устанавливает IsDeleted = true без изменения временных меток.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void FlushInfrastructure_SetsIsDeleted_FromIsDeletedInfrastructure_WhenTrue()
     {
         // Arrange
@@ -362,7 +362,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что _isDeletedInfrastructure = false
      * при ленивом переносе оставляет IsDeleted = false.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void FlushInfrastructure_SetsIsDeleted_FromIsDeletedInfrastructure_WhenFalse()
     {
         // Arrange
@@ -380,7 +380,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что Touch обновляет LastUpdatedAtUtc
      * после выполнения soft-delete.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void SoftDelete_UpdatesLastUpdatedAtUtc()
     {
         // Arrange
@@ -398,7 +398,7 @@ public partial class SoftDeletableEntityBaseTests
      * Этот тест проверяет, что Recover обновляет LastUpdatedAtUtc
      * после восстановления.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void Recover_UpdatesLastUpdatedAtUtc()
     {
         // Arrange

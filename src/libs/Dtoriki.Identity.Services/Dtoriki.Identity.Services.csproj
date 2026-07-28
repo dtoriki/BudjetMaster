@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    SignInManager объявлен в сборке Microsoft.AspNetCore.Identity, входящей в общую среду
+    ASP.NET Core. Пакет Microsoft.AspNetCore.Identity.EntityFrameworkCore приносит только
+    хранилища, поэтому ссылка на общую среду обязательна.
+  -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Dtoriki.Identity.Data\Dtoriki.Identity.Data.csproj" />
+  </ItemGroup>
+
+</Project>

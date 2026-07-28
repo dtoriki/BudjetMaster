@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Библиотека настраивает веб-хост, поэтому нуждается в ссылке на общую среду ASP.NET Core. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Dtoriki.Extensions.Assembly\Dtoriki.Extensions.Assembly.csproj" />
+    <ProjectReference Include="..\Dtoriki.Hosting\Dtoriki.Hosting.csproj" />
+  </ItemGroup>
+
+</Project>

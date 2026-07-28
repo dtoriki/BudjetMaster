@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <UserSecretsId>dtoriki-budjetmaster-auth</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="MudBlazor" />
+    <PackageReference Include="OpenIddict.AspNetCore" />
+    <PackageReference Include="OpenIddict.EntityFrameworkCore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\libs\Dtoriki.BudjetMaster.ServiceDefaults\Dtoriki.BudjetMaster.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\..\libs\Dtoriki.BudjetMaster.Identity.Data\Dtoriki.BudjetMaster.Identity.Data.csproj" />
+    <ProjectReference Include="..\..\libs\Dtoriki.BudjetMaster.Identity.Data.Migrations\Dtoriki.BudjetMaster.Identity.Data.Migrations.csproj" />
+    <ProjectReference Include="..\..\libs\Dtoriki.Hosting\Dtoriki.Hosting.csproj" />
+    <ProjectReference Include="..\..\libs\Dtoriki.Identity.HostDefault\Dtoriki.Identity.HostDefault.csproj" />
+    <ProjectReference Include="..\..\libs\Dtoriki.Identity.Services\Dtoriki.Identity.Services.csproj" />
+    <ProjectReference Include="..\..\libs\Dtoriki.Mud.Authentication\Dtoriki.Mud.Authentication.csproj" />
+  </ItemGroup>
+
+  <!--
+    Конфигурация встраивается в сборку и читается потоком, а не с диска: набор настроек
+    перестаёт зависеть от рабочего каталога процесса и одинаково работает при запуске
+    из среды разработки, из опубликованного каталога и из контейнера.
+  -->
+  <ItemGroup>
+    <Content Remove="appsettings*.json" />
+    <EmbeddedResource Include="appsettings.json" />
+    <EmbeddedResource Include="appsettings.Development.json" />
+    <EmbeddedResource Include="appsettings.Staging.json" />
+    <EmbeddedResource Include="appsettings.Production.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Pages\Account\*.bak" />
+  </ItemGroup>
+
+</Project>

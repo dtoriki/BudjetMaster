@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
@@ -13,10 +13,13 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" PrivateAssets="all" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\MigrationHelp.Common\MigrationHelp.Common.csproj" />
+    <ProjectReference Include="..\..\src\libs\Dtoriki.BudjetMaster.Identity.Data\Dtoriki.BudjetMaster.Identity.Data.csproj" />
+    <ProjectReference Include="..\..\src\libs\Dtoriki.BudjetMaster.Identity.Data.Migrations\Dtoriki.BudjetMaster.Identity.Data.Migrations.csproj" />
   </ItemGroup>
 
 </Project>

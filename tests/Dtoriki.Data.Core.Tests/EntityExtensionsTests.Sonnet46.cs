@@ -59,7 +59,7 @@ public partial class EntityExtensionsTests
     /*
      * Этот тест проверяет, что SoftDelete<TEntity,TKey> устанавливает IsDeleted = true.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void SoftDelete_SetsIsDeletedToTrue()
     {
         // Arrange
@@ -75,7 +75,7 @@ public partial class EntityExtensionsTests
     /*
      * Этот тест проверяет, что SoftDelete<TEntity,TKey> устанавливает DeletedAtUtc в UTC.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void SoftDelete_SetsDeletedAtUtcToUtcNow()
     {
         // Arrange
@@ -94,7 +94,7 @@ public partial class EntityExtensionsTests
     /*
      * Этот тест проверяет, что SoftDelete<TEntity,TKey> сбрасывает RecoveredAtUtc в null.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void SoftDelete_ClearsRecoveredAtUtc()
     {
         // Arrange
@@ -113,7 +113,7 @@ public partial class EntityExtensionsTests
     /*
      * Этот тест проверяет, что Recover<TEntity,TKey> устанавливает IsDeleted = false.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void Recover_SetsIsDeletedToFalse()
     {
         // Arrange
@@ -130,7 +130,7 @@ public partial class EntityExtensionsTests
     /*
      * Этот тест проверяет, что Recover<TEntity,TKey> устанавливает RecoveredAtUtc в UTC.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void Recover_SetsRecoveredAtUtcToUtcNow()
     {
         // Arrange
@@ -150,7 +150,7 @@ public partial class EntityExtensionsTests
     /*
      * Этот тест проверяет, что Recover<TEntity,TKey> сбрасывает DeletedAtUtc в null.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void Recover_ClearsDeletedAtUtc()
     {
         // Arrange
@@ -168,7 +168,7 @@ public partial class EntityExtensionsTests
      * Этот тест проверяет, что SoftDelete идемпотентен:
      * повторный вызов не меняет DeletedAtUtc.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void SoftDelete_IsIdempotent_DoesNotChangeDeletedAtUtcOnSecondCall()
     {
         // Arrange
@@ -187,7 +187,7 @@ public partial class EntityExtensionsTests
      * Этот тест проверяет, что Recover идемпотентен:
      * повторный вызов на активной сущности не меняет RecoveredAtUtc.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void Recover_IsIdempotent_WhenEntityIsAlreadyActive()
     {
         // Arrange
@@ -205,7 +205,7 @@ public partial class EntityExtensionsTests
      * Этот тест проверяет, что Touch<TEntity,TKey> обновляет LastUpdatedAtUtc
      * до значения не раньше момента вызова.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void Touch_UpdatesLastUpdatedAtUtc_ToCurrentOrLater()
     {
         // Arrange
@@ -223,7 +223,7 @@ public partial class EntityExtensionsTests
      * Этот тест проверяет, что Touch<TEntity,TKey> монотонен:
      * повторный вызов не уменьшает LastUpdatedAtUtc.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void Touch_IsMonotone_DoesNotDecreaseLastUpdatedAtUtc()
     {
         // Arrange
@@ -242,7 +242,7 @@ public partial class EntityExtensionsTests
      * Этот тест проверяет, что FlushInfrastructureTimestamps<TEntity,TKey>
      * переносит _createdAtUtcInfrastructure в CreatedAtUtc.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void FlushInfrastructureTimestamps_TransfersCreatedAtUtc()
     {
         // Arrange
@@ -261,7 +261,7 @@ public partial class EntityExtensionsTests
      * Этот тест проверяет, что FlushInfrastructureTimestamps<TEntity,TKey>
      * переносит _lastUpdatedAtInfrastructure в LastUpdatedAtUtc.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void FlushInfrastructureTimestamps_TransfersLastUpdatedAtUtc()
     {
         // Arrange
@@ -282,7 +282,7 @@ public partial class EntityExtensionsTests
      * Этот тест проверяет, что SoftDelete для коллекции (IEnumerable)
      * выбрасывает InvalidOperationException при наличии null-элемента в коллекции.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void SoftDeleteCollection_ThrowsInvalidOperationException_WhenCollectionContainsNull()
     {
         // Arrange
@@ -298,7 +298,7 @@ public partial class EntityExtensionsTests
      * Этот тест проверяет, что SoftDelete для коллекции (IEnumerable)
      * выбрасывает ArgumentNullException при null-коллекции.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void SoftDeleteCollection_ThrowsArgumentNullException_WhenCollectionIsNull()
     {
         // Arrange
@@ -313,7 +313,7 @@ public partial class EntityExtensionsTests
      * Этот тест проверяет, что SoftDelete для коллекции корректно удаляет
      * все элементы списка.
      */
-    [Fact]
+    [Fact(Timeout = TestTimeouts.UNIT)]
     public void SoftDeleteCollection_SoftDeletesAllEntities()
     {
         // Arrange
