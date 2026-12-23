@@ -21,7 +21,7 @@ IResourceBuilder<PostgresDatabaseResource> identityDb = postgres
     .AddDatabase("BudjetMasterIdentityDbConnection", databaseName: "budjet_master");
 
 builder
-    .AddProject<Projects.Dtoriki_BudjetMaster_Auth>("auth")
+    .AddDotnetProject("auth", "../Dtoriki.BudjetMaster.Auth/Dtoriki.BudjetMaster.Auth.csproj")
     .WithReference(identityDb)
     .WaitFor(identityDb);
 
