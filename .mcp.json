@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "roslyn-budjetmaster": {
+      "command": "roslyn-codelens-mcp",
+      "args": ["Dtoriki.BudjetMaster.slnx"],
+      "env": { "Configuration": "Debug" }
+    }
+  }
+}
