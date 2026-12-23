@@ -5,6 +5,7 @@ using Dtoriki.Data.Core.Options;
 using Dtoriki.Data.Npgsql.Options;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -33,19 +34,21 @@ public static class DependencyInjection
     extension(NpgsqlDbContextOptionsBuilder builder)
     {
         /// <summary>
-        /// Конфигурирует параметры провайдера Npgsql: задаёт сборку миграций и настраивает
+        /// Конфигурирует параметры провайдера Npgsql: задаёт сборку миграций, схему таблицы истории и настраивает
         /// проверку SSL-сертификата сервера.
         /// </summary>
         /// <typeparam name="TConString">Тип опций подключения, реализующий <see cref="IEfContextConnectionString"/>.</typeparam>
         /// <param name="connectionStringOptions">Опции подключения к базе данных.</param>
         /// <param name="remoteCertificateValidationCallback">Колбэк валидации удалённого SSL-сертификата. Обязателен, если включён <see cref="IEfContextConnectionString.UseSSL"/>.</param>
         /// <param name="migrationAssembly">Имя сборки, содержащей миграции EF Core. Если <see langword="null"/> или состоит из пробелов, сборка миграций не переопределяется.</param>
+        /// <param name="migrationsHistorySchema">Схема таблицы истории миграций. Если <see langword="null"/> или состоит из пробелов, используется схема по умолчанию.</param>
         /// <returns>Тот же экземпляр <see cref="NpgsqlDbContextOptionsBuilder"/> для построения цепочки вызовов.</returns>
         /// <exception cref="ArgumentNullException">Выбрасывается, если <paramref name="connectionStringOptions"/> равен <see langword="null"/>, либо если включён <see cref="IEfContextConnectionString.UseSSL"/>, а <paramref name="remoteCertificateValidationCallback"/> равен <see langword="null"/>.</exception>
         public NpgsqlDbContextOptionsBuilder ConfigureNpgsqlDbContextOptionsBuilder<TConString>(
             TConString connectionStringOptions,
             RemoteCertificateValidationCallback? remoteCertificateValidationCallback = null,
-            string? migrationAssembly = null)
+            string? migrationAssembly = null,
+            string? migrationsHistorySchema = null)
             where TConString : IEfContextConnectionString
         {
             ArgumentNullException.ThrowIfNull(connectionStringOptions);
@@ -60,6 +63,11 @@ public static class DependencyInjection
             if (!string.IsNullOrWhiteSpace(migrationAssembly))
             {
                 builder.MigrationsAssembly(migrationAssembly);
+            }
+
+            if (!string.IsNullOrWhiteSpace(migrationsHistorySchema))
+            {
+                builder.MigrationsHistoryTable(HistoryRepository.DefaultTableName, migrationsHistorySchema);
             }
 
             if (!connectionStringOptions.UseSSL)
@@ -84,6 +92,7 @@ public static class DependencyInjection
         /// <param name="connectionStringOptions">Опции подключения с заполненной строкой подключения и признаком использования SSL.</param>
         /// <param name="remoteCertificateValidationCallback">Колбэк валидации удалённого SSL-сертификата. Обязателен, если включён <see cref="IEfContextConnectionString.UseSSL"/>.</param>
         /// <param name="migrationAssembly">Имя сборки, содержащей миграции EF Core.</param>
+        /// <param name="migrationsHistorySchema">Схема таблицы истории миграций. Если <see langword="null"/> или состоит из пробелов, используется схема по умолчанию.</param>
         /// <returns>Тот же экземпляр <see cref="DbContextOptionsBuilder"/> для построения цепочки вызовов.</returns>
         /// <remarks>
         /// Детализированные ошибки и логирование чувствительных данных включаются флагом
@@ -96,7 +105,8 @@ public static class DependencyInjection
         public DbContextOptionsBuilder ConfigureNpgsqlDbContextOptionsBuilder<TConString>(
             TConString connectionStringOptions,
             RemoteCertificateValidationCallback? remoteCertificateValidationCallback = null,
-            string? migrationAssembly = null)
+            string? migrationAssembly = null,
+            string? migrationsHistorySchema = null)
             where TConString : IEfContextConnectionString
         {
             ArgumentNullException.ThrowIfNull(connectionStringOptions);
@@ -125,7 +135,8 @@ public static class DependencyInjection
                 npgsqlOptions => npgsqlOptions.ConfigureNpgsqlDbContextOptionsBuilder(
                     connectionStringOptions,
                     remoteCertificateValidationCallback,
-                    migrationAssembly));
+                    migrationAssembly,
+                    migrationsHistorySchema));
 
             builder.ConfigureWarnings(warnings => warnings.Log(RelationalEventId.PendingModelChangesWarning));
 
@@ -184,6 +195,7 @@ public static class DependencyInjection
         /// <param name="configSection">Имя секции конфигурации. Если <see langword="null"/>, используется имя типа <typeparamref name="TConString"/>.</param>
         /// <param name="remoteCertificateValidationCallback">Колбэк валидации удалённого SSL-сертификата. Обязателен, если в конфигурации включён <see cref="IEfContextConnectionString.UseSSL"/>.</param>
         /// <param name="migrationAssembly">Имя сборки, содержащей миграции EF Core.</param>
+        /// <param name="migrationsHistorySchema">Схема таблицы истории миграций. Если <see langword="null"/> или состоит из пробелов, используется схема по умолчанию.</param>
         /// <returns>Ту же коллекцию сервисов для построения цепочки вызовов.</returns>
         /// <exception cref="ArgumentNullException">Выбрасывается, если <paramref name="configuration"/> равен <see langword="null"/>, либо если включён <see cref="IEfContextConnectionString.UseSSL"/>, а <paramref name="remoteCertificateValidationCallback"/> равен <see langword="null"/>.</exception>
         /// <exception cref="InvalidOperationException">Выбрасывается, если секция конфигурации отсутствует либо у контекста нет подходящего публичного конструктора.</exception>
@@ -191,7 +203,8 @@ public static class DependencyInjection
             IConfiguration configuration,
             string? configSection = null,
             RemoteCertificateValidationCallback? remoteCertificateValidationCallback = null,
-            string? migrationAssembly = null)
+            string? migrationAssembly = null,
+            string? migrationsHistorySchema = null)
             where TContext : DbContext, IEfContext
             where TConString : class, IEfContextConnectionString, new()
         {
@@ -208,7 +221,8 @@ public static class DependencyInjection
                 builder => builder.ConfigureNpgsqlDbContextOptionsBuilder(
                     connectionStringOptions,
                     remoteCertificateValidationCallback,
-                    migrationAssembly));
+                    migrationAssembly,
+                    migrationsHistorySchema));
 
             return services;
         }

@@ -9,15 +9,16 @@ IDistributedApplicationBuilder builder = DistributedApplication.CreateBuilder(ar
  * поэтому значение читается через IConfiguration.GetConnectionString("BudjetMasterIdentityDbConnection")
  * и подставляется в PostgresContextOptions.RawConnectionString — без изменений в appsettings.
  *
- * Имя физической базы данных ("budjetmaster_identity") намеренно отличается от имени ресурса:
+ * Имя физической базы данных ("budjet_master") намеренно отличается от имени ресурса:
  * ресурс — логическая единица Aspire, БД — физическое имя в PostgreSQL.
+ * База общая для всего приложения: таблицы сервера авторизации лежат в её схеме "identity".
  */
 IResourceBuilder<PostgresServerResource> postgres = builder
     .AddPostgres("postgres")
     .WithPgAdmin();
 
 IResourceBuilder<PostgresDatabaseResource> identityDb = postgres
-    .AddDatabase("BudjetMasterIdentityDbConnection", databaseName: "budjetmaster_identity");
+    .AddDatabase("BudjetMasterIdentityDbConnection", databaseName: "budjet_master");
 
 builder
     .AddProject<Projects.Dtoriki_BudjetMaster_Auth>("auth")

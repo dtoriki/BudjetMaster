@@ -39,7 +39,7 @@
 
 Классы:
 
-- `BudjetMasterIdentityContext` — контекст сервера авторизации: таблицы Identity и OpenIddict в одной базе данных.
+- `BudjetMasterIdentityContext` — контекст сервера авторизации: таблицы Identity и OpenIddict в схеме `identity` (константа `SCHEMA_NAME`).
   Исключения: `ArgumentNullException`, `ObjectDisposedException`, `DbUpdateException`, `DbUpdateConcurrencyException`, `OperationCanceledException`, `InvalidOperationException`, `NotSupportedException`.
 
 - `BudjetMasterIdentityDbConnection` — параметры подключения к базе данных сервера авторизации.
@@ -52,7 +52,7 @@
 #### AddBudjetMasterIdentityData(IConfiguration, string?, RemoteCertificateValidationCallback?)
 
 Привязывает секцию конфигурации, регистрирует контекст и все абстракции Identity, настраивает Npgsql
-и указывает сборку миграций `Dtoriki.BudjetMaster.Identity.Data.Migrations`.
+указывает сборку миграций `Dtoriki.BudjetMaster.Identity.Data.Migrations` и размещает историю миграций в схеме `identity`.
 
 **Исключения:**
 
@@ -68,6 +68,7 @@
 | Модель | `OnModelCreating` | Сущности OpenIddict регистрируются после конфигурации Identity |
 | Ключи | Сущности OpenIddict | Тип идентификатора — `Guid`, как у сущностей Identity |
 | Сборка миграций | Регистрация контекста | Имя сборки задаётся константой и не дублируется по коду |
+| Схема | Все таблицы контекста и `__EFMigrationsHistory` | Размещаются в схеме `identity` |
 | Состав данных | Любая операция | Бизнес-данные приложения в контексте не хранятся |
 
 ---
@@ -86,7 +87,7 @@ builder.Services.AddBudjetMasterIdentityData(builder.Configuration);
 {
   "BudjetMasterIdentityDbConnection": {
     "UseSSL": false,
-    "ConnectionString": "Host=localhost;Port=5432;Database=budjetmaster_identity;Username=postgres;Password=postgres"
+    "ConnectionString": "Host=localhost;Port=5432;Database=budjet_master;Username=postgres;Password=postgres"
   }
 }
 ```
@@ -98,6 +99,20 @@ pwsh ./run-migrationhelp.ps1
 ```
 
 В меню выбирается пункт «Создать миграцию», затем контекст `BudjetMasterIdentityContext`.
+
+Перенос данных из базы с прежним именем `budjetmaster_identity`. Команды выполняются при остановленном
+приложении и до его первого запуска с новыми настройками, пока базы `budjet_master` ещё нет:
+
+```sql
+-- Подключение к базе postgres
+ALTER DATABASE budjetmaster_identity RENAME TO budjet_master;
+
+-- Подключение к базе budjet_master
+CREATE SCHEMA identity;
+ALTER TABLE public."__EFMigrationsHistory" SET SCHEMA identity;
+```
+
+Остальные таблицы перенесёт миграция `MoveToIdentitySchema`.
 
 ---
 
@@ -117,7 +132,8 @@ pwsh ./run-migrationhelp.ps1
 | Область | Ограничение |
 |---------|------------|
 | СУБД | Только PostgreSQL: модель использует частичные индексы с фильтрами |
-| Единая база | Таблицы Identity и OpenIddict живут в одной базе; разделение потребует второго контекста |
+| Единая схема | Таблицы Identity и OpenIddict живут в одной схеме; разделение потребует второго контекста |
+| Перенос данных | База с прежним именем `budjetmaster_identity` автоматически не переносится |
 | Мягкое удаление | Применяется к сущностям Identity, но не к сущностям OpenIddict |
 | Design-time | Строка подключения design-time фабрики фиктивна и не пригодна для применения миграций |
 
@@ -125,14 +141,14 @@ pwsh ./run-migrationhelp.ps1
 
 ## Покрытие тестами
 
-Отдельный тестовый проект не создан: контекст не содержит собственной логики сверх унаследованной
-от `Dtoriki.Identity.Data`, которая покрыта проектом `Dtoriki.Identity.Data.Tests`.
+Отдельный тестовый проект не создан: унаследованная логика покрыта проектом `Dtoriki.Identity.Data.Tests`.
+Размещение таблиц и истории миграций в схеме `identity` проверяют тесты `BudjetMasterIdentityContextTests`.
 
 ---
 
 ## Рекомендации по использованию
 
-- Держать базу данных сервера авторизации отдельно от базы бизнес-данных.
+- Размещать бизнес-данные в той же базе `budjet_master`, но в других схемах и через отдельный контекст.
 - Применять миграции отдельным шагом развёртывания, а не при старте приложения в рабочей среде.
 - При добавлении новых сущностей проверять, что вызов регистрации OpenIddict остаётся последним в `OnModelCreating`.
 

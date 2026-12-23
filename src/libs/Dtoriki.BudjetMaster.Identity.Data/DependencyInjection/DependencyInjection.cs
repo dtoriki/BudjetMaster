@@ -49,7 +49,8 @@ public static class DependencyInjection
                 builder => builder.ConfigureNpgsqlDbContextOptionsBuilder(
                     connectionStringOptions,
                     remoteCertificateValidationCallback,
-                    IDENTITY_MIGRATION_ASSEMBLY_NAME));
+                    IDENTITY_MIGRATION_ASSEMBLY_NAME,
+                    BudjetMasterIdentityContext.SCHEMA_NAME));
 
             return services;
         }
