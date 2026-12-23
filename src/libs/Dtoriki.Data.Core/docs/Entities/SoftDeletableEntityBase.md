@@ -53,9 +53,10 @@ UTC-время мягкого удаления. `null`, если сущност�
 
 #### RecoveredAtUtc { get; set; }
 
-UTC-время восстановления. `null`, если сущность ни разу не восстанавливалась.
+UTC-время восстановления. `null`, если сущность удалена или ни разу не восстанавливалась.
 
 **Исключения при установке:**
+- `InvalidOperationException` — попытка установить значение при `IsDeleted == true`.
 - `InvalidOperationException` — значение раньше `DeletedAtUtc` или не в UTC.
 
 ## Методы
@@ -130,6 +131,7 @@ transaction.Recover<Transaction, long>();
 | `DeletedAtUtc < CreatedAtUtc` после flush | `FlushInfrastructure` | `InvalidOperationException` |
 | `RecoveredAtUtc < DeletedAtUtc` после flush | `FlushInfrastructure` | `InvalidOperationException` |
 | Нарушение инвариантов DeletedAtUtc | Сеттер `DeletedAtUtc` | `InvalidOperationException` |
+| Значение RecoveredAtUtc при `IsDeleted == true` | Сеттер `RecoveredAtUtc` | `InvalidOperationException` |
 | Значение RecoveredAtUtc раньше DeletedAtUtc | Сеттер `RecoveredAtUtc` | `InvalidOperationException` |
 
 ## Ограничения и допущения

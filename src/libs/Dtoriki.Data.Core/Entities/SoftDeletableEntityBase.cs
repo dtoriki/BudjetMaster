@@ -31,6 +31,7 @@ public abstract class SoftDeletableEntityBase : SoftDeletableEntityBase<long>
 /// <item><description>Если <see cref="IsDeleted"/> == <see langword="false"/> и объект ранее был удалён, то <see cref="RecoveredAtUtc"/> имеет значение, а <see cref="DeletedAtUtc"/> == <see langword="null"/>.</description></item>
 /// <item><description><see cref="DeletedAtUtc"/> не может быть установлено, когда <see cref="IsDeleted"/> == <see langword="false"/>.</description></item>
 /// <item><description><see cref="DeletedAtUtc"/> не может быть <see langword="null"/>, когда <see cref="IsDeleted"/> == <see langword="true"/>.</description></item>
+/// <item><description><see cref="RecoveredAtUtc"/> не может быть установлено, когда <see cref="IsDeleted"/> == <see langword="true"/>.</description></item>
 /// <item><description><see cref="DeletedAtUtc"/> ≥ <see cref="EntityBase{TKey}.CreatedAtUtc"/> и ≤ <see cref="RecoveredAtUtc"/> (если последняя установлена).</description></item>
 /// <item><description><see cref="RecoveredAtUtc"/> ≥ <see cref="DeletedAtUtc"/> (если последняя установлена).</description></item>
 /// </list>
@@ -158,13 +159,18 @@ public abstract class SoftDeletableEntityBase<TKey> : EntityBase<TKey>, ISoftDel
     /// <summary>
     /// Возвращает или задаёт дату восстановления сущности в формате UTC.
     /// </summary>
-    /// <exception cref="InvalidOperationException">Если значение раньше <see cref="DeletedAtUtc"/> или не в формате <see cref="DateTimeKind.Utc"/>.</exception>
+    /// <exception cref="InvalidOperationException">Попытка установить значение, когда <see cref="IsDeleted"/> == <see langword="true"/>, либо значение раньше <see cref="DeletedAtUtc"/> или не в формате <see cref="DateTimeKind.Utc"/>.</exception>
     public DateTime? RecoveredAtUtc
     {
         get => _recoveredAtUtc;
         set
         {
             FlushInfrastructure();
+
+            if (value is not null && IsDeleted)
+            {
+                throw new InvalidOperationException($"{nameof(RecoveredAtUtc)} не может иметь значение, если {nameof(IsDeleted)} установлено в true.");
+            }
 
             if (value.HasValue)
             {
