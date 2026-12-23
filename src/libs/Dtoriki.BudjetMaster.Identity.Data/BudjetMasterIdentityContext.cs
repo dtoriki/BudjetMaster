@@ -11,6 +11,7 @@ namespace Dtoriki.BudjetMaster.Identity.Data;
 /// <remarks>
 /// Объединяет в одной базе данных таблицы ASP.NET Core Identity (пользователи, роли, связи, клеймы,
 /// внешние логины, токены) и таблицы OpenIddict (приложения, авторизации, токены, области).
+/// Все таблицы размещаются в схеме <see cref="SCHEMA_NAME"/>.
 /// Бизнес-данные приложения в этом контексте не хранятся.
 /// Идентификаторы сущностей OpenIddict имеют тип <see cref="Guid"/> — так же, как идентификаторы Identity.
 /// </remarks>
@@ -23,6 +24,11 @@ namespace Dtoriki.BudjetMaster.Identity.Data;
 /// <exception cref="NotSupportedException"/>
 public sealed class BudjetMasterIdentityContext : IdentityContextBase
 {
+    /// <summary>
+    /// Имя схемы базы данных, в которой размещаются все таблицы контекста и история его миграций.
+    /// </summary>
+    public const string SCHEMA_NAME = "identity";
+
     /// <summary>
     /// Инициализирует новый экземпляр класса <see cref="BudjetMasterIdentityContext"/>.
     /// </summary>
@@ -48,6 +54,8 @@ public sealed class BudjetMasterIdentityContext : IdentityContextBase
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+
+        _ = builder.HasDefaultSchema(SCHEMA_NAME);
 
         /*
          * Регистрация сущностей OpenIddict в той же модели, что и Identity.

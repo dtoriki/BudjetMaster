@@ -323,7 +323,8 @@ sequenceDiagram
 
 ## Схема базы данных
 
-Auth-сервер использует отдельную базу PostgreSQL. Таблицы Identity именуются в стиле
+Auth-сервер хранит данные в общей базе PostgreSQL `budjet_master`, в отдельной схеме `identity`.
+В этой же схеме лежат таблицы OpenIddict и история миграций `__EFMigrationsHistory`. Таблицы Identity именуются в стиле
 `lower_snake_case`, поддерживают аудит времени (`created_at_utc`, `last_updated_at_utc`)
 и мягкое удаление (`is_deleted`, `deleted_at_utc`, `recovered_at_utc`).
 
@@ -562,7 +563,7 @@ builder.Services.AddOidcAuthentication(options =>
 | 2FA | Ввод второго фактора не реализован; пользователю с включённым 2FA вход отклоняется |
 | Внешние провайдеры (Google, Apple) | Не реализовано |
 | MAUI | Будущее; потребует регистрации отдельного `client_id` с redirect URI `budjetmaster://callback` |
-| Отдельная БД | Auth-сервер использует отдельную базу — не смешивать с бизнес-данными |
+| Отдельная схема | Таблицы auth-сервера лежат в схеме `identity` базы `budjet_master` — не смешивать с бизнес-данными |
 | gRPC | Не применяется для выдачи токенов: OAuth 2.0 / OIDC — протокол поверх HTTP, а поток Authorization Code требует редиректов браузера |
 
 ---

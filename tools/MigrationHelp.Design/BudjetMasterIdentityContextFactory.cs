@@ -1,6 +1,7 @@
 using Dtoriki.BudjetMaster.Identity.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
+using Microsoft.EntityFrameworkCore.Migrations;
 using MigrationHelp.Common;
 
 namespace MigrationHelp.Design;
@@ -18,7 +19,7 @@ namespace MigrationHelp.Design;
 public sealed class BudjetMasterIdentityContextFactory : IDesignTimeDbContextFactory<BudjetMasterIdentityContext>
 {
     private const string DESIGN_TIME_CONNECTION_STRING =
-        "Host=localhost;Port=5432;Database=budjetmaster_identity_design;Username=postgres;Password=postgres";
+        "Host=localhost;Port=5432;Database=budjet_master_design;Username=postgres;Password=postgres";
 
     private const string MIGRATION_ASSEMBLY_NAME = "Dtoriki.BudjetMaster.Identity.Data.Migrations";
 
@@ -28,7 +29,9 @@ public sealed class BudjetMasterIdentityContextFactory : IDesignTimeDbContextFac
         DbContextOptionsBuilder<BudjetMasterIdentityContext> optionsBuilder = new();
         optionsBuilder.UseNpgsql(
             DESIGN_TIME_CONNECTION_STRING,
-            npgsqlOptions => npgsqlOptions.MigrationsAssembly(MIGRATION_ASSEMBLY_NAME));
+            npgsqlOptions => npgsqlOptions
+                .MigrationsAssembly(MIGRATION_ASSEMBLY_NAME)
+                .MigrationsHistoryTable(HistoryRepository.DefaultTableName, BudjetMasterIdentityContext.SCHEMA_NAME));
 
         return new BudjetMasterIdentityContext(optionsBuilder.Options);
     }
