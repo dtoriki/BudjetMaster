@@ -38,7 +38,12 @@
   <PropertyGroup>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
-    <OutputPath>$(SolutionDir)artifacts\src\$(Configuration)\bin</OutputPath>
+    <!--
+      У каждого проекта своя папка вывода. AppHost собирает Auth, уже работая, а версии общих
+      библиотек (OpenTelemetry, Npgsql, Polly) у них разные: в одной папке сборка Auth пыталась бы
+      перезаписать файлы, занятые процессом AppHost.
+    -->
+    <OutputPath>$(SolutionDir)artifacts\src\$(Configuration)\bin\$(MSBuildProjectName)</OutputPath>
     <BaseIntermediateOutputPath>$(SolutionDir)artifacts\src\$(Configuration)\obj\$(MSBuildProjectName)</BaseIntermediateOutputPath>
     <PackageOutputPath>$(SolutionDir)artifacts\src\$(Configuration)\nupkg</PackageOutputPath>
 
