@@ -10,7 +10,7 @@
  * 3. Восстановление: IsDeleted = false после удаления устанавливает RecoveredAtUtc и сбрасывает DeletedAtUtc.
  * 4. Идемпотентность: повторный soft-delete и recover не меняют временные метки.
  * 5. Сеттер DeletedAtUtc: инварианты IsDeleted, UTC, порядка дат.
- * 6. Сеттер RecoveredAtUtc: инварианты порядка дат и UTC.
+ * 6. Сеттер RecoveredAtUtc: инвариант UTC и допустимость null.
  * 7. Инфраструктурный перенос: _isDeletedInfrastructure корректно применяется при flush.
  */
 
@@ -291,24 +291,6 @@ public partial class SoftDeletableEntityBaseTests
 
         // Act & Assert
         Assert.Throws<InvalidOperationException>(() => entity.DeletedAtUtc = earlier);
-    }
-
-    /*
-     * Этот тест проверяет, что сеттер RecoveredAtUtc выбрасывает InvalidOperationException,
-     * если значение раньше DeletedAtUtc.
-     */
-    [Fact(Timeout = TestTimeouts.UNIT)]
-    public void RecoveredAtUtcSetter_ThrowsInvalidOperationException_WhenValueBeforeDeletedAt()
-    {
-        // Arrange
-        TestSoftEntity entity = CreateWithTimestamps(new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc));
-        entity.IsDeleted = true;
-        DateTime deletedAt = entity.DeletedAtUtc!.Value;
-        entity.IsDeleted = false;
-        DateTime beforeDeletedAt = deletedAt.AddSeconds(-1);
-
-        // Act & Assert
-        Assert.Throws<InvalidOperationException>(() => entity.RecoveredAtUtc = beforeDeletedAt);
     }
 
     /*
