@@ -12,9 +12,15 @@ IDistributedApplicationBuilder builder = DistributedApplication.CreateBuilder(ar
  * Имя физической базы данных ("budjet_master") намеренно отличается от имени ресурса:
  * ресурс — логическая единица Aspire, БД — физическое имя в PostgreSQL.
  * База общая для всего приложения: таблицы сервера авторизации лежат в её схеме "identity".
+ *
+ * Данные Postgres лежат в томе Docker и сохраняются между запусками.
+ * Имя тома зависит от пути к AppHost, поэтому у каждой рабочей копии своя база.
+ * Пароль Aspire создаёт сам и хранит вне репозитория, отдельно для каждого DOTNET_ENVIRONMENT.
+ * Если сменить окружение, вход в базу из существующего тома не сработает.
  */
 IResourceBuilder<PostgresServerResource> postgres = builder
     .AddPostgres("postgres")
+    .WithDataVolume()
     .WithPgAdmin();
 
 IResourceBuilder<PostgresDatabaseResource> budjetMasterDb = postgres
