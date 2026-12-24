@@ -100,20 +100,6 @@ pwsh ./run-migrationhelp.ps1
 
 В меню выбирается пункт «Создать миграцию», затем контекст `BudjetMasterIdentityContext`.
 
-Перенос данных из базы с прежним именем `budjetmaster_identity`. Команды выполняются при остановленном
-приложении и до его первого запуска с новыми настройками, пока базы `budjet_master` ещё нет:
-
-```sql
--- Подключение к базе postgres
-ALTER DATABASE budjetmaster_identity RENAME TO budjet_master;
-
--- Подключение к базе budjet_master
-CREATE SCHEMA identity;
-ALTER TABLE public."__EFMigrationsHistory" SET SCHEMA identity;
-```
-
-Остальные таблицы перенесёт миграция `MoveToIdentitySchema`.
-
 ---
 
 ## Обработка ошибок
@@ -133,7 +119,6 @@ ALTER TABLE public."__EFMigrationsHistory" SET SCHEMA identity;
 |---------|------------|
 | СУБД | Только PostgreSQL: модель использует частичные индексы с фильтрами |
 | Единая схема | Таблицы Identity и OpenIddict живут в одной схеме; разделение потребует второго контекста |
-| Перенос данных | База с прежним именем `budjetmaster_identity` автоматически не переносится |
 | Мягкое удаление | Применяется к сущностям Identity, но не к сущностям OpenIddict |
 | Design-time | Строка подключения design-time фабрики фиктивна и не пригодна для применения миграций |
 
