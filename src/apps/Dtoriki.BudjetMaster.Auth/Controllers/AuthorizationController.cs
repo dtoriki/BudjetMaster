@@ -1,5 +1,7 @@
 using System.Collections.Immutable;
 using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
 using Dtoriki.Identity.Data.Entities;
 using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Authentication;
@@ -23,9 +25,9 @@ namespace Dtoriki.BudjetMaster.Auth.Controllers;
 /// </remarks>
 /// <exception cref="ArgumentNullException"/>
 /// <exception cref="InvalidOperationException"/>
-[ApiController]
-public sealed class AuthorizationController : ControllerBase
+public sealed class AuthorizationController : Controller
 {
+    private const string REAUTHENTICATION_REQUEST_KEY = "ReauthenticationRequest";
     private const string SECURITY_STAMP_CLAIM_TYPE = "AspNet.Identity.SecurityStamp";
 
     private readonly IOpenIddictApplicationManager _applicationManager;
@@ -71,17 +73,34 @@ public sealed class AuthorizationController : ControllerBase
         OpenIddictRequest request = GetOpenIddictRequest();
 
         AuthenticateResult authenticateResult = await HttpContext.AuthenticateAsync(IdentityConstants.ApplicationScheme).ConfigureAwait(false);
-        if (!authenticateResult.Succeeded || IsReauthenticationRequired(request, authenticateResult))
+        string currentRequestUri = BuildCurrentRequestUri();
+        string requestFingerprint = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(currentRequestUri)));
+
+        // Чтение удаляет отметку: повторный вход засчитывается один раз и только тому запросу, который его потребовал.
+        bool isReauthenticated = TempData[REAUTHENTICATION_REQUEST_KEY] is string fingerprint && fingerprint == requestFingerprint;
+
+        if (!authenticateResult.Succeeded || (!isReauthenticated && IsReauthenticationRequired(request, authenticateResult)))
         {
             if (request.HasPromptValue(PromptValues.None))
             {
                 return ForbidInteractionRequired("Требуется интерактивная аутентификация пользователя.");
             }
 
+            /*
+             * После входа браузер вернётся с тем же prompt=login или max_age=0, и без отметки форма открывалась бы
+             * бесконечно. Прежняя сессия завершается, чтобы к запросу нельзя было вернуться, не введя пароль.
+             */
+            if (authenticateResult.Succeeded)
+            {
+                await _signInManager.SignOutAsync().ConfigureAwait(false);
+            }
+
+            TempData[REAUTHENTICATION_REQUEST_KEY] = requestFingerprint;
+
             return Challenge(
                 new AuthenticationProperties
                 {
-                    RedirectUri = BuildCurrentRequestUri(),
+                    RedirectUri = currentRequestUri,
                 },
                 IdentityConstants.ApplicationScheme);
         }
@@ -309,9 +328,9 @@ public sealed class AuthorizationController : ControllerBase
      */
     private string BuildCurrentRequestUri()
     {
-        string query = Request.HasFormContentType
-            ? QueryString.Create(Request.Form.ToDictionary(entry => entry.Key, entry => (string?)entry.Value.ToString())).ToString()
-            : Request.QueryString.ToString();
+        QueryString query = Request.HasFormContentType
+            ? QueryString.Create(Request.Form)
+            : QueryString.Create(Request.Query);
 
         return Request.PathBase + Request.Path + query;
     }

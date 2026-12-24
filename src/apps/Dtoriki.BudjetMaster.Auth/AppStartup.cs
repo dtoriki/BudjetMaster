@@ -75,6 +75,7 @@ public sealed class AppStartup
 
         ConfigureIdentity(services);
         ConfigureOpenIddict(services, authServerOptions);
+        ConfigureCors(services, authServerOptions);
 
         services.AddIdentityRegisterServices();
         services.AddMudBlazorAuthentication(_configuration, options => options.LoginUrl = LOGIN_PATH);
@@ -111,6 +112,12 @@ public sealed class AppStartup
         application.UseStaticFiles();
 
         application.UseRouting();
+
+        /*
+         * CORS подключается до аутентификации: документ обнаружения и ключи отдаёт сам OpenIddict
+         * внутри UseAuthentication, и до более поздних обработчиков такой запрос не доходит.
+         */
+        application.UseCors();
 
         application.UseAuthentication();
         application.UseAuthorization();
@@ -170,6 +177,28 @@ public sealed class AppStartup
             options.ExpireTimeSpan = TimeSpan.FromHours(8);
             options.SlidingExpiration = true;
         });
+    }
+
+    /*
+     * Браузерный клиент работает с другого адреса и сам запрашивает документ обнаружения, ключи и токены.
+     * Разрешённые адреса берутся из RedirectUris, поэтому новый клиент не требует отдельной настройки.
+     * Куки в таких запросах не нужны, и AllowCredentials намеренно не включается.
+     */
+    private static void ConfigureCors(IServiceCollection services, AuthServerOptions authServerOptions)
+    {
+        string[] origins = authServerOptions.Clients
+            .Where(client => string.IsNullOrWhiteSpace(client.ClientSecret))
+            .SelectMany(client => client.RedirectUris)
+            .Select(redirectUri => new Uri(redirectUri, UriKind.Absolute))
+            .Where(uri => uri.Scheme == Uri.UriSchemeHttps || uri.Scheme == Uri.UriSchemeHttp)
+            .Select(uri => uri.GetLeftPart(UriPartial.Authority))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+
+        services.AddCors(options => options.AddDefaultPolicy(policy => policy
+            .WithOrigins(origins)
+            .WithMethods(HttpMethods.Get, HttpMethods.Post)
+            .AllowAnyHeader()));
     }
 
     private void ConfigureOpenIddict(IServiceCollection services, AuthServerOptions authServerOptions)
