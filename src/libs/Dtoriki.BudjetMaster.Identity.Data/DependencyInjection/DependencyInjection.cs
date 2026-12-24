@@ -60,7 +60,7 @@ public static class DependencyInjection
         /// типа <see cref="BudjetMasterIdentityDbConnection"/>.
         /// </summary>
         /// <param name="configuration">Конфигурация, содержащая секцию с параметрами подключения.</param>
-        /// <param name="configSection">Имя секции конфигурации. Если <see langword="null"/>, используется <c>BudjetMasterIdentityDbConnection</c>.</param>
+        /// <param name="configSection">Имя секции конфигурации. Если <see langword="null"/>, используется <see cref="BudjetMasterIdentityDbConnection.SECTION_NAME"/>.</param>
         /// <param name="remoteCertificateValidationCallback">Колбэк валидации SSL-сертификата сервера.</param>
         /// <returns>Ту же коллекцию сервисов для построения цепочки вызовов.</returns>
         /// <exception cref="ArgumentNullException">Выбрасывается, если <paramref name="configuration"/> равен <see langword="null"/>, либо если включён SSL, а колбэк валидации не передан.</exception>
@@ -72,7 +72,7 @@ public static class DependencyInjection
         {
             return services.AddBudjetMasterIdentityData<BudjetMasterIdentityDbConnection>(
                 configuration,
-                configSection,
+                configSection ?? BudjetMasterIdentityDbConnection.SECTION_NAME,
                 remoteCertificateValidationCallback);
         }
     }
