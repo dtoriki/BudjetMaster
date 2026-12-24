@@ -2,6 +2,8 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <!-- Здесь Aspire хранит пароль Postgres. Он должен совпадать между запусками, иначе вход в сохранённую базу не сработает -->
+    <UserSecretsId>dtoriki-budjetmaster-apphost</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
