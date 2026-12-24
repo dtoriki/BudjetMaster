@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\libs\core\Dtoriki.Identity.Data\Dtoriki.Identity.Data.csproj" />
+  </ItemGroup>
+
+</Project>

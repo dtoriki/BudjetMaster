@@ -76,4 +76,4 @@ Write-Host "dotnet завершился с кодом $exitCode"
 exit $exitCode
 
 # ---
-# © 2026 Dtoriki.BudjetMaster
+# © 2026 Janus

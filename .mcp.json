@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "roslyn-budjetmaster": {
+    "roslyn-janus": {
       "command": "roslyn-codelens-mcp",
-      "args": ["Dtoriki.BudjetMaster.slnx"],
+      "args": ["Janus.slnx"],
       "env": { "Configuration": "Debug" }
     }
   }

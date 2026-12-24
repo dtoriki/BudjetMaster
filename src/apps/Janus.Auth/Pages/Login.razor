@@ -1,0 +1,18 @@
+@page "/login"
+@namespace Janus.Auth.Pages
+@using Microsoft.AspNetCore.Authorization
+@attribute [AllowAnonymous]
+
+<PageTitle>Вход — Janus Ins & Outs</PageTitle>
+
+<AuthenticationForm Title="Вход в Janus Ins & Outs" ReturnUrl="@ReturnUrl" />
+
+@code {
+    /// <summary>
+    /// Возвращает или задаёт локальный адрес возврата после успешного входа.
+    /// </summary>
+    [SupplyParameterFromQuery(Name = "returnUrl")]
+    private string? ReturnUrlQuery { get; set; }
+
+    private string ReturnUrl => string.IsNullOrWhiteSpace(ReturnUrlQuery) ? "/" : ReturnUrlQuery;
+}

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\core\Dtoriki.Data.Core\Dtoriki.Data.Core.csproj" />
+    <ProjectReference Include="..\..\core\Dtoriki.Data.Npgsql\Dtoriki.Data.Npgsql.csproj" />
+    <ProjectReference Include="..\..\core\Dtoriki.Identity.Data\Dtoriki.Identity.Data.csproj" />
+    <ProjectReference Include="..\..\core\Dtoriki.OpenIddict.Data\Dtoriki.OpenIddict.Data.csproj" />
+  </ItemGroup>
+
+</Project>

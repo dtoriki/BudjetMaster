@@ -1,4 +1,4 @@
-# Документация кодовой базы — Dtoriki.BudjetMaster
+# Документация кодовой базы — Janus Ins & Outs
 
 **Платформа:** .NET 10
 
@@ -20,34 +20,36 @@
 ```
 src/
 ├── libs/
-│   ├── Dtoriki.Data.Core/                          # Ядро работы с данными (EF Core, сущности, контекст)
-│   ├── Dtoriki.Data.Npgsql/                        # Настройка EF Core под PostgreSQL
-│   ├── Dtoriki.Extensions.Assembly/                # Чтение встроенных ресурсов сборки
-│   ├── Dtoriki.Hosting/                            # Контракты построения и запуска хоста
-│   ├── Dtoriki.Identity.HostDefault/               # Реализации хост-билдера и хост-раннера
-│   ├── Dtoriki.Identity.Data/                      # Слой данных Identity: сущности, контексты, конфигурации
-│   ├── Dtoriki.Identity.Services/                  # Регистрация пользователей и вход по одноразовому токену
-│   ├── Dtoriki.OpenIddict.Data/                    # Сущности OpenIddict с аудитом и snake_case-схемой
-│   ├── Dtoriki.Mud.Authentication/                 # Форма входа на MudBlazor и выдача куки
-│   ├── Dtoriki.BudjetMaster.DataProtection.Data/   # Хранение ключей Data Protection в базе
-│   ├── Dtoriki.BudjetMaster.DataProtection.Data.Migrations/  # Миграции контекста ключей
-│   ├── Dtoriki.BudjetMaster.Identity.Data/         # Контекст Identity и OpenIddict для BudjetMaster
-│   └── Dtoriki.BudjetMaster.Identity.Data.Migrations/  # Миграции контекста Identity
+│   ├── core/                                      # Общие библиотеки, не зависящие от приложения
+│   │   ├── Dtoriki.Data.Core/                     # Ядро работы с данными (EF Core, сущности, контекст)
+│   │   ├── Dtoriki.Data.Npgsql/                   # Настройка EF Core под PostgreSQL
+│   │   ├── Dtoriki.Extensions.Assembly/           # Чтение встроенных ресурсов сборки
+│   │   ├── Dtoriki.Hosting/                       # Контракты построения и запуска хоста
+│   │   ├── Dtoriki.Identity.HostDefault/          # Реализации хост-билдера и хост-раннера
+│   │   ├── Dtoriki.Identity.Data/                 # Слой данных Identity: сущности, контексты, конфигурации
+│   │   ├── Dtoriki.Identity.Services/             # Регистрация пользователей и вход по одноразовому токену
+│   │   ├── Dtoriki.OpenIddict.Data/               # Сущности OpenIddict с аудитом и snake_case-схемой
+│   │   └── Dtoriki.Mud.Authentication/            # Форма входа на MudBlazor и выдача куки
+│   └── janus/                                     # Библиотеки приложения
+│       ├── Janus.DataProtection.Data/             # Хранение ключей Data Protection в базе
+│       ├── Janus.DataProtection.Data.Migrations/  # Миграции контекста ключей
+│       ├── Janus.Identity.Data/                   # Контекст Identity и OpenIddict для Janus
+│       └── Janus.Identity.Data.Migrations/        # Миграции контекста Identity
 └── apps/
-    └── Dtoriki.BudjetMaster.Auth/                  # Сервер авторизации (OpenID Connect)
+    └── Janus.Auth/                                # Сервер авторизации (OpenID Connect)
 ```
 
 ---
 
 ## Библиотеки
 
-- `Dtoriki.Data.Core` — ядро доступа к данным: контекст, сущности, EF-конфигурации, расширения. [Документация](../../src/libs/Dtoriki.Data.Core/docs/README.md)
+- `Dtoriki.Data.Core` — ядро доступа к данным: контекст, сущности, EF-конфигурации, расширения. [Документация](../../src/libs/core/Dtoriki.Data.Core/docs/README.md)
 
-- `Dtoriki.Data.Npgsql` — настройка контекстов EF Core под PostgreSQL: строки подключения, сборка миграций, проверка SSL-сертификата. [Документация](../../src/libs/Dtoriki.Data.Npgsql/docs/README.md)
+- `Dtoriki.Data.Npgsql` — настройка контекстов EF Core под PostgreSQL: строки подключения, сборка миграций, проверка SSL-сертификата. [Документация](../../src/libs/core/Dtoriki.Data.Npgsql/docs/README.md)
 
-- `Dtoriki.Identity.Data` — сущности и контексты ASP.NET Core Identity с аудитом времени и мягким удалением. [Документация](../../src/libs/Dtoriki.Identity.Data/docs/README.md)
+- `Dtoriki.Identity.Data` — сущности и контексты ASP.NET Core Identity с аудитом времени и мягким удалением. [Документация](../../src/libs/core/Dtoriki.Identity.Data/docs/README.md)
 
-- `Dtoriki.Identity.Services` — регистрация и удаление пользователей, проверка учётных данных и выдача одноразового токена входа. [Документация](../../src/libs/Dtoriki.Identity.Services/docs/README.md)
+- `Dtoriki.Identity.Services` — регистрация и удаление пользователей, проверка учётных данных и выдача одноразового токена входа. [Документация](../../src/libs/core/Dtoriki.Identity.Services/docs/README.md)
 
 - `Dtoriki.Extensions.Assembly` — чтение встроенных ресурсов сборки: файлов конфигурации и корневых сертификатов.
 
@@ -55,23 +57,23 @@ src/
 
 - `Dtoriki.Identity.HostDefault` — построитель хоста с конфигурацией из встроенных ресурсов и раннер, применяющий миграции до старта. Содержит резервный хост, отвечающий 503 при сбое запуска.
 
-- `Dtoriki.OpenIddict.Data` — сущности OpenIddict с аудитом времени и схемой в стиле lower_snake_case. [Документация](../../src/libs/Dtoriki.OpenIddict.Data/docs/README.md)
+- `Dtoriki.OpenIddict.Data` — сущности OpenIddict с аудитом времени и схемой в стиле lower_snake_case. [Документация](../../src/libs/core/Dtoriki.OpenIddict.Data/docs/README.md)
 
 - `Dtoriki.Mud.Authentication` — форма входа на MudBlazor и страница обмена одноразового токена на аутентификационную куку.
 
-- `Dtoriki.BudjetMaster.DataProtection.Data` — хранение ключей ASP.NET Core Data Protection в базе `budjet_master`, в схеме `data_protection`. [Документация](../../src/libs/Dtoriki.BudjetMaster.DataProtection.Data/docs/README.md)
+- `Janus.DataProtection.Data` — хранение ключей ASP.NET Core Data Protection в базе `janus`, в схеме `data_protection`. [Документация](../../src/libs/janus/Janus.DataProtection.Data/docs/README.md)
 
-- `Dtoriki.BudjetMaster.DataProtection.Data.Migrations` — сборка миграций контекста ключей. Содержит только сгенерированный код EF Core.
+- `Janus.DataProtection.Data.Migrations` — сборка миграций контекста ключей. Содержит только сгенерированный код EF Core.
 
-- `Dtoriki.BudjetMaster.Identity.Data` — контекст сервера авторизации, объединяющий таблицы Identity и OpenIddict. [Документация](../../src/libs/Dtoriki.BudjetMaster.Identity.Data/docs/README.md)
+- `Janus.Identity.Data` — контекст сервера авторизации, объединяющий таблицы Identity и OpenIddict. [Документация](../../src/libs/janus/Janus.Identity.Data/docs/README.md)
 
-- `Dtoriki.BudjetMaster.Identity.Data.Migrations` — сборка миграций контекста сервера авторизации. Содержит только сгенерированный код EF Core.
+- `Janus.Identity.Data.Migrations` — сборка миграций контекста сервера авторизации. Содержит только сгенерированный код EF Core.
 
 ---
 
 ## Приложения
 
-- `Dtoriki.BudjetMaster.Auth` — сервер авторизации OpenID Connect на OpenIddict. [Архитектура](../architecture/auth-server.md)
+- `Janus.Auth` — сервер авторизации OpenID Connect на OpenIddict. [Архитектура](../architecture/auth-server.md)
 
 ---
 
@@ -85,4 +87,4 @@ src/
 
 ---
 
-*© Dtoriki.BudjetMaster — 2026.*
+*© Janus Ins & Outs — 2026.*

@@ -1,4 +1,4 @@
-# Архитектура сервера авторизации — Dtoriki.BudjetMaster
+# Архитектура сервера авторизации — Janus Ins & Outs
 
 **Платформа:** .NET 10 · ASP.NET Core Identity · OpenIddict 7.x · PostgreSQL
 
@@ -26,7 +26,7 @@
 
 ## Мотивация и цели
 
-Основной клиент BudjetMaster — Blazor WebAssembly. В будущем возможно подключение .NET MAUI
+Основной клиент Janus — Blazor WebAssembly. В будущем возможно подключение .NET MAUI
 и сторонних интеграций. Все клиенты должны проходить аутентификацию через единую точку входа
 без дублирования логики авторизации в каждом сервисе.
 
@@ -67,14 +67,14 @@ graph TD
         MAUI["MAUI<br/>(будущее, опционально)"]
     end
 
-    subgraph AuthServer["Dtoriki.BudjetMaster.Auth<br/>(отдельное приложение)"]
+    subgraph AuthServer["Janus.Auth<br/>(отдельное приложение)"]
         OIDC["OIDC Endpoints<br/>/connect/token<br/>/connect/authorize<br/>/connect/userinfo<br/>/.well-known/openid-configuration"]
         ID["ASP.NET Core Identity<br/>UserManager · SignInManager"]
         OID["OpenIddict<br/>Authorization · Token · Introspection"]
         AUTHDB[("PostgreSQL<br/>Users · Roles<br/>Applications · Tokens")]
     end
 
-    subgraph API["Dtoriki.BudjetMaster.Api<br/>(отдельное приложение)"]
+    subgraph API["Janus.Api<br/>(отдельное приложение)"]
         MW["JWT Bearer Middleware"]
         CTRL["Controllers / Endpoints"]
     end
@@ -104,7 +104,7 @@ graph TD
 
 ```mermaid
 graph TD
-    subgraph AuthApp["Dtoriki.BudjetMaster.Auth"]
+    subgraph AuthApp["Janus.Auth"]
         direction TB
 
         subgraph Endpoints["OIDC Endpoints (OpenIddict)"]
@@ -167,18 +167,18 @@ sequenceDiagram
     actor User as Пользователь
     participant App as Blazor WASM
     participant Auth as Auth Server
-    participant Api as BudjetMaster API
+    participant Api as Janus API
 
     Note over App: Генерирует code_verifier (случайная строка)<br/>code_challenge = BASE64URL(SHA256(code_verifier))
 
-    App->>Auth: GET /connect/authorize<br/>?response_type=code<br/>&client_id=budjetmaster-web<br/>&redirect_uri=https://app.budjetmaster.local/authentication/login-callback<br/>&scope=openid profile budget-api<br/>&code_challenge=...&code_challenge_method=S256
+    App->>Auth: GET /connect/authorize<br/>?response_type=code<br/>&client_id=janus-web<br/>&redirect_uri=https://app.janus.local/authentication/login-callback<br/>&scope=openid profile budget-api<br/>&code_challenge=...&code_challenge_method=S256
 
     Auth->>User: Показать форму входа
     User->>Auth: Ввести логин / пароль
 
     Auth-->>App: Redirect → /authentication/login-callback<br/>?code=AUTH_CODE
 
-    App->>Auth: POST /connect/token<br/>grant_type=authorization_code<br/>&code=AUTH_CODE<br/>&code_verifier=CODE_VERIFIER<br/>&redirect_uri=https://app.budjetmaster.local/authentication/login-callback
+    App->>Auth: POST /connect/token<br/>grant_type=authorization_code<br/>&code=AUTH_CODE<br/>&code_verifier=CODE_VERIFIER<br/>&redirect_uri=https://app.janus.local/authentication/login-callback
 
     Note over Auth: Проверяет code_verifier против code_challenge<br/>Выдаёт токены
 
@@ -203,14 +203,14 @@ sequenceDiagram
 sequenceDiagram
     participant App as Blazor WASM
     participant Auth as Auth Server
-    participant Api as BudjetMaster API
+    participant Api as Janus API
 
     App->>Api: GET /api/transactions<br/>Authorization: Bearer EXPIRED_TOKEN
     Api-->>App: 401 Unauthorized
 
     Note over App: WebAssembly.Authentication перехватывает 401<br/>и инициирует обновление токена
 
-    App->>Auth: POST /connect/token<br/>grant_type=refresh_token<br/>&refresh_token=STORED_REFRESH_TOKEN<br/>&client_id=budjetmaster-web
+    App->>Auth: POST /connect/token<br/>grant_type=refresh_token<br/>&refresh_token=STORED_REFRESH_TOKEN<br/>&client_id=janus-web
 
     Auth-->>App: { access_token (новый),<br/>refresh_token (ротация),<br/>expires_in }
 
@@ -253,32 +253,34 @@ stateDiagram-v2
 ```
 src/
 ├── libs/
-│   ├── Dtoriki.Data.Core/                              ← базовые абстракции EF Core
-│   ├── Dtoriki.Data.Npgsql/                            ← настройка EF Core под PostgreSQL
-│   ├── Dtoriki.Extensions.Assembly/                    ← чтение встроенных ресурсов сборки
-│   ├── Dtoriki.Hosting/                                ← контракты хост-билдера, раннера и резолверов
-│   ├── Dtoriki.Identity.HostDefault/                   ← основной и резервный хосты
-│   ├── Dtoriki.Identity.Data/                          ← generic-слой Identity
-│   ├── Dtoriki.Identity.Services/                      ← регистрация и вход по одноразовому токену
-│   ├── Dtoriki.OpenIddict.Data/                        ← сущности OpenIddict (snake_case, аудит)
-│   ├── Dtoriki.Mud.Authentication/                     ← форма входа на MudBlazor
-│   ├── Dtoriki.BudjetMaster.DataProtection.Data/       ← хранение ключей Data Protection
-│   ├── Dtoriki.BudjetMaster.DataProtection.Data.Migrations/  ← миграции контекста ключей
-│   ├── Dtoriki.BudjetMaster.Identity.Data/             ← контекст Identity + OpenIddict
-│   └── Dtoriki.BudjetMaster.Identity.Data.Migrations/  ← миграции контекста
+│   ├── core/                                       ← общие библиотеки, не зависящие от приложения
+│   │   ├── Dtoriki.Data.Core/                      ← базовые абстракции EF Core
+│   │   ├── Dtoriki.Data.Npgsql/                    ← настройка EF Core под PostgreSQL
+│   │   ├── Dtoriki.Extensions.Assembly/            ← чтение встроенных ресурсов сборки
+│   │   ├── Dtoriki.Hosting/                        ← контракты хост-билдера, раннера и резолверов
+│   │   ├── Dtoriki.Identity.HostDefault/           ← основной и резервный хосты
+│   │   ├── Dtoriki.Identity.Data/                  ← generic-слой Identity
+│   │   ├── Dtoriki.Identity.Services/              ← регистрация и вход по одноразовому токену
+│   │   ├── Dtoriki.OpenIddict.Data/                ← сущности OpenIddict (snake_case, аудит)
+│   │   └── Dtoriki.Mud.Authentication/             ← форма входа на MudBlazor
+│   └── janus/                                      ← библиотеки приложения
+│       ├── Janus.DataProtection.Data/              ← хранение ключей Data Protection
+│       ├── Janus.DataProtection.Data.Migrations/   ← миграции контекста ключей
+│       ├── Janus.Identity.Data/                    ← контекст Identity + OpenIddict
+│       └── Janus.Identity.Data.Migrations/         ← миграции контекста
 │
 └── apps/
-    └── Dtoriki.BudjetMaster.Auth/                      ← Auth Server
-        ├── Program.cs                                  ← точка входа: хост-билдер и хост-раннер
-        ├── AppStartup.cs                               ← регистрация служб и конвейер запросов
-        ├── SchemaMigrationResolver.cs                  ← применение миграций схемы
-        ├── DataFixMigrationResolver.cs                 ← регистрация клиентов и областей
-        ├── Controllers/AuthorizationController.cs      ← эндпоинты /connect/*
-        ├── Pages/Login.razor                           ← форма входа на MudBlazor
-        ├── appsettings.json                            ← общая часть конфигурации
-        ├── appsettings.Development.json                ← локальная база и подробная диагностика
-        ├── appsettings.Staging.json                    ← стенд
-        └── appsettings.Production.json                 ← рабочая среда
+    └── Janus.Auth/                                 ← Auth Server
+        ├── Program.cs                              ← точка входа: хост-билдер и хост-раннер
+        ├── AppStartup.cs                           ← регистрация служб и конвейер запросов
+        ├── SchemaMigrationResolver.cs              ← применение миграций схемы
+        ├── DataFixMigrationResolver.cs             ← регистрация клиентов и областей
+        ├── Controllers/AuthorizationController.cs  ← эндпоинты /connect/*
+        ├── Pages/Login.razor                       ← форма входа на MudBlazor
+        ├── appsettings.json                        ← общая часть конфигурации
+        ├── appsettings.Development.json            ← локальная база и подробная диагностика
+        ├── appsettings.Staging.json                ← стенд
+        └── appsettings.Production.json             ← рабочая среда
 ```
 
 ### Запуск и конфигурация
@@ -329,7 +331,7 @@ sequenceDiagram
 
 ## Схема базы данных
 
-Auth-сервер хранит данные в общей базе PostgreSQL `budjet_master`, в отдельной схеме `identity`.
+Auth-сервер хранит данные в общей базе PostgreSQL `janus`, в отдельной схеме `identity`.
 В этой же схеме лежат таблицы OpenIddict и история миграций `__EFMigrationsHistory`. Таблицы Identity именуются в стиле
 `lower_snake_case`, поддерживают аудит времени (`created_at_utc`, `last_updated_at_utc`)
 и мягкое удаление (`is_deleted`, `deleted_at_utc`, `recovered_at_utc`).
@@ -442,11 +444,11 @@ erDiagram
 
 Ключи ASP.NET Core Data Protection, которыми защищены куки входа и antiforgery-токены, лежат в таблице
 `data_protection_keys` отдельной схемы `data_protection` той же базы. У неё собственный контекст
-`BudjetMasterDataProtectionContext` и собственная история миграций.
+`JanusDataProtectionContext` и собственная история миграций.
 
 Миграции создаются утилитой `MigrationHelp`: она обнаруживает design-time фабрику
-`BudjetMasterIdentityContextFactory` и размещает результат в сборке
-`Dtoriki.BudjetMaster.Identity.Data.Migrations`.
+`JanusIdentityContextFactory` и размещает результат в сборке
+`Janus.Identity.Data.Migrations`.
 
 ```bash
 pwsh ./run-migrationhelp.ps1
@@ -461,7 +463,7 @@ API-сервер не хранит пользователей — он толь�
 
 ```mermaid
 sequenceDiagram
-    participant Api as BudjetMaster API
+    participant Api as Janus API
     participant Auth as Auth Server
 
     Note over Api: Старт приложения
@@ -485,8 +487,8 @@ sequenceDiagram
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
-        options.Authority = "https://auth.budjetmaster.local";
-        options.Audience  = "budjetmaster-api";
+        options.Authority = "https://auth.janus.local";
+        options.Audience  = "janus-api";
         options.TokenValidationParameters = new()
         {
             ValidateIssuer           = true,
@@ -502,8 +504,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 ```csharp
 builder.Services.AddOidcAuthentication(options =>
 {
-    options.ProviderOptions.Authority    = "https://auth.budjetmaster.local";
-    options.ProviderOptions.ClientId     = "budjetmaster-web";
+    options.ProviderOptions.Authority    = "https://auth.janus.local";
+    options.ProviderOptions.ClientId     = "janus-web";
     options.ProviderOptions.ResponseType = "code";
     options.ProviderOptions.DefaultScopes.Add("budget-api");
 });
@@ -528,26 +530,26 @@ builder.Services.AddOidcAuthentication(options =>
 ```json
 {
   "AuthServer": {
-    "Issuer": "https://auth.budjetmaster.local",
-    "ApiResources": [ "budjetmaster-api" ],
+    "Issuer": "https://auth.janus.local",
+    "ApiResources": [ "janus-api" ],
     "AccessTokenLifetime": "01:00:00",
     "RefreshTokenLifetime": "30.00:00:00",
     "Clients": [
       {
-        "ClientId": "budjetmaster-web",
-        "DisplayName": "BudjetMaster Web",
+        "ClientId": "janus-web",
+        "DisplayName": "Janus Web",
         "RedirectUris": [
-          "https://app.budjetmaster.local/authentication/login-callback",
+          "https://app.janus.local/authentication/login-callback",
           "https://localhost:5001/authentication/login-callback"
         ],
         "PostLogoutRedirectUris": [
-          "https://app.budjetmaster.local/authentication/logout-callback"
+          "https://app.janus.local/authentication/logout-callback"
         ],
         "Scopes": [ "budget-api" ]
       },
       {
-        "ClientId": "budjetmaster-cli",
-        "DisplayName": "BudjetMaster CLI",
+        "ClientId": "janus-cli",
+        "DisplayName": "Janus CLI",
         "ClientSecret": "<из пользовательских секретов или переменных окружения>",
         "Scopes": [ "budget-api" ]
       }
@@ -577,10 +579,10 @@ builder.Services.AddOidcAuthentication(options =>
 | Применение миграций при старте | Выполняется только в среде разработки; в рабочей среде схема накатывается отдельным шагом развёртывания |
 | 2FA | Ввод второго фактора не реализован; пользователю с включённым 2FA вход отклоняется |
 | Внешние провайдеры (Google, Apple) | Не реализовано |
-| MAUI | Будущее; потребует регистрации отдельного `client_id` с redirect URI `budjetmaster://callback` |
-| Отдельная схема | Таблицы auth-сервера лежат в схеме `identity` базы `budjet_master` — не смешивать с бизнес-данными |
+| MAUI | Будущее; потребует регистрации отдельного `client_id` с redirect URI `janus://callback` |
+| Отдельная схема | Таблицы auth-сервера лежат в схеме `identity` базы `janus` — не смешивать с бизнес-данными |
 | gRPC | Не применяется для выдачи токенов: OAuth 2.0 / OIDC — протокол поверх HTTP, а поток Authorization Code требует редиректов браузера |
 
 ---
 
-*© Dtoriki.BudjetMaster — 2026.*
+*© Janus Ins & Outs — 2026.*
