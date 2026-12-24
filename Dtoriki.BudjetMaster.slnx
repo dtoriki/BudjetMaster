@@ -26,6 +26,8 @@
   </Folder>
   <Folder Name="/src/libs/">
     <Project Path="src/libs/Dtoriki.BudjetMaster.ServiceDefaults/Dtoriki.BudjetMaster.ServiceDefaults.csproj" />
+    <Project Path="src/libs/Dtoriki.BudjetMaster.DataProtection.Data/Dtoriki.BudjetMaster.DataProtection.Data.csproj" />
+    <Project Path="src/libs/Dtoriki.BudjetMaster.DataProtection.Data.Migrations/Dtoriki.BudjetMaster.DataProtection.Data.Migrations.csproj" />
     <Project Path="src/libs/Dtoriki.BudjetMaster.Identity.Data/Dtoriki.BudjetMaster.Identity.Data.csproj" />
     <Project Path="src/libs/Dtoriki.BudjetMaster.Identity.Data.Migrations/Dtoriki.BudjetMaster.Identity.Data.Migrations.csproj" />
     <Project Path="src/libs/Dtoriki.Data.Core/Dtoriki.Data.Core.csproj" />

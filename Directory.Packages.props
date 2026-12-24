@@ -17,6 +17,10 @@
   <ItemGroup>
     <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.0.1" />
   </ItemGroup>
+  <!-- ASP.NET Core Data Protection -->
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.AspNetCore.DataProtection.EntityFrameworkCore" Version="11.0.1" />
+  </ItemGroup>
   <!-- UI -->
   <ItemGroup>
     <PackageVersion Include="MudBlazor" Version="9.17.0" />

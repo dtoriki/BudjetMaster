@@ -1,3 +1,4 @@
+using Dtoriki.BudjetMaster.DataProtection.Data;
 using Dtoriki.BudjetMaster.Identity.Data;
 using Dtoriki.Hosting;
 using Microsoft.EntityFrameworkCore;
@@ -8,8 +9,8 @@ namespace Dtoriki.BudjetMaster.Auth;
 /// Применяет миграции схемы базы данных сервера авторизации перед стартом приложения.
 /// </summary>
 /// <remarks>
-/// Контекст один, но резолвер вынесен в отдельный тип осознанно: при добавлении второй базы
-/// точка расширения уже есть, и порядок применения миграций остаётся явным.
+/// Контексты работают с одной базой, но с разными схемами и независимой историей миграций.
+/// Ключи защиты данных нужны уже при старте хоста, поэтому их схема создаётся до его запуска.
 /// </remarks>
 internal sealed class SchemaMigrationResolver : ISchemaMigrationResolver
 {
@@ -21,5 +22,9 @@ internal sealed class SchemaMigrationResolver : ISchemaMigrationResolver
         BudjetMasterIdentityContext identityContext = serviceProvider.GetRequiredService<BudjetMasterIdentityContext>();
 
         await identityContext.Database.MigrateAsync(cancellationToken).ConfigureAwait(false);
+
+        BudjetMasterDataProtectionContext dataProtectionContext = serviceProvider.GetRequiredService<BudjetMasterDataProtectionContext>();
+
+        await dataProtectionContext.Database.MigrateAsync(cancellationToken).ConfigureAwait(false);
     }
 }

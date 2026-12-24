@@ -344,4 +344,5 @@ healthchecksdb
 /.worktrees/
 
 /src/Migrations/Migrations/BudjetMasterDbContextModelSnapshot.cs
+/src/libs/Dtoriki.BudjetMaster.DataProtection.Data.Migrations/Migrations/BudjetMasterDataProtectionContextModelSnapshot.cs
 /src/libs/Dtoriki.BudjetMaster.Identity.Data.Migrations/Migrations/BudjetMasterIdentityContextModelSnapshot.cs

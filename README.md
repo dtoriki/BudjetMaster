@@ -55,6 +55,8 @@ Dtoriki.BudjetMaster/
 │   │   ├── Dtoriki.Identity.Services/                  — регистрация и вход по одноразовому токену
 │   │   ├── Dtoriki.OpenIddict.Data/                    — сущности OpenIddict
 │   │   ├── Dtoriki.Mud.Authentication/                 — форма входа на MudBlazor
+│   │   ├── Dtoriki.BudjetMaster.DataProtection.Data/   — ключи Data Protection в базе
+│   │   ├── Dtoriki.BudjetMaster.DataProtection.Data.Migrations/
 │   │   ├── Dtoriki.BudjetMaster.Identity.Data/         — контекст Identity + OpenIddict
 │   │   └── Dtoriki.BudjetMaster.Identity.Data.Migrations/
 │   └── apps/
