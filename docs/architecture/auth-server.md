@@ -171,7 +171,7 @@ sequenceDiagram
 
     Note over App: Генерирует code_verifier (случайная строка)<br/>code_challenge = BASE64URL(SHA256(code_verifier))
 
-    App->>Auth: GET /connect/authorize<br/>?response_type=code<br/>&client_id=budjetmaster-web<br/>&redirect_uri=https://app.budjetmaster.local/authentication/login-callback<br/>&scope=openid profile api<br/>&code_challenge=...&code_challenge_method=S256
+    App->>Auth: GET /connect/authorize<br/>?response_type=code<br/>&client_id=budjetmaster-web<br/>&redirect_uri=https://app.budjetmaster.local/authentication/login-callback<br/>&scope=openid profile budget-api<br/>&code_challenge=...&code_challenge_method=S256
 
     Auth->>User: Показать форму входа
     User->>Auth: Ввести логин / пароль
@@ -501,7 +501,7 @@ builder.Services.AddOidcAuthentication(options =>
     options.ProviderOptions.Authority    = "https://auth.budjetmaster.local";
     options.ProviderOptions.ClientId     = "budjetmaster-web";
     options.ProviderOptions.ResponseType = "code";
-    options.ProviderOptions.DefaultScopes.Add("api");
+    options.ProviderOptions.DefaultScopes.Add("budget-api");
 });
 ```
 
@@ -535,13 +535,13 @@ builder.Services.AddOidcAuthentication(options =>
         "PostLogoutRedirectUris": [
           "https://app.budjetmaster.local/authentication/logout-callback"
         ],
-        "Scopes": [ "api" ]
+        "Scopes": [ "budget-api" ]
       },
       {
         "ClientId": "budjetmaster-cli",
         "DisplayName": "BudjetMaster CLI",
         "ClientSecret": "<из пользовательских секретов или переменных окружения>",
-        "Scopes": [ "api" ]
+        "Scopes": [ "budget-api" ]
       }
     ]
   }

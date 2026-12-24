@@ -23,7 +23,7 @@ namespace Dtoriki.BudjetMaster.Auth.Seed;
 /// <exception cref="InvalidOperationException"/>
 public sealed class OpenIddictSeeder
 {
-    private const string API_SCOPE_NAME = "api";
+    private const string API_SCOPE_NAME = "budget-api";
 
     private readonly AuthServerOptions _options;
     private readonly ILogger<OpenIddictSeeder> _logger;
