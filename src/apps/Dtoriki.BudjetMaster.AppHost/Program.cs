@@ -1,12 +1,12 @@
 IDistributedApplicationBuilder builder = DistributedApplication.CreateBuilder(args);
 
 /*
- * Имя ресурса БД намеренно совпадает с именем секции конфигурации BudjetMasterIdentityDbConnection.
+ * Имя ресурса БД намеренно совпадает с именем секции конфигурации BudjetMasterDb.
  * Aspire инжектирует переменную окружения:
- *   ConnectionStrings__BudjetMasterIdentityDbConnection=Host=...;Port=...;Database=...;...
+ *   ConnectionStrings__BudjetMasterDb=Host=...;Port=...;Database=...;...
  *
  * AppHostDefaultBuilder в Auth подключает AddEnvironmentVariables() после встроенных appsettings,
- * поэтому значение читается через IConfiguration.GetConnectionString("BudjetMasterIdentityDbConnection")
+ * поэтому значение читается через IConfiguration.GetConnectionString("BudjetMasterDb")
  * и подставляется в PostgresContextOptions.RawConnectionString — без изменений в appsettings.
  *
  * Имя физической базы данных ("budjet_master") намеренно отличается от имени ресурса:
@@ -17,12 +17,12 @@ IResourceBuilder<PostgresServerResource> postgres = builder
     .AddPostgres("postgres")
     .WithPgAdmin();
 
-IResourceBuilder<PostgresDatabaseResource> identityDb = postgres
-    .AddDatabase("BudjetMasterIdentityDbConnection", databaseName: "budjet_master");
+IResourceBuilder<PostgresDatabaseResource> budjetMasterDb = postgres
+    .AddDatabase("BudjetMasterDb", databaseName: "budjet_master");
 
 builder
     .AddDotnetProject("auth", "../Dtoriki.BudjetMaster.Auth/Dtoriki.BudjetMaster.Auth.csproj")
-    .WithReference(identityDb)
-    .WaitFor(identityDb);
+    .WithReference(budjetMasterDb)
+    .WaitFor(budjetMasterDb);
 
 await builder.Build().RunAsync();

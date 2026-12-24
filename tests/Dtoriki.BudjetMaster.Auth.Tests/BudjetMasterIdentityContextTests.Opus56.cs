@@ -95,7 +95,7 @@ public partial class BudjetMasterIdentityContextTests
         // Соединение с базой не открывается: тесты обращаются только к модели и службам миграций.
         Dictionary<string, string?> settings = new()
         {
-            [$"ConnectionStrings:{nameof(BudjetMasterIdentityDbConnection)}"] = "Host=localhost;Database=unused",
+            [$"ConnectionStrings:{BudjetMasterIdentityDbConnection.SECTION_NAME}"] = "Host=localhost;Database=unused",
         };
 
         IConfiguration configuration = new ConfigurationBuilder()

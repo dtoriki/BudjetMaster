@@ -42,7 +42,7 @@
 - `BudjetMasterIdentityContext` — контекст сервера авторизации: таблицы Identity и OpenIddict в схеме `identity` (константа `SCHEMA_NAME`).
   Исключения: `ArgumentNullException`, `ObjectDisposedException`, `DbUpdateException`, `DbUpdateConcurrencyException`, `OperationCanceledException`, `InvalidOperationException`, `NotSupportedException`.
 
-- `BudjetMasterIdentityDbConnection` — параметры подключения к базе данных сервера авторизации.
+- `BudjetMasterIdentityDbConnection` — параметры подключения к базе данных сервера авторизации. Имя секции конфигурации по умолчанию — `BudjetMasterDb` (константа `SECTION_NAME`).
 
 - `DependencyInjection` — методы расширения регистрации слоя данных.
   Исключения: `ArgumentNullException`, `InvalidOperationException`.
@@ -85,7 +85,7 @@ builder.Services.AddBudjetMasterIdentityData(builder.Configuration);
 
 ```json
 {
-  "BudjetMasterIdentityDbConnection": {
+  "BudjetMasterDb": {
     "UseSSL": false,
     "ConnectionString": "Host=localhost;Port=5432;Database=budjet_master;Username=postgres;Password=postgres"
   }
@@ -143,6 +143,7 @@ ALTER TABLE public."__EFMigrationsHistory" SET SCHEMA identity;
 
 Отдельный тестовый проект не создан: унаследованная логика покрыта проектом `Dtoriki.Identity.Data.Tests`.
 Размещение таблиц и истории миграций в схеме `identity` проверяют тесты `BudjetMasterIdentityContextTests`.
+Имя секции `BudjetMasterDb` проверяют тесты `BudjetMasterIdentityDependencyInjectionTests`.
 
 ---
 
