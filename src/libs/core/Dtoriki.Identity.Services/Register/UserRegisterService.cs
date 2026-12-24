@@ -1,6 +1,7 @@
 using Dtoriki.Identity.Data.Entities;
 using Dtoriki.Identity.Services.Results;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace Dtoriki.Identity.Services.Register;
@@ -85,7 +86,7 @@ public sealed class UserRegisterService : IUserRegisterService
             Email = email,
         };
 
-        IdentityResult createResult = await _userManager.CreateAsync(user, password).ConfigureAwait(false);
+        IdentityResult createResult = await CreateUserAsync(user, password).ConfigureAwait(false);
         if (!createResult.Succeeded)
         {
             return OperationResult<UserRegisterSuccessObject>.Failure(
@@ -130,6 +131,32 @@ public sealed class UserRegisterService : IUserRegisterService
 
         return OperationResult<UserDeletionSuccessObject>.Success(
             new UserDeletionSuccessObject(userId, user.DeletedAtUtc ?? DateTime.UtcNow));
+    }
+
+    /*
+     * Между проверкой и сохранением то же имя или адрес может занять параллельная регистрация.
+     * Тогда повтор отклоняет уникальный индекс, и для вызывающего это обычный отказ, а не сбой.
+     */
+    private async Task<IdentityResult> CreateUserAsync(IdentityUserEntity user, string password)
+    {
+        try
+        {
+            return await _userManager.CreateAsync(user, password).ConfigureAwait(false);
+        }
+        catch (DbUpdateException)
+        {
+            if (await _userManager.FindByNameAsync(user.UserName!).ConfigureAwait(false) is not null)
+            {
+                return IdentityResult.Failed(_userManager.ErrorDescriber.DuplicateUserName(user.UserName!));
+            }
+
+            if (await _userManager.FindByEmailAsync(user.Email!).ConfigureAwait(false) is not null)
+            {
+                return IdentityResult.Failed(_userManager.ErrorDescriber.DuplicateEmail(user.Email!));
+            }
+
+            throw;
+        }
     }
 
     private async Task RollbackUserAsync(IdentityUserEntity user)

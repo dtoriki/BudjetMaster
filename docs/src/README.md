@@ -29,14 +29,15 @@ src/
 │   │   ├── Dtoriki.Identity.Data/                 # Слой данных Identity: сущности, контексты, конфигурации
 │   │   ├── Dtoriki.Identity.Services/             # Регистрация пользователей и вход по одноразовому токену
 │   │   ├── Dtoriki.OpenIddict.Data/               # Сущности OpenIddict с аудитом и snake_case-схемой
-│   │   └── Dtoriki.Mud.Authentication/            # Форма входа на MudBlazor и выдача куки
+│   │   └── Dtoriki.Mud.Authentication/            # Формы входа и регистрации на MudBlazor и выдача куки
 │   └── janus/                                     # Библиотеки приложения
 │       ├── Janus.DataProtection.Data/             # Хранение ключей Data Protection в базе
 │       ├── Janus.DataProtection.Data.Migrations/  # Миграции контекста ключей
 │       ├── Janus.Identity.Data/                   # Контекст Identity и OpenIddict для Janus
 │       └── Janus.Identity.Data.Migrations/        # Миграции контекста Identity
 └── apps/
-    └── Janus.Auth/                                # Сервер авторизации (OpenID Connect)
+    ├── Janus.Auth/                                # Сервер авторизации (OpenID Connect)
+    └── Janus.Api.Auth/                            # API управления пользователями
 ```
 
 ---
@@ -49,7 +50,7 @@ src/
 
 - `Dtoriki.Identity.Data` — сущности и контексты ASP.NET Core Identity с аудитом времени и мягким удалением. [Документация](../../src/libs/core/Dtoriki.Identity.Data/docs/README.md)
 
-- `Dtoriki.Identity.Services` — регистрация и удаление пользователей, проверка учётных данных и выдача одноразового токена входа. [Документация](../../src/libs/core/Dtoriki.Identity.Services/docs/README.md)
+- `Dtoriki.Identity.Services` — регистрация, удаление и блокировка пользователей, проверка учётных данных и выдача одноразового токена входа. [Документация](../../src/libs/core/Dtoriki.Identity.Services/docs/README.md)
 
 - `Dtoriki.Extensions.Assembly` — чтение встроенных ресурсов сборки: файлов конфигурации и корневых сертификатов.
 
@@ -59,7 +60,7 @@ src/
 
 - `Dtoriki.OpenIddict.Data` — сущности OpenIddict с аудитом времени и схемой в стиле lower_snake_case. [Документация](../../src/libs/core/Dtoriki.OpenIddict.Data/docs/README.md)
 
-- `Dtoriki.Mud.Authentication` — форма входа на MudBlazor и страница обмена одноразового токена на аутентификационную куку.
+- `Dtoriki.Mud.Authentication` — формы входа и регистрации на MudBlazor и страница обмена одноразового токена на аутентификационную куку.
 
 - `Janus.DataProtection.Data` — хранение ключей ASP.NET Core Data Protection в базе `janus`, в схеме `data_protection`. [Документация](../../src/libs/janus/Janus.DataProtection.Data/docs/README.md)
 
@@ -74,6 +75,8 @@ src/
 ## Приложения
 
 - `Janus.Auth` — сервер авторизации OpenID Connect на OpenIddict. [Архитектура](../architecture/auth-server.md)
+
+- `Janus.Api.Auth` — API профиля, пользователей и ролей. [Описание](../architecture/auth-server.md#api-управления-пользователями)
 
 ---
 

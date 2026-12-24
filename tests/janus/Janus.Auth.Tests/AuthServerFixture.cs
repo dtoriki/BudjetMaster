@@ -27,13 +27,16 @@ namespace Janus.Auth.Tests;
 internal sealed class AuthServerFixture : IAsyncDisposable
 {
     public const string CLIENT_ORIGIN = "https://client.test";
+    public const string USER_NAME = "tester";
+
+    // Отличается от адреса запросов: издатель берётся из настроек, а не из заголовка Host.
+    public const string ISSUER = "https://issuer.test/";
     public const string REDIRECT_URI = CLIENT_ORIGIN + "/authentication/login-callback";
 
     // Пара verifier/challenge из приложения B к RFC 7636.
     private const string CODE_VERIFIER = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk";
     private const string CODE_CHALLENGE = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM";
     private const string CLIENT_ID = "test-web";
-    private const string USER_NAME = "tester";
     private const string PASSWORD = "CorrectHorseBattery1!";
 
     private static readonly Uri _baseAddress = new("https://auth.test");
@@ -62,12 +65,12 @@ internal sealed class AuthServerFixture : IAsyncDisposable
         return new AuthServerFixture(connection, host);
     }
 
-    public static string BuildAuthorizeUri(string extraQuery = "")
+    public static string BuildAuthorizeUri(string extraQuery = "", string scope = "openid profile budget-api")
     {
         return "/connect/authorize?response_type=code"
             + $"&client_id={CLIENT_ID}"
             + $"&redirect_uri={Uri.EscapeDataString(REDIRECT_URI)}"
-            + $"&scope={Uri.EscapeDataString("openid profile budget-api")}"
+            + $"&scope={Uri.EscapeDataString(scope)}"
             + "&state=state-1"
             + $"&code_challenge={CODE_CHALLENGE}&code_challenge_method=S256"
             + extraQuery;
@@ -120,7 +123,19 @@ internal sealed class AuthServerFixture : IAsyncDisposable
         return response.Headers.Location!.OriginalString;
     }
 
-    public async Task<JsonElement> ExchangeCodeAsync(string code, CancellationToken cancellationToken)
+    public Task<JsonElement> RefreshAsync(string refreshToken, CancellationToken cancellationToken)
+    {
+        Dictionary<string, string> form = new()
+        {
+            ["grant_type"] = "refresh_token",
+            ["client_id"] = CLIENT_ID,
+            ["refresh_token"] = refreshToken,
+        };
+
+        return RequestTokensAsync(form, cancellationToken);
+    }
+
+    public Task<JsonElement> ExchangeCodeAsync(string code, CancellationToken cancellationToken)
     {
         Dictionary<string, string> form = new()
         {
@@ -131,9 +146,15 @@ internal sealed class AuthServerFixture : IAsyncDisposable
             ["code_verifier"] = CODE_VERIFIER,
         };
 
-        using HttpResponseMessage response = await _client.PostAsync("/connect/token", new FormUrlEncodedContent(form), cancellationToken);
+        return RequestTokensAsync(form, cancellationToken);
+    }
 
-        return JsonElement.Parse(await response.Content.ReadAsStringAsync(cancellationToken));
+    // Выполняет действие в отдельной области служб сервера.
+    public async Task<TResult> ExecuteAsync<TResult>(Func<IServiceProvider, Task<TResult>> action)
+    {
+        await using AsyncServiceScope scope = _host.Services.CreateAsyncScope();
+
+        return await action(scope.ServiceProvider);
     }
 
     public async ValueTask DisposeAsync()
@@ -142,6 +163,13 @@ internal sealed class AuthServerFixture : IAsyncDisposable
         await _host.StopAsync();
         _host.Dispose();
         await _connection.DisposeAsync();
+    }
+
+    private async Task<JsonElement> RequestTokensAsync(Dictionary<string, string> form, CancellationToken cancellationToken)
+    {
+        using HttpResponseMessage response = await _client.PostAsync("/connect/token", new FormUrlEncodedContent(form), cancellationToken);
+
+        return JsonElement.Parse(await response.Content.ReadAsStringAsync(cancellationToken));
     }
 
     private static IHost BuildHost(SqliteConnection connection)
@@ -155,6 +183,10 @@ internal sealed class AuthServerFixture : IAsyncDisposable
             ["AuthServer:Clients:0:ClientId"] = CLIENT_ID,
             ["AuthServer:Clients:0:RedirectUris:0"] = REDIRECT_URI,
             ["AuthServer:Clients:0:Scopes:0"] = "budget-api",
+            ["AuthServer:Clients:0:Scopes:1"] = "auth-api",
+            ["AuthServer:Issuer"] = ISSUER,
+            ["AuthServer:ApiResources:0"] = "test-api",
+            ["AuthServer:AuthApiResources:0"] = "test-auth-api",
         };
 
         return new HostBuilder()

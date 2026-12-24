@@ -10,16 +10,23 @@ namespace Janus.Auth;
 /// Регистрация клиентов и областей OpenIddict выполняется здесь, а не фоновой службой:
 /// к моменту приёма первого запроса реестр клиентов уже должен быть актуален, иначе
 /// первые обращения к эндпоинту авторизации получат отказ по неизвестному <c>client_id</c>.
+/// Первый администратор тоже создаётся до приёма запросов, пока его имя нельзя занять через форму регистрации.
 /// </remarks>
 internal sealed class DataFixMigrationResolver : IDataMigrationResolver
 {
     /// <inheritdoc/>
-    public Task MigrateDataAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken = default)
+    public async Task MigrateDataAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(serviceProvider);
 
-        OpenIddictSeeder seeder = serviceProvider.GetRequiredService<OpenIddictSeeder>();
+        await serviceProvider
+            .GetRequiredService<OpenIddictSeeder>()
+            .SeedAsync(serviceProvider, cancellationToken)
+            .ConfigureAwait(false);
 
-        return seeder.SeedAsync(serviceProvider, cancellationToken);
+        await serviceProvider
+            .GetRequiredService<AdministratorSeeder>()
+            .SeedAsync(serviceProvider, cancellationToken)
+            .ConfigureAwait(false);
     }
 }

@@ -1,3 +1,6 @@
+using Aspire.Hosting.Dotnet;
+using Microsoft.Extensions.Configuration;
+
 IDistributedApplicationBuilder builder = DistributedApplication.CreateBuilder(args);
 
 /*
@@ -26,9 +29,36 @@ IResourceBuilder<PostgresServerResource> postgres = builder
 IResourceBuilder<PostgresDatabaseResource> janusDb = postgres
     .AddDatabase("JanusDb", databaseName: "janus");
 
-builder
+IResourceBuilder<DotnetProjectResource> auth = builder
     .AddDotnetProject("auth", "../Janus.Auth/Janus.Auth.csproj")
     .WithReference(janusDb)
+    .WithHttpHealthCheck("/health", endpointName: "https")
     .WaitFor(janusDb);
+
+/*
+ * Первый администратор создаётся сервером авторизации, если его данные заданы в секретах AppHost:
+ *   dotnet user-secrets set "Administrator:UserName" "..." --project src/apps/Janus.AppHost
+ * и так же Administrator:Email и Administrator:Password. Без них приложение работает, но без администратора.
+ */
+IConfigurationSection administrator = builder.Configuration.GetSection("Administrator");
+if (administrator["Password"] is { Length: > 0 } administratorPassword)
+{
+    auth
+        .WithEnvironment("AuthServer__Administrator__UserName", administrator["UserName"])
+        .WithEnvironment("AuthServer__Administrator__Email", administrator["Email"])
+        .WithEnvironment(
+            "AuthServer__Administrator__Password",
+            builder.AddParameter("administrator-password", administratorPassword, secret: true));
+}
+
+/*
+ * API ждёт, пока сервер авторизации не ответит на проверку состояния: к этому моменту он уже применил
+ * миграции общей схемы identity. Само API миграции не применяет.
+ */
+builder
+    .AddDotnetProject("api-auth", "../Janus.Api.Auth/Janus.Api.Auth.csproj")
+    .WithReference(janusDb)
+    .WithEnvironment("AuthApi__Issuer", auth.GetEndpoint("https"))
+    .WaitFor(auth);
 
 await builder.Build().RunAsync();

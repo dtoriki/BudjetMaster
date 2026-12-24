@@ -1,0 +1,29 @@
+@page "/register"
+@namespace Janus.Auth.Pages
+@using Microsoft.AspNetCore.Authorization
+@attribute [AllowAnonymous]
+
+<PageTitle>Регистрация — Janus Ins & Outs</PageTitle>
+
+<MudPaper Class="pa-8" Elevation="4" MaxWidth="420px">
+    <MudText Typo="Typo.h5" Class="mb-6">Регистрация в Janus Ins & Outs</MudText>
+
+    <RegistrationForm ReturnUrl="@ReturnUrl"
+                      PasswordHint="Не менее 12 символов: строчные и заглавные латинские буквы, цифры и другие знаки." />
+
+    <MudText Class="mt-4" Align="Align.Center">
+        Уже есть учётная запись? <MudLink Href="@LoginUrl">Войти</MudLink>
+    </MudText>
+</MudPaper>
+
+@code {
+    /// <summary>
+    /// Возвращает или задаёт локальный адрес возврата после регистрации.
+    /// </summary>
+    [SupplyParameterFromQuery(Name = "returnUrl")]
+    private string? ReturnUrl { get; set; }
+
+    private string LoginUrl => string.IsNullOrWhiteSpace(ReturnUrl)
+        ? "/login"
+        : $"/login?returnUrl={Uri.EscapeDataString(ReturnUrl)}";
+}

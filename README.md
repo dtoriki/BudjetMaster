@@ -55,7 +55,7 @@ Janus/
 │   │   │   ├── Dtoriki.Identity.Data/         — сущности и контексты Identity
 │   │   │   ├── Dtoriki.Identity.Services/     — регистрация и вход по одноразовому токену
 │   │   │   ├── Dtoriki.OpenIddict.Data/       — сущности OpenIddict
-│   │   │   └── Dtoriki.Mud.Authentication/    — форма входа на MudBlazor
+│   │   │   └── Dtoriki.Mud.Authentication/    — формы входа и регистрации на MudBlazor
 │   │   └── janus/                             — библиотеки приложения
 │   │       ├── Janus.DataProtection.Data/     — ключи Data Protection в базе
 │   │       ├── Janus.DataProtection.Data.Migrations/
@@ -63,6 +63,7 @@ Janus/
 │   │       └── Janus.Identity.Data.Migrations/
 │   └── apps/
 │       ├── Janus.Auth/                        — сервер авторизации (OpenIddict)
+│       ├── Janus.Api.Auth/                    — API управления пользователями
 │       ├── Janus.Api/                         — REST API (планируется)
 │       └── Janus.Web/                         — Blazor WebAssembly (планируется)
 ├── tests/
@@ -117,6 +118,15 @@ pwsh ./run-migrationhelp.ps1
 ```bash
 dotnet run --project src/apps/Janus.Auth
 ```
+
+Запуск всего приложения вместе с базой:
+
+```bash
+dotnet run --project src/apps/Janus.AppHost
+```
+
+Как завести первого администратора, описано в разделе
+[Регистрация и первый администратор](./docs/architecture/auth-server.md#регистрация-и-первый-администратор).
 
 В среде разработки миграции применяются автоматически, а клиенты и области регистрируются
 из секции конфигурации `AuthServer`.
