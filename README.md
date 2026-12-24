@@ -2,7 +2,7 @@
 
 Приложение для учёта бюджета: транзакции, расчётные периоды, ежедневные лимиты, аналитика отклонений.
 
-**Платформа:** .NET 10 · Blazor WebAssembly · ASP.NET Core · PostgreSQL
+**Платформа:** .NET 11 · Blazor WebAssembly · ASP.NET Core · PostgreSQL
 
 ---
 
@@ -30,12 +30,12 @@
 
 | Слой | Технология |
 |------|-----------|
-| Веб-клиент | Blazor WebAssembly (.NET 10) |
-| API | ASP.NET Core 10 |
+| Веб-клиент | Blazor WebAssembly (.NET 11) |
+| API | ASP.NET Core 11 |
 | Авторизация | ASP.NET Core Identity + OpenIddict 7.x |
 | Интерфейс входа | Blazor Server + MudBlazor 9.x |
-| База данных | PostgreSQL 16 |
-| ORM | Entity Framework Core 10 |
+| База данных | PostgreSQL 18 |
+| ORM | Entity Framework Core 11 |
 | Тесты | xUnit v3, Moq |
 
 ---
@@ -89,7 +89,7 @@ Janus/
 
 ## Запуск
 
-Предварительные требования: .NET 10 SDK, PostgreSQL 16.
+Предварительные требования: .NET 11 SDK, PostgreSQL 18.
 
 Сборка решения:
 

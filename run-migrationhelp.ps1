@@ -32,7 +32,7 @@ Write-Host "Repository root: $PWD"
 
 # Проверка наличия dotnet
 if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) {
-    Write-Error "dotnet CLI не найден в PATH. Установите .NET 10 SDK и убедитесь, что 'dotnet' доступен."
+    Write-Error "dotnet CLI не найден в PATH. Установите .NET 11 SDK и убедитесь, что 'dotnet' доступен."
     exit 1
 }
 
