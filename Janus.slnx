@@ -21,6 +21,7 @@
   </Folder>
   <Folder Name="/src/" />
   <Folder Name="/src/apps/">
+    <Project Path="src/apps/Janus.Api.Auth/Janus.Api.Auth.csproj" />
     <Project Path="src/apps/Janus.AppHost/Janus.AppHost.csproj" />
     <Project Path="src/apps/Janus.Auth/Janus.Auth.csproj" />
   </Folder>
@@ -45,6 +46,7 @@
   </Folder>
   <Folder Name="/tests/" />
   <Folder Name="/tests/janus/">
+    <Project Path="tests/janus/Janus.Api.Auth.Tests/Janus.Api.Auth.Tests.csproj" />
     <Project Path="tests/janus/Janus.Auth.Tests/Janus.Auth.Tests.csproj" />
   </Folder>
   <Folder Name="/tests/core/">

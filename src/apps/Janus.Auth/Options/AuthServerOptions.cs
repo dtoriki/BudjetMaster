@@ -16,9 +16,14 @@ public sealed class AuthServerOptions
     public string Issuer { get; set; } = string.Empty;
 
     /// <summary>
-    /// Возвращает или задаёт список ресурсов (audience), которым адресована область <c>api</c>.
+    /// Возвращает или задаёт список ресурсов (audience), которым адресована область <c>budget-api</c>.
     /// </summary>
     public string[] ApiResources { get; set; } = [];
+
+    /// <summary>
+    /// Возвращает или задаёт список ресурсов (audience), которым адресована область <c>auth-api</c>.
+    /// </summary>
+    public string[] AuthApiResources { get; set; } = [];
 
     /// <summary>
     /// Возвращает или задаёт время жизни access-токена.
@@ -34,4 +39,9 @@ public sealed class AuthServerOptions
     /// Возвращает или задаёт список регистрируемых клиентских приложений.
     /// </summary>
     public OpenIddictClientOptions[] Clients { get; set; } = [];
+
+    /// <summary>
+    /// Возвращает или задаёт учётные данные первого администратора. Значение <see langword="null"/> означает, что администратор не создаётся.
+    /// </summary>
+    public AdministratorOptions? Administrator { get; set; }
 }

@@ -1,6 +1,7 @@
 using Dtoriki.Identity.Data.DependencyInjection;
 using Dtoriki.Identity.Data.Entities;
 using Dtoriki.Identity.Services.DependencyInjection;
+using Dtoriki.Identity.Services.Errors;
 using Dtoriki.Mud.Authentication;
 using Dtoriki.Mud.Authentication.DependencyInjection;
 using Dtoriki.OpenIddict.Data.DependencyInjection;
@@ -11,6 +12,7 @@ using Janus.Identity.Data;
 using Janus.Identity.Data.DependencyInjection;
 using Janus.ServiceDefaults;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.DependencyInjection;
 
 using static OpenIddict.Abstractions.OpenIddictConstants;
@@ -32,8 +34,6 @@ public sealed class AppStartup
     private const string DATA_PROTECTION_APPLICATION_NAME = "Janus.Auth";
     private const string LOGIN_PATH = "/login";
     private const string ACCESS_DENIED_PATH = "/access-denied";
-    private const int PASSWORD_MIN_LENGTH = 12;
-    private const int LOCKOUT_MAX_FAILED_ATTEMPTS = 5;
 
     private readonly IConfiguration _configuration;
     private readonly IWebHostEnvironment _environment;
@@ -78,12 +78,16 @@ public sealed class AppStartup
         ConfigureCors(services, authServerOptions);
 
         services.AddIdentityRegisterServices();
+        services.AddSelfRegistration(_configuration);
         services.AddMudBlazorAuthentication(_configuration, options => options.LoginUrl = LOGIN_PATH);
 
         services.AddSingleton<OpenIddictSeeder>();
+        services.AddSingleton<AdministratorSeeder>();
 
         services.AddRazorPages();
-        services.AddServerSideBlazor();
+        services
+            .AddServerSideBlazor()
+            .AddHubOptions(options => options.AddFilter<ClientAddressHubFilter>());
         services.AddControllers();
 
         services.AddDefaultServices(_configuration);
@@ -139,34 +143,27 @@ public sealed class AppStartup
             .Bind(_configuration.GetSection(AuthServerOptions.SECTION_NAME))
             .ValidateOnStart();
 
-        return _configuration
+        AuthServerOptions options = _configuration
             .GetRequiredSection(AuthServerOptions.SECTION_NAME)
             .Get<AuthServerOptions>()
             ?? throw new InvalidOperationException(
                 $"Секция конфигурации '{AuthServerOptions.SECTION_NAME}' отсутствует или не может быть привязана.");
+
+        if (!Uri.TryCreate(options.Issuer, UriKind.Absolute, out _))
+        {
+            throw new InvalidOperationException(
+                $"В секции конфигурации '{AuthServerOptions.SECTION_NAME}' в {nameof(AuthServerOptions.Issuer)} должен быть указан абсолютный адрес.");
+        }
+
+        return options;
     }
 
     private static void ConfigureIdentity(IServiceCollection services)
     {
         services
-            .AddIdentity<IdentityUserEntity, IdentityRoleEntity>(options =>
-            {
-                options.User.RequireUniqueEmail = true;
-                options.SignIn.RequireConfirmedAccount = false;
-                options.Password.RequiredLength = PASSWORD_MIN_LENGTH;
-                options.Lockout.MaxFailedAccessAttempts = LOCKOUT_MAX_FAILED_ATTEMPTS;
-                options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
-
-                /*
-                 * Имена клеймов приводятся к схеме OpenID Connect: без этого в токен попадут
-                 * длинные URI-клеймы WS-Federation, которых клиенты не ожидают.
-                 */
-                options.ClaimsIdentity.UserIdClaimType = Claims.Subject;
-                options.ClaimsIdentity.UserNameClaimType = Claims.Name;
-                options.ClaimsIdentity.RoleClaimType = Claims.Role;
-                options.ClaimsIdentity.EmailClaimType = Claims.Email;
-            })
+            .AddIdentity<IdentityUserEntity, IdentityRoleEntity>(options => options.ApplyJanusRules())
             .AddIdentityContextStores<JanusIdentityContext>()
+            .AddErrorDescriber<RussianIdentityErrorDescriber>()
             .AddDefaultTokenProviders();
 
         services.ConfigureApplicationCookie(options =>
@@ -208,6 +205,12 @@ public sealed class AppStartup
             .AddCore(options => options.UseDtorikiOpenIddictEntities<JanusIdentityContext>())
             .AddServer(options =>
             {
+                /*
+                 * Издатель задан явно: ресурсные серверы сверяют его с адресом из своих настроек,
+                 * а без этого он повторял бы адрес, по которому пришёл запрос.
+                 */
+                options.SetIssuer(authServerOptions.Issuer);
+
                 options
                     .SetAuthorizationEndpointUris("connect/authorize")
                     .SetTokenEndpointUris("connect/token")
@@ -226,7 +229,8 @@ public sealed class AppStartup
                     Scopes.Email,
                     Scopes.Roles,
                     Scopes.OfflineAccess,
-                    "budget-api");
+                    JanusScopes.BUDGET_API,
+                    JanusScopes.AUTH_API);
 
                 options.SetAccessTokenLifetime(authServerOptions.AccessTokenLifetime);
                 options.SetRefreshTokenLifetime(authServerOptions.RefreshTokenLifetime);

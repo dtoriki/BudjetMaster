@@ -1,6 +1,8 @@
 using Dtoriki.Identity.Data.DependencyInjection;
 using Dtoriki.Identity.Data.Entities;
 using Dtoriki.Identity.Services.DependencyInjection;
+using Dtoriki.Identity.Services.Errors;
+using Dtoriki.Identity.Services.Register;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -15,6 +17,7 @@ internal sealed class IdentityServicesFixture : IDisposable
 {
     public const string PASSWORD = "CorrectHorseBattery1!";
     public const int MAX_FAILED_ATTEMPTS = 3;
+    public const int REGISTRATION_LIMIT = 2;
 
     private readonly SqliteIdentityDatabase _database = new();
     private readonly ServiceProvider _serviceProvider;
@@ -27,9 +30,12 @@ internal sealed class IdentityServicesFixture : IDisposable
         services
             .AddIdentity<IdentityUserEntity, IdentityRoleEntity>(options => options.Lockout.MaxFailedAccessAttempts = MAX_FAILED_ATTEMPTS)
             .AddIdentityContextStores<TestIdentityContext>()
+            .AddErrorDescriber<RussianIdentityErrorDescriber>()
             .AddDefaultTokenProviders();
         services.AddIdentityRegisterServices();
         services.AddSign();
+        services.AddSelfRegistration();
+        services.Configure<SelfRegistrationOptions>(options => options.PermitLimit = REGISTRATION_LIMIT);
 
         _serviceProvider = services.BuildServiceProvider();
     }

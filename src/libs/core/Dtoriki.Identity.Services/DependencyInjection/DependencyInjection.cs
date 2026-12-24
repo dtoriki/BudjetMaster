@@ -3,6 +3,7 @@ using Dtoriki.Identity.Services.Sign;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Options;
 
 namespace Dtoriki.Identity.Services.DependencyInjection;
 
@@ -25,6 +26,34 @@ public static class DependencyInjection
         public IServiceCollection AddIdentityRegisterServices()
         {
             services.TryAddScoped<IUserRegisterService, UserRegisterService>();
+
+            return services;
+        }
+
+        /// <summary>
+        /// Регистрирует службу самостоятельной регистрации пользователей.
+        /// </summary>
+        /// <param name="configuration">Конфигурация, содержащая секцию <c>SelfRegistration</c>. Может быть <see langword="null"/> — тогда применяются значения по умолчанию.</param>
+        /// <returns>Ту же коллекцию сервисов для построения цепочки вызовов.</returns>
+        /// <remarks>
+        /// Служба регистрируется как singleton, поскольку хранит счётчики попыток. Для её работы нужны
+        /// службы, которые добавляют <c>AddIdentityRegisterServices</c> и <c>AddSign</c>.
+        /// </remarks>
+        public IServiceCollection AddSelfRegistration(IConfiguration? configuration = null)
+        {
+            OptionsBuilder<SelfRegistrationOptions> optionsBuilder = services
+                .AddOptions<SelfRegistrationOptions>()
+                .Validate(
+                    options => options.PermitLimit > 0 && options.Window > TimeSpan.Zero,
+                    $"В секции '{SelfRegistrationOptions.SECTION_NAME}' лимит и период должны быть больше нуля.")
+                .ValidateOnStart();
+
+            if (configuration is not null)
+            {
+                optionsBuilder.Bind(configuration.GetSection(SelfRegistrationOptions.SECTION_NAME));
+            }
+
+            services.TryAddSingleton<ISelfRegistrationService, SelfRegistrationService>();
 
             return services;
         }

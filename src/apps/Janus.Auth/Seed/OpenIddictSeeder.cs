@@ -1,4 +1,5 @@
 using Janus.Auth.Options;
+using Janus.Identity.Data;
 using Microsoft.Extensions.Options;
 using OpenIddict.Abstractions;
 
@@ -23,8 +24,6 @@ namespace Janus.Auth.Seed;
 /// <exception cref="InvalidOperationException"/>
 public sealed class OpenIddictSeeder
 {
-    private const string API_SCOPE_NAME = "budget-api";
-
     private readonly AuthServerOptions _options;
     private readonly ILogger<OpenIddictSeeder> _logger;
 
@@ -93,31 +92,49 @@ public sealed class OpenIddictSeeder
     {
         IOpenIddictScopeManager manager = provider.GetRequiredService<IOpenIddictScopeManager>();
 
-        OpenIddictScopeDescriptor descriptor = new()
+        OpenIddictScopeDescriptor budgetApi = new()
         {
-            Name = API_SCOPE_NAME,
+            Name = JanusScopes.BUDGET_API,
             DisplayName = "Janus API",
             Description = "Доступ к ресурсному API Janus.",
         };
 
-        foreach (string resource in _options.ApiResources)
+        await SeedScopeAsync(manager, budgetApi, _options.ApiResources, cancellationToken).ConfigureAwait(false);
+
+        OpenIddictScopeDescriptor authApi = new()
+        {
+            Name = JanusScopes.AUTH_API,
+            DisplayName = "Janus Auth API",
+            Description = "Доступ к профилю, пользователям и ролям Janus.",
+        };
+
+        await SeedScopeAsync(manager, authApi, _options.AuthApiResources, cancellationToken).ConfigureAwait(false);
+    }
+
+    private async Task SeedScopeAsync(
+        IOpenIddictScopeManager manager,
+        OpenIddictScopeDescriptor descriptor,
+        string[] resources,
+        CancellationToken cancellationToken)
+    {
+        foreach (string resource in resources)
         {
             descriptor.Resources.Add(resource);
         }
 
-        object? existing = await manager.FindByNameAsync(API_SCOPE_NAME, cancellationToken).ConfigureAwait(false);
+        object? existing = await manager.FindByNameAsync(descriptor.Name!, cancellationToken).ConfigureAwait(false);
         if (existing is null)
         {
             await manager.CreateAsync(descriptor, cancellationToken).ConfigureAwait(false);
 
-            _logger.LogInformation("Зарегистрирована область '{ScopeName}'.", API_SCOPE_NAME);
+            _logger.LogInformation("Зарегистрирована область '{ScopeName}'.", descriptor.Name);
 
             return;
         }
 
         await manager.UpdateAsync(existing, descriptor, cancellationToken).ConfigureAwait(false);
 
-        _logger.LogInformation("Обновлена область '{ScopeName}'.", API_SCOPE_NAME);
+        _logger.LogInformation("Обновлена область '{ScopeName}'.", descriptor.Name);
     }
 
     private async Task SeedClientsAsync(IServiceProvider provider, CancellationToken cancellationToken)

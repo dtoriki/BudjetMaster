@@ -3,6 +3,7 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 using Dtoriki.Identity.Data.Entities;
+using Dtoriki.Identity.Services.Blocking;
 using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
@@ -109,6 +110,14 @@ public sealed class AuthorizationController : Controller
         if (user is null)
         {
             return ForbidServerError("Пользователь, связанный с текущей сессией, не найден.");
+        }
+
+        if (user.IsBlocked)
+        {
+            // Сессия завершается, чтобы на этом же браузере можно было войти под другой учётной записью.
+            await _signInManager.SignOutAsync().ConfigureAwait(false);
+
+            return ForbidAccessDenied("Учётная запись заблокирована.");
         }
 
         object? application = await _applicationManager.FindByClientIdAsync(request.ClientId ?? string.Empty).ConfigureAwait(false);
@@ -290,6 +299,11 @@ public sealed class AuthorizationController : Controller
         return new ForbidResult([OpenIddictServerAspNetCoreDefaults.AuthenticationScheme], properties);
     }
 
+    private static ForbidResult ForbidAccessDenied(string description)
+    {
+        return BuildForbidResult(Errors.AccessDenied, description);
+    }
+
     private static ForbidResult ForbidInvalidClient(string description)
     {
         return BuildForbidResult(Errors.InvalidClient, description);
@@ -405,7 +419,7 @@ public sealed class AuthorizationController : Controller
             return ForbidInvalidGrant("Пользователь, связанный с предъявленным токеном, больше не существует.");
         }
 
-        if (!await _signInManager.CanSignInAsync(user).ConfigureAwait(false))
+        if (user.IsBlocked || !await _signInManager.CanSignInAsync(user).ConfigureAwait(false))
         {
             return ForbidInvalidGrant("Пользователю запрещён вход в систему.");
         }

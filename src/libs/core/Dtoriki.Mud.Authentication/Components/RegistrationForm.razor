@@ -1,0 +1,63 @@
+@namespace Dtoriki.Mud.Authentication.Components
+
+@if (IsCompleted)
+{
+    <MudAlert Severity="Severity.Success" Dense="true">Учётная запись создана. Теперь можно войти.</MudAlert>
+}
+else
+{
+    <EditForm Model="@Model" OnValidSubmit="@SubmitAsync">
+        <DataAnnotationsValidator />
+
+        @foreach (string error in Errors)
+        {
+            <MudAlert @key="error" Severity="Severity.Error" Class="mb-4" Dense="true">@error</MudAlert>
+        }
+
+        <MudTextField @bind-Value="Model.UserName"
+                      For="@(() => Model.UserName)"
+                      Label="Имя пользователя"
+                      Variant="Variant.Outlined"
+                      Immediate="true"
+                      Disabled="@IsBusy"
+                      Class="mb-4"
+                      UserAttributes="@(new Dictionary<string, object> { ["autocomplete"] = "username" })" />
+
+        <MudTextField @bind-Value="Model.Email"
+                      For="@(() => Model.Email)"
+                      Label="Email"
+                      Variant="Variant.Outlined"
+                      InputType="InputType.Email"
+                      Disabled="@IsBusy"
+                      Class="mb-4"
+                      UserAttributes="@(new Dictionary<string, object> { ["autocomplete"] = "email" })" />
+
+        <MudTextField @bind-Value="Model.Password"
+                      For="@(() => Model.Password)"
+                      Label="Пароль"
+                      Variant="Variant.Outlined"
+                      InputType="InputType.Password"
+                      Immediate="true"
+                      Disabled="@IsBusy"
+                      HelperText="@PasswordHint"
+                      Class="mb-4"
+                      UserAttributes="@(new Dictionary<string, object> { ["autocomplete"] = "new-password" })" />
+
+        <MudTextField @bind-Value="Model.PasswordConfirmation"
+                      For="@(() => Model.PasswordConfirmation)"
+                      Label="Повторите пароль"
+                      Variant="Variant.Outlined"
+                      InputType="InputType.Password"
+                      Disabled="@IsBusy"
+                      Class="mb-4"
+                      UserAttributes="@(new Dictionary<string, object> { ["autocomplete"] = "new-password" })" />
+
+        <MudButton ButtonType="ButtonType.Submit"
+                   Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   FullWidth="true"
+                   Disabled="@IsBusy">
+            @(IsBusy ? "Регистрация…" : "Зарегистрироваться")
+        </MudButton>
+    </EditForm>
+}
