@@ -29,6 +29,8 @@ src/
 │   ├── Dtoriki.Identity.Services/                  # Регистрация пользователей и вход по одноразовому токену
 │   ├── Dtoriki.OpenIddict.Data/                    # Сущности OpenIddict с аудитом и snake_case-схемой
 │   ├── Dtoriki.Mud.Authentication/                 # Форма входа на MudBlazor и выдача куки
+│   ├── Dtoriki.BudjetMaster.DataProtection.Data/   # Хранение ключей Data Protection в базе
+│   ├── Dtoriki.BudjetMaster.DataProtection.Data.Migrations/  # Миграции контекста ключей
 │   ├── Dtoriki.BudjetMaster.Identity.Data/         # Контекст Identity и OpenIddict для BudjetMaster
 │   └── Dtoriki.BudjetMaster.Identity.Data.Migrations/  # Миграции контекста Identity
 └── apps/
@@ -56,6 +58,10 @@ src/
 - `Dtoriki.OpenIddict.Data` — сущности OpenIddict с аудитом времени и схемой в стиле lower_snake_case. [Документация](../../src/libs/Dtoriki.OpenIddict.Data/docs/README.md)
 
 - `Dtoriki.Mud.Authentication` — форма входа на MudBlazor и страница обмена одноразового токена на аутентификационную куку.
+
+- `Dtoriki.BudjetMaster.DataProtection.Data` — хранение ключей ASP.NET Core Data Protection в базе `budjet_master`, в схеме `data_protection`. [Документация](../../src/libs/Dtoriki.BudjetMaster.DataProtection.Data/docs/README.md)
+
+- `Dtoriki.BudjetMaster.DataProtection.Data.Migrations` — сборка миграций контекста ключей. Содержит только сгенерированный код EF Core.
 
 - `Dtoriki.BudjetMaster.Identity.Data` — контекст сервера авторизации, объединяющий таблицы Identity и OpenIddict. [Документация](../../src/libs/Dtoriki.BudjetMaster.Identity.Data/docs/README.md)
 

@@ -262,6 +262,8 @@ src/
 │   ├── Dtoriki.Identity.Services/                      ← регистрация и вход по одноразовому токену
 │   ├── Dtoriki.OpenIddict.Data/                        ← сущности OpenIddict (snake_case, аудит)
 │   ├── Dtoriki.Mud.Authentication/                     ← форма входа на MudBlazor
+│   ├── Dtoriki.BudjetMaster.DataProtection.Data/       ← хранение ключей Data Protection
+│   ├── Dtoriki.BudjetMaster.DataProtection.Data.Migrations/  ← миграции контекста ключей
 │   ├── Dtoriki.BudjetMaster.Identity.Data/             ← контекст Identity + OpenIddict
 │   └── Dtoriki.BudjetMaster.Identity.Data.Migrations/  ← миграции контекста
 │
@@ -434,6 +436,10 @@ erDiagram
     OpenIddictAuthorizations ||--o{ OpenIddictTokens : "порождает"
 ```
 
+Ключи ASP.NET Core Data Protection, которыми защищены куки входа и antiforgery-токены, лежат в таблице
+`data_protection_keys` отдельной схемы `data_protection` той же базы. У неё собственный контекст
+`BudjetMasterDataProtectionContext` и собственная история миграций.
+
 Миграции создаются утилитой `MigrationHelp`: она обнаруживает design-time фабрику
 `BudjetMasterIdentityContextFactory` и размещает результат в сборке
 `Dtoriki.BudjetMaster.Identity.Data.Migrations`.
@@ -559,6 +565,7 @@ builder.Services.AddOidcAuthentication(options =>
 | Несколько устройств / вкладок | Каждая сессия получает свой `refresh_token`; отзыв одного не влияет на остальные |
 | Шифрование access-токена | Отключено: ресурсный сервер валидирует подпись локально по JWKS без обращения к auth-серверу |
 | Сертификаты | В среде разработки используются сертификаты разработки OpenIddict; для рабочей среды требуется настроить загрузку из защищённого хранилища |
+| Ключи Data Protection | Лежат в базе в открытом виде: шифрование сертификатом нужно подключить до развёртывания в рабочей среде |
 | Применение миграций при старте | Выполняется только в среде разработки; в рабочей среде схема накатывается отдельным шагом развёртывания |
 | 2FA | Ввод второго фактора не реализован; пользователю с включённым 2FA вход отклоняется |
 | Внешние провайдеры (Google, Apple) | Не реализовано |

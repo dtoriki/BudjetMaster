@@ -14,6 +14,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\libs\Dtoriki.BudjetMaster.ServiceDefaults\Dtoriki.BudjetMaster.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\..\libs\Dtoriki.BudjetMaster.DataProtection.Data\Dtoriki.BudjetMaster.DataProtection.Data.csproj" />
+    <ProjectReference Include="..\..\libs\Dtoriki.BudjetMaster.DataProtection.Data.Migrations\Dtoriki.BudjetMaster.DataProtection.Data.Migrations.csproj" />
     <ProjectReference Include="..\..\libs\Dtoriki.BudjetMaster.Identity.Data\Dtoriki.BudjetMaster.Identity.Data.csproj" />
     <ProjectReference Include="..\..\libs\Dtoriki.BudjetMaster.Identity.Data.Migrations\Dtoriki.BudjetMaster.Identity.Data.Migrations.csproj" />
     <ProjectReference Include="..\..\libs\Dtoriki.Hosting\Dtoriki.Hosting.csproj" />

@@ -1,5 +1,6 @@
 using Dtoriki.BudjetMaster.Auth.Options;
 using Dtoriki.BudjetMaster.Auth.Seed;
+using Dtoriki.BudjetMaster.DataProtection.Data.DependencyInjection;
 using Dtoriki.BudjetMaster.ServiceDefaults;
 using Dtoriki.BudjetMaster.Identity.Data;
 using Dtoriki.BudjetMaster.Identity.Data.DependencyInjection;
@@ -28,6 +29,7 @@ namespace Dtoriki.BudjetMaster.Auth;
 /// <exception cref="InvalidOperationException"/>
 public sealed class AppStartup
 {
+    private const string DATA_PROTECTION_APPLICATION_NAME = "Dtoriki.BudjetMaster.Auth";
     private const string LOGIN_PATH = "/login";
     private const string ACCESS_DENIED_PATH = "/access-denied";
     private const int PASSWORD_MIN_LENGTH = 12;
@@ -64,6 +66,12 @@ public sealed class AppStartup
         AuthServerOptions authServerOptions = BindAuthServerOptions(services);
 
         services.AddBudjetMasterIdentityData(_configuration);
+
+        /*
+         * Ключи хранятся в базе в открытом виде: шифрование подключается здесь же методом
+         * ProtectKeysWithCertificate, когда для рабочей среды появятся сертификаты.
+         */
+        services.AddBudjetMasterDataProtection(_configuration, DATA_PROTECTION_APPLICATION_NAME);
 
         ConfigureIdentity(services);
         ConfigureOpenIddict(services, authServerOptions);
