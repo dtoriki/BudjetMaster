@@ -1,6 +1,6 @@
 # Dtoriki.Data.Npgsql
 
-**Целевая платформа:** [.NET 10](https://learn.microsoft.com/dotnet/core/whats-new/dotnet-10)
+**Целевая платформа:** [.NET 11](https://learn.microsoft.com/dotnet/core/whats-new/dotnet-11/overview)
 
 **Зависимости:**
 

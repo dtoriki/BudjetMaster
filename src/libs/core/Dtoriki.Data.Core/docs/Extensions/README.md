@@ -1,6 +1,6 @@
 # Dtoriki.Data.Core.Extensions
 
-**Платформа:** .NET 10
+**Платформа:** .NET 11
 
 [← Документация библиотеки](../README.md)
 

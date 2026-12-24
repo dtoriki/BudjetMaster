@@ -1,6 +1,6 @@
 # Архитектура сервера авторизации — Janus Ins & Outs
 
-**Платформа:** .NET 10 · ASP.NET Core Identity · OpenIddict 7.x · PostgreSQL
+**Платформа:** .NET 11 · ASP.NET Core Identity · OpenIddict 7.x · PostgreSQL
 
 [← Назад к README](../../README.md)
 
@@ -43,12 +43,12 @@
 
 | Компонент | Технология | Назначение |
 |-----------|-----------|------------|
-| Веб-клиент | Blazor WebAssembly (.NET 10) | Основной клиент |
-| Фреймворк auth-сервера | ASP.NET Core 10 | Хост сервера авторизации |
+| Веб-клиент | Blazor WebAssembly (.NET 11) | Основной клиент |
+| Фреймворк auth-сервера | ASP.NET Core 11 | Хост сервера авторизации |
 | Управление пользователями | ASP.NET Core Identity | Хранение, хэши паролей, роли |
 | OAuth 2.0 / OIDC сервер | OpenIddict 7.x | Выдача и валидация токенов |
 | OIDC-клиент (WASM) | `Microsoft.AspNetCore.Components.WebAssembly.Authentication` | PKCE, хранение токенов |
-| Хранилище | PostgreSQL + EF Core 10 | Пользователи, приложения, токены |
+| Хранилище | PostgreSQL + EF Core 11 | Пользователи, приложения, токены |
 | Интерфейс входа | Blazor Server + MudBlazor 9.x | Форма входа сервера авторизации |
 | Токены | JWT (access) + opaque (refresh) | Стандартные форматы |
 
