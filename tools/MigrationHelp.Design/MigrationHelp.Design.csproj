@@ -18,10 +18,10 @@
 
   <ItemGroup>
     <ProjectReference Include="..\MigrationHelp.Common\MigrationHelp.Common.csproj" />
-    <ProjectReference Include="..\..\src\libs\Dtoriki.BudjetMaster.DataProtection.Data\Dtoriki.BudjetMaster.DataProtection.Data.csproj" />
-    <ProjectReference Include="..\..\src\libs\Dtoriki.BudjetMaster.DataProtection.Data.Migrations\Dtoriki.BudjetMaster.DataProtection.Data.Migrations.csproj" />
-    <ProjectReference Include="..\..\src\libs\Dtoriki.BudjetMaster.Identity.Data\Dtoriki.BudjetMaster.Identity.Data.csproj" />
-    <ProjectReference Include="..\..\src\libs\Dtoriki.BudjetMaster.Identity.Data.Migrations\Dtoriki.BudjetMaster.Identity.Data.Migrations.csproj" />
+    <ProjectReference Include="..\..\src\libs\janus\Janus.DataProtection.Data\Janus.DataProtection.Data.csproj" />
+    <ProjectReference Include="..\..\src\libs\janus\Janus.DataProtection.Data.Migrations\Janus.DataProtection.Data.Migrations.csproj" />
+    <ProjectReference Include="..\..\src\libs\janus\Janus.Identity.Data\Janus.Identity.Data.csproj" />
+    <ProjectReference Include="..\..\src\libs\janus\Janus.Identity.Data.Migrations\Janus.Identity.Data.Migrations.csproj" />
   </ItemGroup>
 
 </Project>

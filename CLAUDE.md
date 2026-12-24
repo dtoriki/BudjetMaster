@@ -1,10 +1,10 @@
-# BudjetMaster — инструкции для Claude
+# Janus Ins & Outs — инструкции для Claude
 
 ---
 
-# Coding Guidelines для проекта BudjetMaster (.NET 10)
+# Coding Guidelines для проекта Janus (.NET 10)
 
-> Настоящий документ является единым стандартом кодирования, документирования и ревью для проекта **BudjetMaster**.
+> Настоящий документ является единым стандартом кодирования, документирования и ревью для проекта **Janus**.
 > Все правила обязательны к соблюдению, если явно не указано иное.
 
 ---
@@ -278,7 +278,7 @@ throw new ArgumentNullException("amount");
 ```csharp
 using System;
 
-namespace Dtoriki.BudjetMaster.Domain.Entities;
+namespace Janus.Domain.Entities;
 
 public sealed class Transaction { }
 ```
@@ -377,7 +377,7 @@ public void MethodName_Condition_ExpectedResult() { }
 `internal` члены тоже должны быть покрыты тестами. Добавь в тестируемый проект файл `InternalsVisibleTo.cs`:
 
 ```csharp
-[assembly: InternalsVisibleTo("Dtoriki.BudjetMaster.<Module>.Tests")]
+[assembly: InternalsVisibleTo("Janus.<Module>.Tests")]
 ```
 
 ### 2.4. Именование файлов тестов
@@ -400,7 +400,7 @@ public void MethodName_Condition_ExpectedResult() { }
 - Не дублируй в `.csproj` настройки, уже заданные в `tests/Directory.Build.props`:
   `TargetFramework`, `Nullable`, `ImplicitUsings`, `IsPackable`, пакеты xunit/coverlet/SDK, `<Using Include="Xunit" />`.
 - Новый тестовый проект содержит только `<ProjectReference>` к тестируемой библиотеке.
-- Добавляй проект в `Dtoriki.BudjetMaster.slnx` в соответствующую папку.
+- Добавляй проект в `Janus.slnx` в соответствующую папку.
 - Не добавляй в `.csproj` ничего лишнего — минимальный проект, всё остальное наследуется из `Directory.Build.props`.
 
 ### 2.6. Воспроизведение багов через тест
@@ -627,7 +627,7 @@ IAnalyzer GetAnalyzer(IMetadata metadata);
 
 ### 5.3. Markdown-документация
 
-Единый стандарт для Markdown-документации библиотек и модулей проекта BudjetMaster.
+Единый стандарт для Markdown-документации библиотек и модулей проекта Janus.
 
 #### 5.3.1. Цели документа
 
@@ -822,7 +822,7 @@ string result = helper.Normalize(input); // "normalized value"
 
 **На уровне библиотек:** документация библиотеки **не должна упоминать библиотеки, которые зависят от неё**.
 
-> Пример: документация `BudjetMaster.Budget.Analyze` не должна упоминать `BudjetMaster.Budget.Analyze.Http.Api`.
+> Пример: документация `Janus.Budget.Analyze` не должна упоминать `Janus.Budget.Analyze.Http.Api`.
 
 **Интерфейсы и абстрактные члены в Markdown:**
 
@@ -952,4 +952,4 @@ flowchart LR
 
 ---
 
-*© Dtoriki.BudjetMaster — Coding Guidelines. Последнее обновление: 2026.*
+*© Janus Ins & Outs — Coding Guidelines. Последнее обновление: 2026.*

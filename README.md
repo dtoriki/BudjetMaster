@@ -1,4 +1,4 @@
-# Dtoriki.BudjetMaster
+# Janus Ins & Outs
 
 Приложение для учёта бюджета: транзакции, расчётные периоды, ежедневные лимиты, аналитика отклонений.
 
@@ -43,37 +43,39 @@
 ## Структура репозитория
 
 ```
-Dtoriki.BudjetMaster/
+Janus/
 ├── src/
 │   ├── libs/
-│   │   ├── Dtoriki.Data.Core/                          — базовые EF Core абстракции
-│   │   ├── Dtoriki.Data.Npgsql/                        — настройка EF Core под PostgreSQL
-│   │   ├── Dtoriki.Extensions.Assembly/                — чтение встроенных ресурсов
-│   │   ├── Dtoriki.Hosting/                            — контракты хоста и резолверов миграций
-│   │   ├── Dtoriki.Identity.HostDefault/               — основной и резервный хосты
-│   │   ├── Dtoriki.Identity.Data/                      — сущности и контексты Identity
-│   │   ├── Dtoriki.Identity.Services/                  — регистрация и вход по одноразовому токену
-│   │   ├── Dtoriki.OpenIddict.Data/                    — сущности OpenIddict
-│   │   ├── Dtoriki.Mud.Authentication/                 — форма входа на MudBlazor
-│   │   ├── Dtoriki.BudjetMaster.DataProtection.Data/   — ключи Data Protection в базе
-│   │   ├── Dtoriki.BudjetMaster.DataProtection.Data.Migrations/
-│   │   ├── Dtoriki.BudjetMaster.Identity.Data/         — контекст Identity + OpenIddict
-│   │   └── Dtoriki.BudjetMaster.Identity.Data.Migrations/
+│   │   ├── core/                              — общие библиотеки, не зависящие от приложения
+│   │   │   ├── Dtoriki.Data.Core/             — базовые EF Core абстракции
+│   │   │   ├── Dtoriki.Data.Npgsql/           — настройка EF Core под PostgreSQL
+│   │   │   ├── Dtoriki.Extensions.Assembly/   — чтение встроенных ресурсов
+│   │   │   ├── Dtoriki.Hosting/               — контракты хоста и резолверов миграций
+│   │   │   ├── Dtoriki.Identity.HostDefault/  — основной и резервный хосты
+│   │   │   ├── Dtoriki.Identity.Data/         — сущности и контексты Identity
+│   │   │   ├── Dtoriki.Identity.Services/     — регистрация и вход по одноразовому токену
+│   │   │   ├── Dtoriki.OpenIddict.Data/       — сущности OpenIddict
+│   │   │   └── Dtoriki.Mud.Authentication/    — форма входа на MudBlazor
+│   │   └── janus/                             — библиотеки приложения
+│   │       ├── Janus.DataProtection.Data/     — ключи Data Protection в базе
+│   │       ├── Janus.DataProtection.Data.Migrations/
+│   │       ├── Janus.Identity.Data/           — контекст Identity + OpenIddict
+│   │       └── Janus.Identity.Data.Migrations/
 │   └── apps/
-│       ├── Dtoriki.BudjetMaster.Auth/                  — сервер авторизации (OpenIddict)
-│       ├── Dtoriki.BudjetMaster.Api/                   — REST API (планируется)
-│       └── Dtoriki.BudjetMaster.Web/                   — Blazor WebAssembly (планируется)
+│       ├── Janus.Auth/                        — сервер авторизации (OpenIddict)
+│       ├── Janus.Api/                         — REST API (планируется)
+│       └── Janus.Web/                         — Blazor WebAssembly (планируется)
 ├── tests/
 ├── tools/
-│   ├── MigrationHelp/                                  — утилита создания миграций
-│   ├── MigrationHelp.Design/                           — design-time фабрики контекстов
+│   ├── MigrationHelp/                         — утилита создания миграций
+│   ├── MigrationHelp.Design/                  — design-time фабрики контекстов
 │   └── MigrationHelp.Common/
 ├── docs/
 │   ├── architecture/auth-server.md
 │   └── src/README.md
 ├── Directory.Build.props
 ├── Directory.Packages.props
-├── Dtoriki.BudjetMaster.slnx
+├── Janus.slnx
 └── README.md
 ```
 
@@ -92,13 +94,13 @@ Dtoriki.BudjetMaster/
 Сборка решения:
 
 ```bash
-dotnet build Dtoriki.BudjetMaster.slnx
+dotnet build Janus.slnx
 ```
 
 Запуск тестов:
 
 ```bash
-dotnet test Dtoriki.BudjetMaster.slnx
+dotnet test Janus.slnx
 ```
 
 Создание миграции для контекста Identity:
@@ -113,7 +115,7 @@ pwsh ./run-migrationhelp.ps1
 Запуск сервера авторизации:
 
 ```bash
-dotnet run --project src/apps/Dtoriki.BudjetMaster.Auth
+dotnet run --project src/apps/Janus.Auth
 ```
 
 В среде разработки миграции применяются автоматически, а клиенты и области регистрируются
@@ -121,4 +123,4 @@ dotnet run --project src/apps/Dtoriki.BudjetMaster.Auth
 
 ---
 
-*© Dtoriki.BudjetMaster — 2026.*
+*© Janus Ins & Outs — 2026.*
