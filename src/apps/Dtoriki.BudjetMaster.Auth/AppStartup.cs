@@ -197,7 +197,7 @@ public sealed class AppStartup
                     Scopes.Email,
                     Scopes.Roles,
                     Scopes.OfflineAccess,
-                    "api");
+                    "budget-api");
 
                 options.SetAccessTokenLifetime(authServerOptions.AccessTokenLifetime);
                 options.SetRefreshTokenLifetime(authServerOptions.RefreshTokenLifetime);
