@@ -195,6 +195,7 @@ internal sealed class AuthServerFixture : IAsyncDisposable
             .ConfigureWebHost(builder => builder
                 .UseTestServer()
                 .UseStartup<AppStartup>()
+                .UseStaticWebAssets()
                 .ConfigureServices(services =>
                 {
                     services.RemoveAll<DbContextOptions<JanusIdentityContext>>();

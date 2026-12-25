@@ -29,6 +29,7 @@
 - Задаёт цвета и шрифт Janus для светлой и тёмной тем MudBlazor.
 - Переключает тему и хранит выбор в браузере.
 - Содержит каркас страниц входа и регистрации с анимированным рисунком.
+- Содержит значки страницы для вкладки браузера и главного экрана.
 
 ---
 
@@ -61,6 +62,10 @@
 - `_content/Janus.Mud/janus.css` — шрифт Golos Text и оформление компонентов.
 
 - `_content/Janus.Mud/janus-flow.js` — модуль рисунка, его загружает `JanusFlow`.
+
+- `_content/Janus.Mud/favicon.svg` и `favicon-32.png` — значок вкладки: векторный и растровый 32×32 с прозрачным фоном.
+
+- `_content/Janus.Mud/apple-touch-icon.png` — значок 180×180 на тёмном фоне для главного экрана iPhone и iPad.
 
 ---
 
@@ -96,6 +101,9 @@ flowchart LR
 <script src="_content/Janus.Mud/janus-theme.js"></script>
 <link rel="stylesheet" href="_content/MudBlazor/MudBlazor.min.css" />
 <link rel="stylesheet" href="_content/Janus.Mud/janus.css" />
+<link rel="icon" type="image/png" sizes="32x32" href="_content/Janus.Mud/favicon-32.png" />
+<link rel="icon" type="image/svg+xml" href="_content/Janus.Mud/favicon.svg" />
+<link rel="apple-touch-icon" href="_content/Janus.Mud/apple-touch-icon.png" />
 ```
 
 Тема в корневой разметке:
