@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\libs\janus\Janus.Mud\Janus.Mud.csproj" />
+  </ItemGroup>
+
+</Project>

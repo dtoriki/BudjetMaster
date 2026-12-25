@@ -37,7 +37,7 @@ public partial class AuthenticationForm : ComponentBase
     /// Возвращает или задаёт заголовок формы.
     /// </summary>
     [Parameter]
-    public string Title { get; set; } = "Вход";
+    public string Title { get; set; } = "Вход в систему";
 
     /// <summary>
     /// Возвращает или задаёт локальный адрес возврата после успешного входа.

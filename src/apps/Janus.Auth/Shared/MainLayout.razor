@@ -1,15 +1,7 @@
 @namespace Janus.Auth.Shared
 @inherits LayoutComponentBase
+@layout RootLayout
 
-<MudThemeProvider />
-<MudPopoverProvider />
-<MudDialogProvider />
-<MudSnackbarProvider />
-
-<MudLayout>
-    <MudMainContent>
-        <MudContainer MaxWidth="MaxWidth.Small" Class="d-flex align-center justify-center" Style="min-height: 100vh;">
-            @Body
-        </MudContainer>
-    </MudMainContent>
-</MudLayout>
+<MudContainer MaxWidth="MaxWidth.Small" Class="d-flex align-center justify-center" Style="min-height: 100vh;">
+    @Body
+</MudContainer>

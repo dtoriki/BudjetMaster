@@ -1,0 +1,27 @@
+@namespace Janus.Mud.Components
+
+<div class="janus-auth">
+    <JanusFlow />
+    <JanusThemeSwitch Class="janus-auth__theme" />
+
+    <main class="janus-auth__side">
+        <div class="janus-auth__logo" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 32 32">
+                <path d="M13.5 6a10 10 0 0 0 0 20zM18.5 6a10 10 0 0 1 0 20z" fill="currentColor" />
+            </svg>
+        </div>
+        <MudText Typo="Typo.h1" Class="janus-auth__name">Janus</MudText>
+        <p class="janus-auth__subtitle">
+            <span class="janus-auth__ins">Ins</span> &amp; <span class="janus-auth__outs">Outs</span>
+        </p>
+
+        <div class="janus-auth__card">
+            @ChildContent
+        </div>
+
+        @if (Footer is not null)
+        {
+            <MudText Typo="Typo.body2" Class="janus-auth__footer">@Footer</MudText>
+        }
+    </main>
+</div>

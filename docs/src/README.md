@@ -34,7 +34,8 @@ src/
 │       ├── Janus.DataProtection.Data/             # Хранение ключей Data Protection в базе
 │       ├── Janus.DataProtection.Data.Migrations/  # Миграции контекста ключей
 │       ├── Janus.Identity.Data/                   # Контекст Identity и OpenIddict для Janus
-│       └── Janus.Identity.Data.Migrations/        # Миграции контекста Identity
+│       ├── Janus.Identity.Data.Migrations/        # Миграции контекста Identity
+│       └── Janus.Mud/                             # Тема MudBlazor, рисунок и каркас страниц входа
 └── apps/
     ├── Janus.Auth/                                # Сервер авторизации (OpenID Connect)
     └── Janus.Api.Auth/                            # API управления пользователями
@@ -69,6 +70,8 @@ src/
 - `Janus.Identity.Data` — контекст сервера авторизации, объединяющий таблицы Identity и OpenIddict. [Документация](../../src/libs/janus/Janus.Identity.Data/docs/README.md)
 
 - `Janus.Identity.Data.Migrations` — сборка миграций контекста сервера авторизации. Содержит только сгенерированный код EF Core.
+
+- `Janus.Mud` — тема MudBlazor в цветах Janus, переключатель темы, анимированный рисунок и каркас страниц входа и регистрации. [Документация](../../src/libs/janus/Janus.Mud/docs/README.md)
 
 ---
 

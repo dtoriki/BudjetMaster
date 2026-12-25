@@ -1,20 +1,20 @@
 @page "/register"
 @namespace Janus.Auth.Pages
+@layout RootLayout
 @using Microsoft.AspNetCore.Authorization
 @attribute [AllowAnonymous]
 
 <PageTitle>Регистрация — Janus Ins & Outs</PageTitle>
 
-<MudPaper Class="pa-8" Elevation="4" MaxWidth="420px">
-    <MudText Typo="Typo.h5" Class="mb-6">Регистрация в Janus Ins & Outs</MudText>
-
-    <RegistrationForm ReturnUrl="@ReturnUrl"
-                      PasswordHint="Не менее 12 символов: строчные и заглавные латинские буквы, цифры и другие знаки." />
-
-    <MudText Class="mt-4" Align="Align.Center">
+<AuthenticationFrame>
+    <ChildContent>
+        <RegistrationForm ReturnUrl="@ReturnUrl"
+                          PasswordHint="Не менее 12 символов: строчные и заглавные латинские буквы, цифры и другие знаки." />
+    </ChildContent>
+    <Footer>
         Уже есть учётная запись? <MudLink Href="@LoginUrl">Войти</MudLink>
-    </MudText>
-</MudPaper>
+    </Footer>
+</AuthenticationFrame>
 
 @code {
     /// <summary>

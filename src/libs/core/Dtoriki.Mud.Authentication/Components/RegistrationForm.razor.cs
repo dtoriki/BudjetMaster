@@ -8,7 +8,6 @@ namespace Dtoriki.Mud.Authentication.Components;
 /// Компонент формы регистрации на MudBlazor.
 /// </summary>
 /// <remarks>
-/// Компонент содержит только поля и кнопку: заголовок и подложку задаёт страница.
 /// После регистрации браузер полностью переходит на страницу <see cref="Routes.PERFORM_LOGIN"/>,
 /// которая обменивает одноразовый токен на куку и возвращает к прерванному запросу.
 /// Если адрес возврата не задан, вместо формы показывается сообщение об успехе.
@@ -26,6 +25,12 @@ public partial class RegistrationForm : ComponentBase
     /// </summary>
     [Inject]
     private NavigationManager NavigationManager { get; set; } = default!;
+
+    /// <summary>
+    /// Возвращает или задаёт заголовок формы.
+    /// </summary>
+    [Parameter]
+    public string Title { get; set; } = "Регистрация";
 
     /// <summary>
     /// Возвращает или задаёт локальный адрес возврата после регистрации.

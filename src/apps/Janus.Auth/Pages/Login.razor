@@ -1,11 +1,19 @@
 @page "/login"
 @namespace Janus.Auth.Pages
+@layout RootLayout
 @using Microsoft.AspNetCore.Authorization
 @attribute [AllowAnonymous]
 
 <PageTitle>Вход — Janus Ins & Outs</PageTitle>
 
-<AuthenticationForm Title="Вход в Janus Ins & Outs" ReturnUrl="@ReturnUrl" />
+<AuthenticationFrame>
+    <ChildContent>
+        <AuthenticationForm ReturnUrl="@ReturnUrl" />
+    </ChildContent>
+    <Footer>
+        Нет учётной записи? <MudLink Href="@RegisterUrl">Зарегистрироваться</MudLink>
+    </Footer>
+</AuthenticationFrame>
 
 @code {
     /// <summary>
@@ -15,4 +23,8 @@
     private string? ReturnUrlQuery { get; set; }
 
     private string ReturnUrl => string.IsNullOrWhiteSpace(ReturnUrlQuery) ? "/" : ReturnUrlQuery;
+
+    private string RegisterUrl => string.IsNullOrWhiteSpace(ReturnUrlQuery)
+        ? "/register"
+        : $"/register?returnUrl={Uri.EscapeDataString(ReturnUrlQuery)}";
 }

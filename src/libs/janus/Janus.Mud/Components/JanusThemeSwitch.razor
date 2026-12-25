@@ -1,0 +1,14 @@
+@namespace Janus.Mud.Components
+
+<div class="janus-theme-switch @Class" role="group" aria-label="Тема">
+    @foreach (ThemeOption option in _options)
+    {
+        <MudIconButton @key="option.Mode"
+                       Icon="@option.Icon"
+                       Class="@($"janus-theme-switch__item janus-theme-switch__item--{option.Name}")"
+                       OnClick="@(() => SelectAsync(option.Mode))"
+                       title="@option.Label"
+                       aria-label="@option.Label"
+                       aria-pressed="@(ThemeProvider?.Mode == option.Mode ? "true" : "false")" />
+    }
+</div>
