@@ -1,0 +1,8 @@
+@namespace Janus.Mud.Components
+
+<style>@((MarkupString)JanusTheme.CssVariables)</style>
+<MudThemeProvider Theme="@JanusTheme.Theme" IsDarkMode="@IsDark" ObserveSystemDarkModeChange="false" />
+
+<CascadingValue Value="this">
+    @ChildContent
+</CascadingValue>

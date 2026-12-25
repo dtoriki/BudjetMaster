@@ -269,7 +269,8 @@ src/
 │       ├── Janus.DataProtection.Data/              ← хранение ключей Data Protection
 │       ├── Janus.DataProtection.Data.Migrations/   ← миграции контекста ключей
 │       ├── Janus.Identity.Data/                    ← контекст Identity + OpenIddict
-│       └── Janus.Identity.Data.Migrations/         ← миграции контекста
+│       ├── Janus.Identity.Data.Migrations/         ← миграции контекста
+│       └── Janus.Mud/                              ← тема, рисунок и каркас страниц входа
 │
 └── apps/
     ├── Janus.Auth/                                 ← Auth Server

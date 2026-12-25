@@ -60,7 +60,8 @@ Janus/
 │   │       ├── Janus.DataProtection.Data/     — ключи Data Protection в базе
 │   │       ├── Janus.DataProtection.Data.Migrations/
 │   │       ├── Janus.Identity.Data/           — контекст Identity + OpenIddict
-│   │       └── Janus.Identity.Data.Migrations/
+│   │       ├── Janus.Identity.Data.Migrations/
+│   │       └── Janus.Mud/                     — тема, рисунок и каркас страниц входа
 │   └── apps/
 │       ├── Janus.Auth/                        — сервер авторизации (OpenIddict)
 │       ├── Janus.Api.Auth/                    — API управления пользователями
