@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Components.Server.Circuits;
 
-namespace Dtoriki.Blazor.Localization;
+namespace Dtoriki.Blazor.Localization.Server;
 
 /*
  * Каждое событие страницы Blazor Server начинается с культурой соединения, то есть с языком,

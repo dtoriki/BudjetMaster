@@ -1,0 +1,18 @@
+@namespace Janus.Budget.Mud.Components
+@inherits LocalizedComponentBase<BudgetMudTexts>
+
+<ul class="budget-list">
+    @foreach (CategoryDetails category in Categories)
+    {
+        <li @key="category.Id">
+            <button type="button" class="budget-row" @onclick="@(() => OnSelect.InvokeAsync(category))">
+                <span class="budget-row__name">@category.Name</span>
+            </button>
+        </li>
+    }
+</ul>
+@if (Categories.Count == 0)
+{
+    <p class="budget-list__empty">@EmptyText</p>
+}
+<button type="button" class="budget-link" @onclick="OnCreate">@Localizer[BudgetMudTexts.CATEGORY_NEW]</button>

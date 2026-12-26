@@ -19,6 +19,7 @@
     <ProjectReference Include="..\..\libs\janus\Janus.Identity.Data\Janus.Identity.Data.csproj" />
     <ProjectReference Include="..\..\libs\janus\Janus.Identity.Data.Migrations\Janus.Identity.Data.Migrations.csproj" />
     <ProjectReference Include="..\..\libs\janus\Janus.Mud\Janus.Mud.csproj" />
+    <ProjectReference Include="..\..\libs\core\Dtoriki.Blazor.Localization.Server\Dtoriki.Blazor.Localization.Server.csproj" />
     <ProjectReference Include="..\..\libs\janus\Janus.Mail.Data\Janus.Mail.Data.csproj" />
     <ProjectReference Include="..\..\libs\janus\Janus.Mail.Data.Migrations\Janus.Mail.Data.Migrations.csproj" />
     <ProjectReference Include="..\..\libs\janus\Janus.Mail.Layout\Janus.Mail.Layout.csproj" />

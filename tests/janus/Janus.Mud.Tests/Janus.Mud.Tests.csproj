@@ -1,5 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+  <!-- Тестам нужны службы, которых нет в библиотеке для браузера: журнал и контейнер зависимостей. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\..\..\src\libs\janus\Janus.Mud\Janus.Mud.csproj" />
   </ItemGroup>

@@ -1,6 +1,6 @@
 using System.Globalization;
 using System.Net;
-using Microsoft.AspNetCore.Builder;
+using Dtoriki.Blazor.Localization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.DependencyInjection;
@@ -22,7 +22,7 @@ internal sealed class ComponentRenderer : IAsyncDisposable
         _provider = new ServiceCollection()
             .AddLogging()
             .AddLocalization()
-            .Configure<RequestLocalizationOptions>(options => options.SupportedUICultures =
+            .Configure<BlazorLocalizationOptions>(options => options.Languages =
             [
                 CultureInfo.GetCultureInfo("ru"),
                 CultureInfo.GetCultureInfo("en"),

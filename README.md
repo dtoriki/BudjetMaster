@@ -18,11 +18,15 @@
 
 ## Что делает приложение
 
-- Хранит транзакции из нескольких источников: ручной ввод, импорт из файла, импорт через API.
+- Ведёт счета в рублях, доходы, расходы, переводы между своими счетами и плановые платежи.
+- Показывает на главной, откуда пришли и куда ушли деньги («Поток») и как меняется остаток («Время»).
+
+Планируется:
+
+- Импорт транзакций из файла и через API.
 - Ведёт расчётные периоды с бюджетным лимитом и ежедневным пересчётом остатков.
 - Показывает отклонение фактических трат от медианы за период.
 - Разбивает траты на настраиваемые зоны (число зон, названия и пороги — произвольные).
-- Поддерживает несколько счетов.
 
 ---
 
@@ -48,6 +52,8 @@ Janus/
 ├── src/
 │   ├── libs/
 │   │   ├── core/                              — общие библиотеки, не зависящие от приложения
+│   │   │   ├── Dtoriki.Blazor.Localization/   — смена языка страниц Blazor
+│   │   │   ├── Dtoriki.Blazor.Localization.Server/
 │   │   │   ├── Dtoriki.Data.Core/             — базовые EF Core абстракции
 │   │   │   ├── Dtoriki.Data.Npgsql/           — настройка EF Core под PostgreSQL
 │   │   │   ├── Dtoriki.Extensions.Assembly/   — чтение встроенных ресурсов
@@ -59,6 +65,10 @@ Janus/
 │   │   │   ├── Dtoriki.OpenIddict.Data/       — сущности OpenIddict
 │   │   │   └── Dtoriki.Mud.Authentication/    — формы входа и регистрации на MudBlazor
 │   │   └── janus/                             — библиотеки приложения
+│   │       ├── Janus.Budget.Contracts/        — запросы и ответы API бюджета
+│   │       ├── Janus.Budget.Data/             — счета и операции в базе
+│   │       ├── Janus.Budget.Data.Migrations/
+│   │       ├── Janus.Budget.Mud/              — компоненты главной страницы
 │   │       ├── Janus.DataProtection.Data/     — ключи Data Protection в базе
 │   │       ├── Janus.DataProtection.Data.Migrations/
 │   │       ├── Janus.Identity.Data/           — контекст Identity + OpenIddict
@@ -71,8 +81,8 @@ Janus/
 │       ├── Janus.Auth/                        — сервер авторизации (OpenIddict)
 │       ├── Janus.Api.Auth/                    — API управления пользователями
 │       ├── Janus.Mail.Worker/                 — отправка писем из очереди
-│       ├── Janus.Api/                         — REST API (планируется)
-│       └── Janus.Web/                         — Blazor WebAssembly (планируется)
+│       ├── Janus.Api/                         — API счетов, операций и отчётов
+│       └── Janus.Web/                         — веб-приложение на Blazor WebAssembly
 ├── tests/
 ├── tools/
 │   ├── MigrationHelp/                         — утилита создания миграций
@@ -80,6 +90,7 @@ Janus/
 │   └── MigrationHelp.Common/
 ├── docs/
 │   ├── architecture/auth-server.md
+│   ├── architecture/budget.md
 │   └── src/README.md
 ├── Directory.Build.props
 ├── Directory.Packages.props
@@ -92,6 +103,7 @@ Janus/
 ## Документация
 
 - [Архитектура сервера авторизации](./docs/architecture/auth-server.md)
+- [Бюджет и главная страница](./docs/architecture/budget.md)
 
 ---
 
@@ -132,7 +144,7 @@ dotnet run --project src/apps/Janus.Auth
 dotnet run --project src/apps/Janus.AppHost
 ```
 
-Для этого нужен Docker. Письма при таком запуске никуда не уходят: их показывает Mailpit, ссылка на него
+Веб-приложение откроется по адресу `https://localhost:5001`. Для запуска нужен Docker. Письма при таком запуске никуда не уходят: их показывает Mailpit, ссылка на него
 есть в панели Aspire. Если сервер авторизации запущен отдельно, письма ждут в базе, пока не запущен
 `Janus.Mail.Worker`; тот отправляет их на порт 1025 этого компьютера.
 

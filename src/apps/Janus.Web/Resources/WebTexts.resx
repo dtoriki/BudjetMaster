@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Sections" xml:space="preserve">
+    <value>Разделы</value>
+  </data>
+  <data name="SectionOverview" xml:space="preserve">
+    <value>Обзор</value>
+  </data>
+  <data name="SectionOperations" xml:space="preserve">
+    <value>Операции</value>
+  </data>
+  <data name="SectionAccounts" xml:space="preserve">
+    <value>Счета</value>
+  </data>
+  <data name="AddOperation" xml:space="preserve">
+    <value>Добавить операцию</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Категории</value>
+  </data>
+  <data name="ExpenseCategories" xml:space="preserve">
+    <value>Расходы</value>
+  </data>
+  <data name="IncomeCategories" xml:space="preserve">
+    <value>Доходы</value>
+  </data>
+  <data name="NoCategories" xml:space="preserve">
+    <value>Категорий пока нет. Создайте здесь или впишите при добавлении операции.</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>Выйти</value>
+  </data>
+  <data name="HomeTitle" xml:space="preserve">
+    <value>Главная</value>
+  </data>
+  <data name="NewAccountTitle" xml:space="preserve">
+    <value>Новый счёт</value>
+  </data>
+  <data name="NotFoundTitle" xml:space="preserve">
+    <value>Страница не найдена</value>
+  </data>
+  <data name="GoHome" xml:space="preserve">
+    <value>На главную</value>
+  </data>
+  <data name="Accounts" xml:space="preserve">
+    <value>Счета</value>
+  </data>
+  <data name="LastOperations" xml:space="preserve">
+    <value>Последние операции</value>
+  </data>
+  <data name="NoOperations" xml:space="preserve">
+    <value>Операций за период нет.</value>
+  </data>
+  <data name="Past" xml:space="preserve">
+    <value>Было</value>
+  </data>
+  <data name="Now" xml:space="preserve">
+    <value>Сейчас</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Будет</value>
+  </data>
+  <data name="NoPast" xml:space="preserve">
+    <value>За две недели операций не было.</value>
+  </data>
+  <data name="NoNext" xml:space="preserve">
+    <value>Плановых платежей нет. Добавьте операцию с будущей датой.</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>Не удалось получить данные. Проверьте связь и повторите.</value>
+  </data>
+  <data name="SaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить. Проверьте связь и повторите.</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="SignInFailed" xml:space="preserve">
+    <value>Не удалось войти</value>
+  </data>
+  <data name="SignInFailedText" xml:space="preserve">
+    <value>Сервер входа не ответил или отклонил запрос.</value>
+  </data>
+  <data name="SignOutFailed" xml:space="preserve">
+    <value>Не удалось выйти</value>
+  </data>
+</root>

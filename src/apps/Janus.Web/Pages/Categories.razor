@@ -1,0 +1,40 @@
+@page "/categories"
+@namespace Janus.Web.Pages
+@inherits LocalizedComponentBase<WebTexts>
+@attribute [Authorize]
+
+<PageTitle>@Localizer[WebTexts.CATEGORIES] · Janus</PageTitle>
+@if (_categories is null && !_isFailed)
+{
+    <WebLoading />
+}
+else
+{
+    <main class="budget-page">
+        <WebHeader>
+            <nav class="web-header__back"><a class="budget-link" href="">@Localizer[WebTexts.GO_HOME]</a></nav>
+        </WebHeader>
+
+        @if (_isFailed)
+        {
+            <div class="web-alert" role="alert">
+                <span>@Localizer[WebTexts.LOAD_FAILED]</span>
+                <button type="button" class="budget-link" @onclick="LoadAsync">@Localizer[WebTexts.RETRY]</button>
+            </div>
+        }
+
+        @if (_categories is not null)
+        {
+            <h1 class="budget-title">@Localizer[WebTexts.CATEGORIES]</h1>
+            <div class="budget-lists budget-lists--flow">
+                @foreach ((OperationKind kind, string key) in _sections)
+                {
+                    <section @key="kind">
+                        <h2>@Localizer[key]</h2>
+                        <CategoryList Categories="@(_categories.Where(category => category.Kind == kind).ToArray())" EmptyText="@Localizer[WebTexts.NO_CATEGORIES]" OnSelect="@(category => EditAsync(kind, category))" OnCreate="@(() => EditAsync(kind, null))" />
+                    </section>
+                }
+            </div>
+        }
+    </main>
+}

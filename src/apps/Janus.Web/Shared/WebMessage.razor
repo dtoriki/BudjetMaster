@@ -1,0 +1,27 @@
+@namespace Janus.Web.Shared
+@inherits LocalizedComponentBase<WebTexts>
+
+<main class="budget-page web-message">
+    <img src="_content/Janus.Mud/favicon.svg" width="72" height="72" alt="" />
+    <h1>@Title</h1>
+    @if (Text is not null)
+    {
+        <p>@Text</p>
+    }
+    <MudButton Variant="Variant.Filled" Color="Color.Primary" Href="/">@Localizer[WebTexts.GO_HOME]</MudButton>
+</main>
+
+@code {
+    /// <summary>
+    /// Возвращает или задаёт заголовок сообщения.
+    /// </summary>
+    [Parameter]
+    [EditorRequired]
+    public string Title { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Возвращает или задаёт пояснение под заголовком.
+    /// </summary>
+    [Parameter]
+    public string? Text { get; set; }
+}

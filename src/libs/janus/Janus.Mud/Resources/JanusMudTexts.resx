@@ -30,4 +30,31 @@
   <data name="FlowDescription" xml:space="preserve">
     <value>Доходы стекаются к кругу Janus, расходы расходятся из него</value>
   </data>
+  <data name="ProfileMenu" xml:space="preserve">
+    <value>Меню профиля</value>
+  </data>
+  <data name="ProfileMenuClose" xml:space="preserve">
+    <value>Закрыть меню</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="CalendarOpen" xml:space="preserve">
+    <value>Открыть календарь</value>
+  </data>
+  <data name="PreviousMonth" xml:space="preserve">
+    <value>Предыдущий месяц: {0}</value>
+  </data>
+  <data name="NextMonth" xml:space="preserve">
+    <value>Следующий месяц: {0}</value>
+  </data>
+  <data name="PreviousYear" xml:space="preserve">
+    <value>Предыдущий год: {0}</value>
+  </data>
+  <data name="NextYear" xml:space="preserve">
+    <value>Следующий год: {0}</value>
+  </data>
 </root>

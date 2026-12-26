@@ -1,0 +1,45 @@
+@namespace Janus.Budget.Mud.Components
+@inherits LocalizedComponentBase<BudgetMudTexts>
+
+<section class="budget-start">
+    <BudgetCanvas Drawing="startFirstAccount" Data="@(new FirstAccountDrawing(_isCreated))" />
+    <div class="budget-start__total" aria-live="polite">
+        <p>@(string.IsNullOrWhiteSpace(_name) ? Localizer[BudgetMudTexts.NOTHING_YET] : _name)</p>
+        <strong>@MoneyText.Format(_balance ?? 0)</strong>
+    </div>
+
+    @if (_isCreated)
+    {
+        <div class="budget-start__form">
+            <h1>@Localizer[BudgetMudTexts.ACCOUNT_CREATED, _name!]</h1>
+            <p>@Localizer[BudgetMudTexts.ACCOUNT_CREATED_TEXT]</p>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="OnComplete">@Localizer[BudgetMudTexts.GO_HOME]</MudButton>
+            <button type="button" class="budget-link" @onclick="Restart">@Localizer[BudgetMudTexts.ANOTHER_ACCOUNT]</button>
+        </div>
+    }
+    else
+    {
+        <form class="budget-start__form budget-form" novalidate @onsubmit="SaveAsync">
+            <h1>@Localizer[IsFirst ? BudgetMudTexts.FIRST_ACCOUNT_TITLE : BudgetMudTexts.NEW_ACCOUNT]</h1>
+            <p>@Localizer[IsFirst ? BudgetMudTexts.FIRST_ACCOUNT_TEXT : BudgetMudTexts.NEXT_ACCOUNT_TEXT]</p>
+            <div class="budget-chips" role="group" aria-label="@Localizer[BudgetMudTexts.FREQUENT_NAMES]">
+                @foreach (string key in _nameKeys)
+                {
+                    string name = Localizer[key];
+                    <button @key="key" type="button" aria-pressed="@(_name == name ? "true" : "false")" @onclick="@(() => _name = name)">@name</button>
+                }
+            </div>
+            <MudTextField @bind-Value="_name" Immediate="true" Label="@Localizer[BudgetMudTexts.FIELD_NAME]" Placeholder="@Localizer[BudgetMudTexts.NAME_PLACEHOLDER]" Variant="Variant.Outlined" MaxLength="BudgetLimits.ACCOUNT_NAME_MAX_LENGTH" autocomplete="off" Error="@(NameError is not null)" ErrorText="@NameError" />
+            <MoneyField @bind-Value="_balance" @bind-Value:after="@(() => _isBalanceTouched = true)" Label="@Localizer[BudgetMudTexts.FIELD_CURRENT_BALANCE]" ErrorText="@BalanceError" />
+            @if (_failure is not null)
+            {
+                <p class="budget-form__error" role="alert">@_failure</p>
+            }
+            <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary">@Localizer[BudgetMudTexts.CREATE_ACCOUNT]</MudButton>
+            @if (!IsFirst)
+            {
+                <button type="button" class="budget-link" @onclick="OnComplete">@Localizer[BudgetMudTexts.CANCEL]</button>
+            }
+        </form>
+    }
+</section>

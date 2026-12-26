@@ -1,0 +1,36 @@
+@namespace Janus.Budget.Mud.Components
+@inherits LocalizedComponentBase<BudgetMudTexts>
+
+<section class="budget-flow" aria-label="@Localizer[BudgetMudTexts.FLOW_TITLE]">
+    <BudgetCanvas Drawing="startFlow" Data="_drawing" />
+    <PeriodPicker Period="Period" PeriodChanged="PeriodChanged" Today="Today" FirstDay="Report.FirstOperationOn" />
+
+    <div class="budget-flow__total">
+        <p>@BalanceTitle</p>
+        <h1 class="@(MoneyText.Format(Report.ClosingBalance).Length > LONG_TEXT ? "budget-flow__long" : null)">@MoneyText.Format(Report.ClosingBalance)</h1>
+        <p>@BudgetLabels.GetChange(Localizer, Period.Kind, IncomeTotal - ExpenseTotal)</p>
+    </div>
+
+    <div class="budget-flow__side budget-flow__side--in">
+        <div class="budget-flow__sum">@Localizer[BudgetMudTexts.MONEY_IN]<strong>@MoneyText.Format(IncomeTotal)</strong></div>
+        @RenderLanes(_income, BudgetMudTexts.NO_INCOME)
+    </div>
+    <div class="budget-flow__side budget-flow__side--out">
+        <div class="budget-flow__sum">@Localizer[BudgetMudTexts.MONEY_OUT]<strong>@MoneyText.Format(ExpenseTotal)</strong></div>
+        @RenderLanes(_expenses, BudgetMudTexts.NO_EXPENSES)
+    </div>
+</section>
+
+@code {
+    private RenderFragment RenderLanes(FlowLane[] lanes, string emptyKey) =>
+        @<ul>
+            @foreach (FlowLane lane in lanes)
+            {
+                <li @key="lane"><span>@(lane.IsRest ? Localizer[BudgetMudTexts.CATEGORY_REST] : BudgetLabels.GetCategory(Localizer, lane.Category))</span><b>@MoneyText.Format(lane.Amount)</b></li>
+            }
+            @if (lanes.Length == 0)
+            {
+                <li><span>@Localizer[emptyKey]</span></li>
+            }
+        </ul>;
+}

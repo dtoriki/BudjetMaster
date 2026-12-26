@@ -1,0 +1,26 @@
+@namespace Janus.Web.Shared
+@inherits LocalizedComponentBase<WebTexts>
+@inject NavigationManager Navigation
+
+<header class="web-header">
+    <a class="web-header__logo" href=""><img src="_content/Janus.Mud/favicon.svg" width="30" height="30" alt="" />Janus</a>
+    @if (ChildContent is null)
+    {
+        <div class="web-header__space"></div>
+    }
+    @ChildContent
+    <AuthorizeView>
+        <JanusProfileMenu Name="@context.User.Identity?.Name" Email="@context.User.FindFirst("email")?.Value">
+            <button type="button" @onclick="@(() => Navigation.NavigateTo("categories"))">@Localizer[WebTexts.CATEGORIES]</button>
+            <button type="button" @onclick="@(() => Navigation.NavigateToLogout("authentication/logout"))">@Localizer[WebTexts.SIGN_OUT]</button>
+        </JanusProfileMenu>
+    </AuthorizeView>
+</header>
+
+@code {
+    /// <summary>
+    /// Возвращает или задаёт разделы и кнопки страницы между логотипом и меню профиля.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

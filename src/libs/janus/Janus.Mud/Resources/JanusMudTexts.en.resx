@@ -30,4 +30,31 @@
   <data name="FlowDescription" xml:space="preserve">
     <value>Income flows into the Janus circle, expenses flow out of it</value>
   </data>
+  <data name="ProfileMenu" xml:space="preserve">
+    <value>Profile menu</value>
+  </data>
+  <data name="ProfileMenuClose" xml:space="preserve">
+    <value>Close menu</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="CalendarOpen" xml:space="preserve">
+    <value>Open calendar</value>
+  </data>
+  <data name="PreviousMonth" xml:space="preserve">
+    <value>Previous month: {0}</value>
+  </data>
+  <data name="NextMonth" xml:space="preserve">
+    <value>Next month: {0}</value>
+  </data>
+  <data name="PreviousYear" xml:space="preserve">
+    <value>Previous year: {0}</value>
+  </data>
+  <data name="NextYear" xml:space="preserve">
+    <value>Next year: {0}</value>
+  </data>
 </root>

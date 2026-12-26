@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace Dtoriki.Blazor.Localization;
 
-// Язык, выбранный на открытой странице. До выбора действует язык запроса, которым страница открыта.
+// Язык, выбранный на открытой странице. До выбора действует язык, которым страница открыта.
 internal sealed class CircuitCulture
 {
     public CultureInfo? Selected { get; private set; }
@@ -14,6 +14,13 @@ internal sealed class CircuitCulture
 
         Selected = culture;
         Apply(culture);
+
+        // В браузере у приложения один пользователь, поэтому язык меняется сразу для всех следующих событий.
+        if (OperatingSystem.IsBrowser())
+        {
+            CultureInfo.DefaultThreadCurrentCulture = culture;
+            CultureInfo.DefaultThreadCurrentUICulture = culture;
+        }
     }
 
     public static void Apply(CultureInfo? culture)

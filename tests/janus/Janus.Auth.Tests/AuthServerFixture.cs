@@ -190,6 +190,7 @@ internal sealed class AuthServerFixture : IAsyncDisposable
             ["AuthServer:Clients:0:Scopes:0"] = "budget-api",
             ["AuthServer:Clients:0:Scopes:1"] = "auth-api",
             ["AuthServer:Issuer"] = ISSUER,
+            ["AuthServer:ApplicationUrl"] = CLIENT_ORIGIN,
             ["AuthServer:ApiResources:0"] = "test-api",
             ["AuthServer:AuthApiResources:0"] = "test-auth-api",
         };

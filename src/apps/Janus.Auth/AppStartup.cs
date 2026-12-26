@@ -1,4 +1,4 @@
-using Dtoriki.Blazor.Localization.DependencyInjection;
+using Dtoriki.Blazor.Localization.Server.DependencyInjection;
 using Dtoriki.Identity.Data.DependencyInjection;
 using Dtoriki.Identity.Data.Entities;
 using Dtoriki.Identity.Services.DependencyInjection;
@@ -18,6 +18,7 @@ using Janus.ServiceDefaults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 
 using static OpenIddict.Abstractions.OpenIddictConstants;
 
@@ -97,7 +98,7 @@ public sealed class AppStartup
         services.AddSingleton<AdministratorSeeder>();
 
         services.AddJanusLanguages();
-        services.AddBlazorLocalization();
+        services.AddBlazorServerLocalization();
         services.AddRazorPages();
         services
             .AddServerSideBlazor()
@@ -115,6 +116,11 @@ public sealed class AppStartup
     public void Configure(IApplicationBuilder application)
     {
         ArgumentNullException.ThrowIfNull(application);
+
+        string applicationUrl = application.ApplicationServices
+            .GetRequiredService<IOptions<AuthServerOptions>>()
+            .Value
+            .ApplicationUrl;
 
         if (_environment.IsDevelopment())
         {
@@ -146,6 +152,12 @@ public sealed class AppStartup
             endpoints.MapRazorPages();
             endpoints.MapControllers();
             endpoints.MapBlazorHub();
+
+            /*
+             * Своей главной страницы у сервера нет. Сюда приводит вход без адреса возврата: со страницы,
+             * открытой напрямую, после смены пароля или по истёкшему одноразовому токену.
+             */
+            endpoints.MapGet("/", () => Results.Redirect(applicationUrl));
             endpoints.MapFallbackToPage("/_Host");
             endpoints.MapDefaultEndpoints();
         });
@@ -168,6 +180,13 @@ public sealed class AppStartup
         {
             throw new InvalidOperationException(
                 $"В секции конфигурации '{AuthServerOptions.SECTION_NAME}' в {nameof(AuthServerOptions.Issuer)} должен быть указан абсолютный адрес.");
+        }
+
+        if (!Uri.TryCreate(options.ApplicationUrl, UriKind.Absolute, out Uri? applicationUrl)
+            || (applicationUrl.Scheme != Uri.UriSchemeHttps && applicationUrl.Scheme != Uri.UriSchemeHttp))
+        {
+            throw new InvalidOperationException(
+                $"В секции конфигурации '{AuthServerOptions.SECTION_NAME}' в {nameof(AuthServerOptions.ApplicationUrl)} должен быть указан адрес приложения.");
         }
 
         return options;

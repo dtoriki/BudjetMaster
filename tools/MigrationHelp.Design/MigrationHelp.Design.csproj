@@ -18,6 +18,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\MigrationHelp.Common\MigrationHelp.Common.csproj" />
+    <ProjectReference Include="..\..\src\libs\janus\Janus.Budget.Data\Janus.Budget.Data.csproj" />
+    <ProjectReference Include="..\..\src\libs\janus\Janus.Budget.Data.Migrations\Janus.Budget.Data.Migrations.csproj" />
     <ProjectReference Include="..\..\src\libs\janus\Janus.DataProtection.Data\Janus.DataProtection.Data.csproj" />
     <ProjectReference Include="..\..\src\libs\janus\Janus.DataProtection.Data.Migrations\Janus.DataProtection.Data.Migrations.csproj" />
     <ProjectReference Include="..\..\src\libs\janus\Janus.Identity.Data\Janus.Identity.Data.csproj" />

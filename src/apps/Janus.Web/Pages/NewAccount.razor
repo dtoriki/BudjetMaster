@@ -1,0 +1,13 @@
+@page "/accounts/new"
+@namespace Janus.Web.Pages
+@inherits LocalizedComponentBase<WebTexts>
+@attribute [Authorize]
+
+<PageTitle>@Localizer[WebTexts.NEW_ACCOUNT_TITLE] · Janus</PageTitle>
+<main class="budget-page">
+    <WebHeader />
+    @if (_isFirst is not null)
+    {
+        <NewAccountForm IsFirst="_isFirst.Value" OnSave="SaveAsync" OnComplete="@(() => Navigation.NavigateTo(string.Empty))" />
+    }
+</main>

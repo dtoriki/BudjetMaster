@@ -21,7 +21,8 @@
 src/
 ├── libs/
 │   ├── core/                                      # Общие библиотеки, не зависящие от приложения
-│   │   ├── Dtoriki.Blazor.Localization/           # Смена языка страниц Blazor Server без перезагрузки
+│   │   ├── Dtoriki.Blazor.Localization/           # Смена языка страниц Blazor без перезагрузки
+│   │   ├── Dtoriki.Blazor.Localization.Server/    # Смена языка в приложениях Blazor Server
 │   │   ├── Dtoriki.Data.Core/                     # Ядро работы с данными (EF Core, сущности, контекст)
 │   │   ├── Dtoriki.Data.Npgsql/                   # Настройка EF Core под PostgreSQL
 │   │   ├── Dtoriki.Extensions.Assembly/           # Чтение встроенных ресурсов сборки
@@ -33,6 +34,10 @@ src/
 │   │   ├── Dtoriki.OpenIddict.Data/               # Сущности OpenIddict с аудитом и snake_case-схемой
 │   │   └── Dtoriki.Mud.Authentication/            # Формы входа и регистрации на MudBlazor и выдача куки
 │   └── janus/                                     # Библиотеки приложения
+│       ├── Janus.Budget.Contracts/                # Запросы и ответы API бюджета
+│       ├── Janus.Budget.Data/                     # Счета и операции в базе
+│       ├── Janus.Budget.Data.Migrations/          # Миграции счетов и операций
+│       ├── Janus.Budget.Mud/                      # Компоненты главной страницы
 │       ├── Janus.DataProtection.Data/             # Хранение ключей Data Protection в базе
 │       ├── Janus.DataProtection.Data.Migrations/  # Миграции контекста ключей
 │       ├── Janus.Identity.Data/                   # Контекст Identity и OpenIddict для Janus
@@ -43,6 +48,8 @@ src/
 │       └── Janus.Mud/                             # Тема MudBlazor, рисунок и каркас страниц входа
 └── apps/
     ├── Janus.Auth/                                # Сервер авторизации (OpenID Connect)
+    ├── Janus.Api/                                 # API счетов, операций и отчётов
+    ├── Janus.Web/                                 # Веб-приложение на Blazor WebAssembly
     ├── Janus.Api.Auth/                            # API управления пользователями
     └── Janus.Mail.Worker/                         # Отправка писем из очереди
 ```
@@ -51,7 +58,9 @@ src/
 
 ## Библиотеки
 
-- `Dtoriki.Blazor.Localization` — смена языка страниц Blazor Server без перезагрузки. [Документация](../../src/libs/core/Dtoriki.Blazor.Localization/docs/README.md)
+- `Dtoriki.Blazor.Localization` — смена языка страниц Blazor без перезагрузки. [Документация](../../src/libs/core/Dtoriki.Blazor.Localization/docs/README.md)
+
+- `Dtoriki.Blazor.Localization.Server` — подключение смены языка к приложениям Blazor Server. [Документация](../../src/libs/core/Dtoriki.Blazor.Localization.Server/docs/README.md)
 
 - `Dtoriki.Data.Core` — ядро доступа к данным: контекст, сущности, EF-конфигурации, расширения. [Документация](../../src/libs/core/Dtoriki.Data.Core/docs/README.md)
 
@@ -73,6 +82,14 @@ src/
 
 - `Dtoriki.Mud.Authentication` — формы входа, регистрации, подтверждения адреса и восстановления пароля на MudBlazor и страница обмена одноразового токена на аутентификационную куку.
 
+- `Janus.Budget.Contracts` — запросы и ответы API бюджета и ограничения. [Документация](../../src/libs/janus/Janus.Budget.Contracts/docs/README.md)
+
+- `Janus.Budget.Data` — счета и операции в базе `janus`, в схеме `budget`. [Документация](../../src/libs/janus/Janus.Budget.Data/docs/README.md)
+
+- `Janus.Budget.Data.Migrations` — сборка миграций счетов и операций. Содержит только сгенерированный код EF Core.
+
+- `Janus.Budget.Mud` — компоненты главной страницы: «Поток», «Время», списки и окна. [Документация](../../src/libs/janus/Janus.Budget.Mud/docs/README.md)
+
 - `Janus.DataProtection.Data` — хранение ключей ASP.NET Core Data Protection в базе `janus`, в схеме `data_protection`. [Документация](../../src/libs/janus/Janus.DataProtection.Data/docs/README.md)
 
 - `Janus.DataProtection.Data.Migrations` — сборка миграций контекста ключей. Содержит только сгенерированный код EF Core.
@@ -87,13 +104,17 @@ src/
 
 - `Janus.Mail.Layout` — оформление писем в стиле страниц входа Janus. [Документация](../../src/libs/janus/Janus.Mail.Layout/docs/README.md)
 
-- `Janus.Mud` — тема MudBlazor в цветах Janus, переключатели темы и языка, анимированный рисунок и каркас страниц входа и регистрации. [Документация](../../src/libs/janus/Janus.Mud/docs/README.md)
+- `Janus.Mud` — тема MudBlazor в цветах Janus, переключатели темы и языка, меню профиля, анимированный рисунок и каркас страниц входа и регистрации. [Документация](../../src/libs/janus/Janus.Mud/docs/README.md)
 
 ---
 
 ## Приложения
 
 - `Janus.Auth` — сервер авторизации OpenID Connect на OpenIddict. [Архитектура](../architecture/auth-server.md)
+
+- `Janus.Api` — API счетов, операций и отчётов. [Описание](../architecture/budget.md#api-бюджета)
+
+- `Janus.Web` — веб-приложение с главной страницей. [Описание](../architecture/budget.md#веб-приложение)
 
 - `Janus.Api.Auth` — API профиля, пользователей и ролей. [Описание](../architecture/auth-server.md#api-управления-пользователями)
 

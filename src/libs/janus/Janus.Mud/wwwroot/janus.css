@@ -99,6 +99,121 @@ body {
     outline-color: var(--janus-action-text);
 }
 
+.janus-profile {
+    position: relative;
+    font: 400 16px/1.4 "Golos Text", system-ui, sans-serif;
+    color: var(--janus-text);
+}
+
+/* Открытое меню лежит поверх соседних блоков страницы. */
+.janus-profile:has(.janus-profile__menu) {
+    z-index: 6;
+}
+
+.janus-profile button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.janus-profile__button {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid var(--janus-line);
+    border-radius: 50%;
+    background: none;
+}
+
+.janus-profile .janus-profile__button {
+    font-weight: 600;
+}
+
+.janus-profile__backdrop {
+    position: fixed;
+    inset: 0;
+    border: 0;
+    background: none;
+}
+
+.janus-profile .janus-profile__backdrop {
+    cursor: default;
+}
+
+.janus-profile__menu {
+    position: absolute;
+    z-index: 1;
+    top: 56px;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-sizing: border-box;
+    width: 300px;
+    padding: 18px;
+    border: 1px solid var(--janus-line);
+    border-radius: 18px;
+    background: var(--mud-palette-surface);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .35);
+}
+
+.janus-profile__user {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--janus-line);
+    overflow-wrap: anywhere;
+}
+
+.janus-profile__user b {
+    font-weight: 600;
+}
+
+.janus-profile__user span {
+    font-size: 14px;
+    color: var(--janus-text-muted);
+}
+
+.janus-profile__setting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.janus-profile__actions {
+    display: flex;
+    flex-direction: column;
+    margin: 0 -10px -8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--janus-line);
+}
+
+.janus-profile__actions:empty {
+    display: none;
+}
+
+.janus-profile__actions button {
+    display: block;
+    height: 44px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 10px;
+    text-align: left;
+    background: none;
+}
+
+.janus-profile__actions button:hover {
+    background: var(--janus-background);
+}
+
+.janus-profile__button:focus-visible,
+.janus-profile__actions button:focus-visible {
+    outline: 2px solid var(--janus-text);
+    outline-offset: 2px;
+}
+
 .janus-auth {
     position: relative;
     box-sizing: border-box;

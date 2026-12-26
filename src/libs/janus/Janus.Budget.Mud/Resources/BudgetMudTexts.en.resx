@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CategoryRest" xml:space="preserve">
+    <value>Other categories</value>
+  </data>
+  <data name="NoCategory" xml:space="preserve">
+    <value>No category</value>
+  </data>
+  <data name="CategoryNew" xml:space="preserve">
+    <value>New category</value>
+  </data>
+  <data name="CategoryEdit" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="CategoryCreate" xml:space="preserve">
+    <value>Create “{0}”</value>
+  </data>
+  <data name="CategoryHint" xml:space="preserve">
+    <value>Pick or add</value>
+  </data>
+  <data name="CategoryWillBeCreated" xml:space="preserve">
+    <value>The category “{0}” will be added to your list.</value>
+  </data>
+  <data name="CategoryNameError" xml:space="preserve">
+    <value>Give the category a name.</value>
+  </data>
+  <data name="CategoryDeleteHint" xml:space="preserve">
+    <value>Transactions will stay, but without a category.</value>
+  </data>
+  <data name="Transfer" xml:space="preserve">
+    <value>Transfer</value>
+  </data>
+  <data name="Expense" xml:space="preserve">
+    <value>Expense</value>
+  </data>
+  <data name="Income" xml:space="preserve">
+    <value>Income</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>today</value>
+  </data>
+  <data name="Yesterday" xml:space="preserve">
+    <value>yesterday</value>
+  </data>
+  <data name="Tomorrow" xml:space="preserve">
+    <value>tomorrow</value>
+  </data>
+  <data name="DateWithYearFormat" xml:space="preserve">
+    <value>MMMM d, yyyy</value>
+  </data>
+  <data name="PeriodDay" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="PeriodMonth" xml:space="preserve">
+    <value>Month</value>
+  </data>
+  <data name="PeriodThreeMonths" xml:space="preserve">
+    <value>3 months</value>
+  </data>
+  <data name="PeriodSixMonths" xml:space="preserve">
+    <value>6 months</value>
+  </data>
+  <data name="PeriodTwelveMonths" xml:space="preserve">
+    <value>12 months</value>
+  </data>
+  <data name="PeriodAll" xml:space="preserve">
+    <value>All time</value>
+  </data>
+  <data name="PeriodPrevious" xml:space="preserve">
+    <value>Previous period</value>
+  </data>
+  <data name="PeriodNext" xml:space="preserve">
+    <value>Next period</value>
+  </data>
+  <data name="PeriodChoice" xml:space="preserve">
+    <value>Choose a period</value>
+  </data>
+  <data name="PeriodClose" xml:space="preserve">
+    <value>Close the period picker</value>
+  </data>
+  <data name="PeriodFrom" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="PeriodTo" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="PeriodApply" xml:space="preserve">
+    <value>Show this period</value>
+  </data>
+  <data name="ChangeDay" xml:space="preserve">
+    <value>{0} for the day</value>
+  </data>
+  <data name="ChangeMonth" xml:space="preserve">
+    <value>{0} for the month</value>
+  </data>
+  <data name="ChangeThreeMonths" xml:space="preserve">
+    <value>{0} over 3 months</value>
+  </data>
+  <data name="ChangeSixMonths" xml:space="preserve">
+    <value>{0} over 6 months</value>
+  </data>
+  <data name="ChangeTwelveMonths" xml:space="preserve">
+    <value>{0} over 12 months</value>
+  </data>
+  <data name="ChangeAll" xml:space="preserve">
+    <value>{0} over all time</value>
+  </data>
+  <data name="ChangeCustom" xml:space="preserve">
+    <value>{0} for the period</value>
+  </data>
+  <data name="FlowTitle" xml:space="preserve">
+    <value>Money flow for the period</value>
+  </data>
+  <data name="BalanceNow" xml:space="preserve">
+    <value>In your accounts now</value>
+  </data>
+  <data name="BalanceOn" xml:space="preserve">
+    <value>On {0}</value>
+  </data>
+  <data name="MoneyIn" xml:space="preserve">
+    <value>Money in</value>
+  </data>
+  <data name="MoneyOut" xml:space="preserve">
+    <value>Money out</value>
+  </data>
+  <data name="NoIncome" xml:space="preserve">
+    <value>No income</value>
+  </data>
+  <data name="NoExpenses" xml:space="preserve">
+    <value>No expenses</value>
+  </data>
+  <data name="TimeTitle" xml:space="preserve">
+    <value>Your money yesterday, today and tomorrow</value>
+  </data>
+  <data name="TimeChart" xml:space="preserve">
+    <value>Balance chart: two weeks back and two weeks ahead. The transactions are listed below.</value>
+  </data>
+  <data name="TimeNow" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="ForecastEnough" xml:space="preserve">
+    <value>You have enough until the income on {0}. The lowest point is {1}, {2}.</value>
+  </data>
+  <data name="ForecastShort" xml:space="preserve">
+    <value>You will be {1} short before the income on {0}.</value>
+  </data>
+  <data name="ForecastLowest" xml:space="preserve">
+    <value>In the next two weeks, the lowest point is {0}, {1}.</value>
+  </data>
+  <data name="ForecastShortOn" xml:space="preserve">
+    <value>On {0} you will be {1} short: planned expenses exceed your balance.</value>
+  </data>
+  <data name="ForecastEmpty" xml:space="preserve">
+    <value>Add a transaction with a future date to see a forecast here.</value>
+  </data>
+  <data name="ShowMore" xml:space="preserve">
+    <value>Show more</value>
+  </data>
+  <data name="NewAccount" xml:space="preserve">
+    <value>New account</value>
+  </data>
+  <data name="ViewGroup" xml:space="preserve">
+    <value>Home view</value>
+  </data>
+  <data name="ViewFlow" xml:space="preserve">
+    <value>Flow</value>
+  </data>
+  <data name="ViewTime" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="OperationNew" xml:space="preserve">
+    <value>New transaction</value>
+  </data>
+  <data name="OperationEdit" xml:space="preserve">
+    <value>Transaction</value>
+  </data>
+  <data name="OperationKind" xml:space="preserve">
+    <value>Transaction type</value>
+  </data>
+  <data name="FieldAmount" xml:space="preserve">
+    <value>Amount, ₽</value>
+  </data>
+  <data name="FieldAccount" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="FieldAccountFrom" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="FieldAccountTo" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="FieldCategory" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="FieldDate" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="FieldMcc" xml:space="preserve">
+    <value>Merchant (MCC)</value>
+  </data>
+  <data name="MccHint" xml:space="preserve">
+    <value>Code or name</value>
+  </data>
+  <data name="MccError" xml:space="preserve">
+    <value>Choose from the list or enter four digits.</value>
+  </data>
+  <data name="FieldTitle" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="FieldTitleHint" xml:space="preserve">
+    <value>Optional</value>
+  </data>
+  <data name="PlannedHint" xml:space="preserve">
+    <value>Planned: it will count towards your balance on that day.</value>
+  </data>
+  <data name="TransferNeedsAccounts" xml:space="preserve">
+    <value>You need a second account to make a transfer.</value>
+  </data>
+  <data name="AmountError" xml:space="preserve">
+    <value>Enter an amount above zero with at most two decimal places.</value>
+  </data>
+  <data name="BalanceError" xml:space="preserve">
+    <value>Enter an amount with at most two decimal places.</value>
+  </data>
+  <data name="DateError" xml:space="preserve">
+    <value>Choose a date.</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="DeleteConfirm" xml:space="preserve">
+    <value>Yes, delete</value>
+  </data>
+  <data name="AccountEdit" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="FieldName" xml:space="preserve">
+    <value>Account name</value>
+  </data>
+  <data name="FieldOpeningBalance" xml:space="preserve">
+    <value>Balance before the first transaction, ₽</value>
+  </data>
+  <data name="NameError" xml:space="preserve">
+    <value>Name the account so you can tell it from the others.</value>
+  </data>
+  <data name="FirstAccountTitle" xml:space="preserve">
+    <value>Where is your money now?</value>
+  </data>
+  <data name="FirstAccountText" xml:space="preserve">
+    <value>Create your first account: a card or a wallet. You can add the rest later.</value>
+  </data>
+  <data name="NextAccountText" xml:space="preserve">
+    <value>Name the account and enter what it holds now.</value>
+  </data>
+  <data name="FrequentNames" xml:space="preserve">
+    <value>Common names</value>
+  </data>
+  <data name="NameCard" xml:space="preserve">
+    <value>Card</value>
+  </data>
+  <data name="NameCash" xml:space="preserve">
+    <value>Cash</value>
+  </data>
+  <data name="NamePlaceholder" xml:space="preserve">
+    <value>For example, Card</value>
+  </data>
+  <data name="FieldCurrentBalance" xml:space="preserve">
+    <value>How much it holds now, ₽</value>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="AccountCreated" xml:space="preserve">
+    <value>Account “{0}” created</value>
+  </data>
+  <data name="AccountCreatedText" xml:space="preserve">
+    <value>Now record your first income or expense and the money will start to flow.</value>
+  </data>
+  <data name="GoHome" xml:space="preserve">
+    <value>Go to home page</value>
+  </data>
+  <data name="AnotherAccount" xml:space="preserve">
+    <value>Add another account</value>
+  </data>
+  <data name="NothingYet" xml:space="preserve">
+    <value>Nothing yet</value>
+  </data>
+</root>

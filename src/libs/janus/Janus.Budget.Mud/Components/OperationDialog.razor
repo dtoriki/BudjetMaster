@@ -1,0 +1,70 @@
+@namespace Janus.Budget.Mud.Components
+@inherits LocalizedComponentBase<BudgetMudTexts>
+
+<MudDialog Class="budget-dialog">
+    <TitleContent>
+        <h2>@Localizer[Operation is null ? BudgetMudTexts.OPERATION_NEW : BudgetMudTexts.OPERATION_EDIT]</h2>
+    </TitleContent>
+    <DialogContent>
+        <form id="@_formId" class="budget-form" novalidate @onsubmit="SaveAsync">
+            <div class="budget-segments" role="group" aria-label="@Localizer[BudgetMudTexts.OPERATION_KIND]">
+                @foreach ((OperationKind kind, string key) in _kinds)
+                {
+                    <button @key="kind" type="button" aria-pressed="@(kind == _kind ? "true" : "false")" @onclick="@(() => SelectKindAsync(kind))">@Localizer[key]</button>
+                }
+            </div>
+            <MoneyField @bind-Value="_amount" Label="@Localizer[BudgetMudTexts.FIELD_AMOUNT]" ErrorText="@GetError(_amount is null or <= 0, BudgetMudTexts.AMOUNT_ERROR)" AutoFocus="@(Operation is null)" />
+            <div class="budget-form__pair">
+                <MudSelect T="Guid" Value="_accountId" ValueChanged="SelectAccount" Label="@Localizer[IsTransfer ? BudgetMudTexts.FIELD_ACCOUNT_FROM : BudgetMudTexts.FIELD_ACCOUNT]" Variant="Variant.Outlined" ToStringFunc="GetAccountName">
+                    @foreach (AccountDetails account in Accounts)
+                    {
+                        <MudSelectItem @key="account.Id" T="Guid" Value="account.Id">@account.Name</MudSelectItem>
+                    }
+                </MudSelect>
+                @if (IsTransfer)
+                {
+                    <MudSelect @key="@("target")" T="Guid?" @bind-Value="_targetAccountId" Label="@Localizer[BudgetMudTexts.FIELD_ACCOUNT_TO]" Variant="Variant.Outlined" ToStringFunc="@(id => id is null ? string.Empty : GetAccountName(id.Value))">
+                        @foreach (AccountDetails account in Accounts.Where(account => account.Id != _accountId))
+                        {
+                            <MudSelectItem @key="account.Id" T="Guid?" Value="account.Id">@account.Name</MudSelectItem>
+                        }
+                    </MudSelect>
+                }
+                else
+                {
+                    <MudAutocomplete @key="_kind" T="string" @bind-Value="_category" SearchFunc="FindCategoriesAsync" CoerceValue="true" Strict="false" MaxItems="null" Label="@Localizer[BudgetMudTexts.FIELD_CATEGORY]" Placeholder="@Localizer[BudgetMudTexts.CATEGORY_HINT]" Variant="Variant.Outlined" MaxLength="BudgetLimits.CATEGORY_NAME_MAX_LENGTH" autocomplete="off">
+                        <ItemTemplate Context="category">@(IsNewCategory(category) ? Localizer[BudgetMudTexts.CATEGORY_CREATE, category] : category)</ItemTemplate>
+                    </MudAutocomplete>
+                }
+            </div>
+            <div class="budget-form__pair">
+                <MudDatePicker @bind-Date="_date" Label="@Localizer[BudgetMudTexts.FIELD_DATE]" Variant="Variant.Outlined" Culture="@CultureInfo.CurrentCulture" Editable="true" Error="@(GetError(_date is null, BudgetMudTexts.DATE_ERROR) is not null)" ErrorText="@GetError(_date is null, BudgetMudTexts.DATE_ERROR)" />
+                @if (!IsTransfer)
+                {
+                    <MudAutocomplete T="string" Value="_mcc" ValueChanged="SelectMccAsync" SearchFunc="FindMccsAsync" ToStringFunc="@(code => MccNames.GetLabel(Mccs, code))" CoerceValue="true" Strict="false" MaxItems="null" Label="@Localizer[BudgetMudTexts.FIELD_MCC]" Placeholder="@Localizer[BudgetMudTexts.MCC_HINT]" Variant="Variant.Outlined" autocomplete="off" Error="@(GetError(IsMccInvalid, BudgetMudTexts.MCC_ERROR) is not null)" ErrorText="@GetError(IsMccInvalid, BudgetMudTexts.MCC_ERROR)" />
+                }
+                <MudTextField Class="@(IsTransfer ? null : "budget-form__wide")" @bind-Value="_title" Label="@Localizer[BudgetMudTexts.FIELD_TITLE]" Placeholder="@Localizer[BudgetMudTexts.FIELD_TITLE_HINT]" Variant="Variant.Outlined" MaxLength="BudgetLimits.OPERATION_TITLE_MAX_LENGTH" autocomplete="off" />
+            </div>
+            @if (IsNewCategory(_category))
+            {
+                <p class="budget-form__hint">@Localizer[BudgetMudTexts.CATEGORY_WILL_BE_CREATED, _category!.Trim()]</p>
+            }
+            @if (_date > Today.ToDateTime(TimeOnly.MinValue))
+            {
+                <p class="budget-form__hint">@Localizer[BudgetMudTexts.PLANNED_HINT]</p>
+            }
+            @if (_failure is not null)
+            {
+                <p class="budget-form__error" role="alert">@_failure</p>
+            }
+        </form>
+    </DialogContent>
+    <DialogActions>
+        @if (OnDelete is not null)
+        {
+            <button type="button" class="budget-link budget-link--start" @onclick="DeleteAsync">@Localizer[_isDeleteAsked ? BudgetMudTexts.DELETE_CONFIRM : BudgetMudTexts.DELETE]</button>
+        }
+        <button type="button" class="budget-link" @onclick="@(() => Dialog.Cancel())">@Localizer[BudgetMudTexts.CANCEL]</button>
+        <MudButton form="@_formId" ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary">@Localizer[BudgetMudTexts.SAVE]</MudButton>
+    </DialogActions>
+</MudDialog>

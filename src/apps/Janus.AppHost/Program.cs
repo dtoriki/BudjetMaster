@@ -78,6 +78,25 @@ builder
     .WaitFor(auth);
 
 /*
+ * API бюджета само применяет миграции своей схемы budget. Сервер авторизации нужен ему,
+ * чтобы проверять токены.
+ */
+IResourceBuilder<DotnetProjectResource> api = builder
+    .AddDotnetProject("api", "../Janus.Api/Janus.Api.csproj")
+    .WithReference(janusDb)
+    .WithEnvironment("Api__Issuer", auth.GetEndpoint("https"))
+    .WithHttpHealthCheck("/health", endpointName: "https")
+    .WaitFor(auth);
+
+/*
+ * Веб-приложение работает в браузере, поэтому адреса берёт не из окружения, а из wwwroot/appsettings.Development.json.
+ */
+builder
+    .AddDotnetProject("web", "../Janus.Web/Janus.Web.csproj")
+    .WaitFor(auth)
+    .WaitFor(api);
+
+/*
  * Отправка ждёт сервер авторизации по той же причине: таблицу очереди создают его миграции.
  * Только этому приложению нужен почтовый сервер, остальные лишь ставят письма в очередь.
  */

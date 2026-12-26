@@ -1,5 +1,4 @@
 using System.Globalization;
-using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -13,7 +12,7 @@ namespace Dtoriki.Blazor.Localization.Components;
 /// <remarks>
 /// Язык выбирает нажатие на элемент с атрибутом <c>data-set-language</c>. Страница должна подключать скрипт
 /// <c>_content/Dtoriki.Blazor.Localization/language.js</c>: он запоминает выбор в cookie и сообщает о нём компоненту.
-/// Доступны языки из <see cref="RequestLocalizationOptions.SupportedUICultures"/>.
+/// Доступны языки из <see cref="BlazorLocalizationOptions.Languages"/>.
 /// </remarks>
 public partial class LanguageProvider : ComponentBase, IAsyncDisposable
 {
@@ -42,7 +41,7 @@ public partial class LanguageProvider : ComponentBase, IAsyncDisposable
     /// Возвращает или задаёт параметры, которые содержат доступные языки.
     /// </summary>
     [Inject]
-    private IOptions<RequestLocalizationOptions> Options { get; set; } = default!;
+    private IOptions<BlazorLocalizationOptions> Options { get; set; } = default!;
 
     /// <summary>
     /// Возвращает или задаёт содержимое, которому доступен язык.
@@ -62,7 +61,7 @@ public partial class LanguageProvider : ComponentBase, IAsyncDisposable
     [JSInvokable]
     public void OnLanguageChanged(string language)
     {
-        CultureInfo? culture = Options.Value.SupportedUICultures?
+        CultureInfo? culture = Options.Value.Languages
             .FirstOrDefault(supported => string.Equals(supported.Name, language, StringComparison.OrdinalIgnoreCase));
 
         if (culture is null || culture.Equals(Culture))

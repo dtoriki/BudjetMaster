@@ -1,6 +1,8 @@
 /*
  * Меняет язык страницы по нажатию на элемент с атрибутом data-set-language.
  * Действующий язык содержит атрибут lang элемента html, выбор хранит cookie ASP.NET Core.
+ * Страница, которую выводит не сервер, перечисляет языки в атрибуте data-languages тега script. Язык тогда берётся
+ * из cookie, затем из настроек браузера, а если ни один не подошёл, действует первый из списка.
  */
 (() => {
     const COOKIE_NAME = '.AspNetCore.Culture';
@@ -8,6 +10,7 @@
 
     const root = document.documentElement;
     const subscribers = new Set();
+    const languages = document.currentScript?.dataset.languages?.split(' ') ?? [];
 
     // Выбор, сделанный до подключения Blazor, передаётся при подписке.
     let selected = null;
@@ -21,6 +24,18 @@
 
     function notify(subscriber) {
         return subscriber.invokeMethodAsync('OnLanguageChanged', selected);
+    }
+
+    function detect() {
+        const cookie = document.cookie.split('; ').find(item => item.startsWith(`${COOKIE_NAME}=`)) ?? '';
+        const saved = decodeURIComponent(cookie).match(/uic=([\w-]+)/)?.[1];
+        const wanted = [saved, ...navigator.languages].filter(Boolean).map(language => language.split('-')[0]);
+
+        return wanted.find(language => languages.includes(language)) ?? languages[0];
+    }
+
+    if (languages.length > 0) {
+        root.lang = detect();
     }
 
     async function select(language) {

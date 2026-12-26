@@ -1,0 +1,29 @@
+@namespace Janus.Budget.Mud.Components
+@inherits LocalizedComponentBase<BudgetMudTexts>
+
+<MudDialog Class="budget-dialog" DefaultFocus="@(Category is null ? DefaultFocus.FirstChild : DefaultFocus.Element)">
+    <TitleContent>
+        <h2>@Localizer[Category is null ? BudgetMudTexts.CATEGORY_NEW : BudgetMudTexts.CATEGORY_EDIT]</h2>
+    </TitleContent>
+    <DialogContent>
+        <form id="@_formId" class="budget-form" novalidate @onsubmit="SaveAsync">
+            <MudTextField @bind-Value="_name" Label="@Localizer[BudgetMudTexts.FIELD_TITLE]" Variant="Variant.Outlined" MaxLength="BudgetLimits.CATEGORY_NAME_MAX_LENGTH" autocomplete="off" Error="@(NameError is not null)" ErrorText="@NameError" />
+            @if (_isDeleteAsked)
+            {
+                <p class="budget-form__hint" role="status">@Localizer[BudgetMudTexts.CATEGORY_DELETE_HINT]</p>
+            }
+            @if (_failure is not null)
+            {
+                <p class="budget-form__error" role="alert">@_failure</p>
+            }
+        </form>
+    </DialogContent>
+    <DialogActions>
+        @if (OnDelete is not null)
+        {
+            <button type="button" class="budget-link budget-link--start" @onclick="DeleteAsync">@Localizer[_isDeleteAsked ? BudgetMudTexts.DELETE_CONFIRM : BudgetMudTexts.DELETE]</button>
+        }
+        <button type="button" class="budget-link" @onclick="@(() => Dialog.Cancel())">@Localizer[BudgetMudTexts.CANCEL]</button>
+        <MudButton form="@_formId" ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary">@Localizer[BudgetMudTexts.SAVE]</MudButton>
+    </DialogActions>
+</MudDialog>

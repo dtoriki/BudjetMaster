@@ -1,0 +1,67 @@
+@page "/"
+@namespace Janus.Web.Pages
+@inherits LocalizedComponentBase<WebTexts>
+@attribute [Authorize]
+
+<PageTitle>@Localizer[WebTexts.HOME_TITLE] · Janus</PageTitle>
+@if (_accounts.Length == 0 && !_isFailed)
+{
+    <WebLoading />
+}
+else
+{
+    <main class="budget-page web-page--sections" id="overview">
+        <WebHeader>
+            <nav class="web-header__sections" aria-label="@Localizer[WebTexts.SECTIONS]">
+                <a href="#overview">@Localizer[WebTexts.SECTION_OVERVIEW]</a>
+                <a href="#operations">@Localizer[WebTexts.SECTION_OPERATIONS]</a>
+                <a href="#accounts">@Localizer[WebTexts.SECTION_ACCOUNTS]</a>
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="@(_accounts.Length == 0)" aria-label="@Localizer[WebTexts.ADD_OPERATION]" OnClick="@(() => EditOperationAsync(null))">
+                    <MudIcon Icon="@Icons.Material.Filled.Add" Size="Size.Small" /><span class="web-header__add">&nbsp;@Localizer[WebTexts.ADD_OPERATION]</span>
+                </MudButton>
+            </nav>
+            <HomeViewSwitch Value="_view" ValueChanged="SelectViewAsync" />
+        </WebHeader>
+
+        @if (_isFailed)
+        {
+            <div class="web-alert" role="alert">
+                <span>@Localizer[WebTexts.LOAD_FAILED]</span>
+                <button type="button" class="budget-link" @onclick="LoadAsync">@Localizer[WebTexts.RETRY]</button>
+            </div>
+        }
+
+        @if (_view == HomeView.Flow && _report is not null)
+        {
+            <MoneyFlow Report="_report" Period="_shownPeriod" PeriodChanged="SelectPeriodAsync" Today="_today" />
+            <div class="budget-lists budget-lists--flow">
+                <section id="accounts">
+                    <h2>@Localizer[WebTexts.ACCOUNTS]</h2>
+                    <AccountList Accounts="_accounts" OnSelect="EditAccountAsync" OnCreate="CreateAccount" />
+                </section>
+                <section id="operations">
+                    <h2>@Localizer[WebTexts.LAST_OPERATIONS]</h2>
+                    <OperationList @key="_shownPeriod" Operations="_operations" Accounts="_accounts" Mccs="_mccs" Today="_today" EmptyText="@Localizer[WebTexts.NO_OPERATIONS]" OnSelect="EditOperationAsync" />
+                </section>
+            </div>
+        }
+        else if (_view == HomeView.Time && _balances is not null)
+        {
+            <MoneyTimeline Balances="_balances" Operations="_timelineOperations" Today="_today" />
+            <div class="budget-lists budget-lists--time">
+                <section id="operations">
+                    <h2>@Localizer[WebTexts.PAST]</h2>
+                    <OperationList Operations="_past" Accounts="_accounts" Mccs="_mccs" Today="_today" EmptyText="@Localizer[WebTexts.NO_PAST]" OnSelect="EditOperationAsync" />
+                </section>
+                <section id="accounts" class="budget-lists__now">
+                    <h2>@Localizer[WebTexts.NOW]</h2>
+                    <AccountList Accounts="_accounts" OnSelect="EditAccountAsync" OnCreate="CreateAccount" />
+                </section>
+                <section class="budget-lists__next">
+                    <h2>@Localizer[WebTexts.NEXT]</h2>
+                    <OperationList Operations="_planned" Accounts="_accounts" Mccs="_mccs" Today="_today" EmptyText="@Localizer[WebTexts.NO_NEXT]" OnSelect="EditOperationAsync" />
+                </section>
+            </div>
+        }
+    </main>
+}
