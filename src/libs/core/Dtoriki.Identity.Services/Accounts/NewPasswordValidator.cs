@@ -1,5 +1,8 @@
 using Dtoriki.Identity.Data.Entities;
+using Dtoriki.Identity.Services.Errors;
+using Dtoriki.Identity.Services.Resources;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Localization;
 
 namespace Dtoriki.Identity.Services.Accounts;
 
@@ -10,7 +13,15 @@ namespace Dtoriki.Identity.Services.Accounts;
 internal sealed class NewPasswordValidator : IPasswordValidator<IdentityUserEntity>
 {
     private const string PASSWORD_NOT_CHANGED_CODE = "PasswordNotChanged";
-    private const string PASSWORD_NOT_CHANGED_DESCRIPTION = "Новый пароль должен отличаться от текущего.";
+
+    private readonly IStringLocalizer<IdentityTexts> _localizer;
+
+    public NewPasswordValidator(IStringLocalizer<IdentityTexts> localizer)
+    {
+        ArgumentNullException.ThrowIfNull(localizer);
+
+        _localizer = localizer;
+    }
 
     public Task<IdentityResult> ValidateAsync(UserManager<IdentityUserEntity> manager, IdentityUserEntity user, string? password)
     {
@@ -23,7 +34,7 @@ internal sealed class NewPasswordValidator : IPasswordValidator<IdentityUserEnti
             && manager.PasswordHasher.VerifyHashedPassword(user, passwordHash, password) != PasswordVerificationResult.Failed;
 
         return Task.FromResult(isCurrent
-            ? IdentityResult.Failed(new IdentityError { Code = PASSWORD_NOT_CHANGED_CODE, Description = PASSWORD_NOT_CHANGED_DESCRIPTION })
+            ? IdentityResult.Failed(new LocalizedIdentityError(PASSWORD_NOT_CHANGED_CODE, () => _localizer[IdentityTexts.PASSWORD_NOT_CHANGED]))
             : IdentityResult.Success);
     }
 }

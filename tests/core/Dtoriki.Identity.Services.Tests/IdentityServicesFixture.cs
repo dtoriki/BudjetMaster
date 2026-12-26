@@ -35,7 +35,7 @@ internal sealed class IdentityServicesFixture : IDisposable
         services
             .AddIdentity<IdentityUserEntity, IdentityRoleEntity>(options => options.Lockout.MaxFailedAccessAttempts = MAX_FAILED_ATTEMPTS)
             .AddIdentityContextStores<TestIdentityContext>()
-            .AddErrorDescriber<RussianIdentityErrorDescriber>()
+            .AddErrorDescriber<LocalizedIdentityErrorDescriber>()
             .AddDefaultTokenProviders()
             .AddAccountTokenProviders()
             .AddNewPasswordValidator();

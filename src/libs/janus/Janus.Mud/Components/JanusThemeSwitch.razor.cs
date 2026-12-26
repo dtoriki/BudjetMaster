@@ -1,4 +1,7 @@
+using Dtoriki.Blazor.Localization;
+using Janus.Mud.Resources;
 using Microsoft.AspNetCore.Components;
+using Microsoft.Extensions.Localization;
 using Microsoft.JSInterop;
 using MudBlazor;
 
@@ -11,15 +14,15 @@ namespace Janus.Mud.Components;
 /// Работает внутри <see cref="JanusThemeProvider"/>; без него нажатия ничего не меняют.
 /// </remarks>
 /// <exception cref="JSException"/>
-public partial class JanusThemeSwitch : ComponentBase
+public partial class JanusThemeSwitch : LocalizedComponentBase<JanusMudTexts>
 {
-    private sealed record ThemeOption(JanusThemeMode Mode, string Name, string Label, string Icon);
+    private sealed record ThemeOption(JanusThemeMode Mode, string Name, Func<IStringLocalizer, LocalizedString> ReadLabel, string Icon);
 
     private static readonly ThemeOption[] _options =
     [
-        new ThemeOption(JanusThemeMode.Light, "light", "Светлая тема", Icons.Material.Outlined.LightMode),
-        new ThemeOption(JanusThemeMode.System, "system", "Тема системы", Icons.Material.Outlined.DesktopWindows),
-        new ThemeOption(JanusThemeMode.Dark, "dark", "Тёмная тема", Icons.Material.Outlined.DarkMode),
+        new ThemeOption(JanusThemeMode.Light, "light", localizer => localizer[JanusMudTexts.THEME_LIGHT], Icons.Material.Outlined.LightMode),
+        new ThemeOption(JanusThemeMode.System, "system", localizer => localizer[JanusMudTexts.THEME_SYSTEM], Icons.Material.Outlined.DesktopWindows),
+        new ThemeOption(JanusThemeMode.Dark, "dark", localizer => localizer[JanusMudTexts.THEME_DARK], Icons.Material.Outlined.DarkMode),
     ];
 
     /// <summary>

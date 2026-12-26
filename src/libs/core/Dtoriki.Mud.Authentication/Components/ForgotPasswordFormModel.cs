@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Dtoriki.Mud.Authentication.Resources;
 
 namespace Dtoriki.Mud.Authentication.Components;
 
@@ -12,8 +13,8 @@ public sealed class ForgotPasswordFormModel
     /// <summary>
     /// Возвращает или задаёт адрес электронной почты.
     /// </summary>
-    [Required(ErrorMessage = "Укажите адрес электронной почты.")]
-    [EmailAddress(ErrorMessage = "Адрес электронной почты указан неверно.")]
-    [StringLength(TEXT_MAX_LENGTH, ErrorMessage = "Адрес электронной почты слишком длинный.")]
+    [Required(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.EmailRequired))]
+    [EmailAddress(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.EmailInvalid))]
+    [StringLength(TEXT_MAX_LENGTH, ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.EmailTooLong))]
     public string Email { get; set; } = string.Empty;
 }

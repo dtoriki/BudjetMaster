@@ -5,7 +5,7 @@ namespace Dtoriki.Identity.Services.Sign;
 /// </summary>
 /// <typeparam name="TKey">Тип идентификатора пользователя.</typeparam>
 /// <remarks>
-/// Экземпляры создаются только фабричными методами <see cref="Success"/> и <see cref="Fail"/>,
+/// Экземпляры создаются только фабричными методами <see cref="Success"/> и <see cref="Fail(SignInStatus, string)"/>,
 /// что удерживает инвариант: успешный результат содержит идентификатор и имя пользователя,
 /// неуспешный — причину отказа.
 /// </remarks>
@@ -16,6 +16,7 @@ public sealed class SignInOperationResult<TKey>
 {
     private readonly TKey? _userId;
     private readonly string? _userName;
+    private readonly Func<string> _readReason;
 
     /// <summary>
     /// Возвращает статус операции входа.
@@ -30,7 +31,7 @@ public sealed class SignInOperationResult<TKey>
     /// <summary>
     /// Возвращает описание причины отказа. Для успешного результата — пустая строка.
     /// </summary>
-    public string Reason { get; }
+    public string Reason => _readReason();
 
     /// <summary>
     /// Возвращает признак сохранения сессии между запусками браузера.
@@ -80,14 +81,14 @@ public sealed class SignInOperationResult<TKey>
         SignInStatus status,
         TKey? userId,
         string? userName,
-        string reason,
+        Func<string> readReason,
         bool rememberMe,
         DateTime issuedAtUtc)
     {
         Status = status;
         _userId = userId;
         _userName = userName;
-        Reason = reason;
+        _readReason = readReason;
         RememberMe = rememberMe;
         IssuedAtUtc = issuedAtUtc;
     }
@@ -108,7 +109,7 @@ public sealed class SignInOperationResult<TKey>
             SignInStatus.Success,
             userId,
             userName,
-            reason: string.Empty,
+            readReason: () => string.Empty,
             rememberMe,
             DateTime.UtcNow);
     }
@@ -124,6 +125,14 @@ public sealed class SignInOperationResult<TKey>
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(reason);
 
+        return Fail(status, () => reason);
+    }
+
+    // Причина читается при каждом обращении, поэтому показанная ошибка меняется вместе с языком страницы.
+    internal static SignInOperationResult<TKey> Fail(SignInStatus status, Func<string> readReason)
+    {
+        ArgumentNullException.ThrowIfNull(readReason);
+
         if (status == SignInStatus.Success)
         {
             throw new ArgumentException($"Неуспешный результат не может иметь статус {nameof(SignInStatus.Success)}.", nameof(status));
@@ -133,7 +142,7 @@ public sealed class SignInOperationResult<TKey>
             status,
             userId: default,
             userName: null,
-            reason,
+            readReason,
             rememberMe: false,
             DateTime.UtcNow);
     }

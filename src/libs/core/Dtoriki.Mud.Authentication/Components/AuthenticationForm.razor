@@ -1,10 +1,12 @@
 @namespace Dtoriki.Mud.Authentication.Components
+@inherits LocalizedComponentBase<AuthenticationTexts>
 
 <MudPaper Class="pa-8" Elevation="4" Width="100%" MaxWidth="420px">
     <EditForm Model="@Model" OnValidSubmit="@SubmitAsync">
         <DataAnnotationsValidator />
+        <ValidationLanguageRefresher />
 
-        <MudText Typo="Typo.h5" HtmlTag="h2" Class="mb-6">@Title</MudText>
+        <MudText Typo="Typo.h5" HtmlTag="h2" Class="mb-6">@(Title ?? Localizer[AuthenticationTexts.SIGN_IN_TITLE])</MudText>
 
         @if (!string.IsNullOrWhiteSpace(ErrorMessage))
         {
@@ -13,8 +15,8 @@
 
         <MudTextField @bind-Value="Model.UserName"
                       For="@(() => Model.UserName)"
-                      Label="Имя пользователя или email"
-                      Placeholder="Введите имя или email"
+                      Label="@Localizer[AuthenticationTexts.SIGN_IN_USER_NAME_LABEL]"
+                      Placeholder="@Localizer[AuthenticationTexts.SIGN_IN_USER_NAME_PLACEHOLDER]"
                       Variant="Variant.Outlined"
                       Immediate="true"
                       Disabled="@IsBusy"
@@ -23,13 +25,13 @@
 
         <PasswordField @bind-Value="Model.Password"
                        For="@(() => Model.Password)"
-                       Placeholder="Введите пароль"
+                       Placeholder="@Localizer[AuthenticationTexts.SIGN_IN_PASSWORD_PLACEHOLDER]"
                        Immediate="true"
                        Disabled="@IsBusy"
                        Class="mb-2" />
 
         <MudCheckBox @bind-Value="Model.RememberMe"
-                     Label="Запомнить меня"
+                     Label="@Localizer[AuthenticationTexts.SIGN_IN_REMEMBER_ME]"
                      Color="Color.Primary"
                      UncheckedColor="Color.Default"
                      Disabled="@IsBusy"
@@ -38,7 +40,7 @@
         @if (!string.IsNullOrWhiteSpace(ForgotPasswordUrl))
         {
             <MudText Typo="Typo.body2" Class="mb-6">
-                <MudLink Href="@ForgotPasswordUrl">Забыли пароль?</MudLink>
+                <MudLink Href="@ForgotPasswordUrl">@Localizer[AuthenticationTexts.SIGN_IN_FORGOT_PASSWORD]</MudLink>
             </MudText>
         }
 
@@ -50,11 +52,11 @@
             @if (IsBusy)
             {
                 <MudProgressCircular Class="mr-2" Size="Size.Small" Indeterminate="true" />
-                <text>Входим…</text>
+                <text>@Localizer[AuthenticationTexts.SIGN_IN_BUSY]</text>
             }
             else
             {
-                <text>Войти</text>
+                <text>@Localizer[AuthenticationTexts.SIGN_IN_SUBMIT]</text>
             }
         </MudButton>
     </EditForm>

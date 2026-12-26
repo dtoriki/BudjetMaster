@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Dtoriki.Mud.Authentication.Resources;
 
 namespace Dtoriki.Mud.Authentication.Components;
 
@@ -15,29 +16,29 @@ public sealed class RegistrationFormModel
     /// <summary>
     /// Возвращает или задаёт имя пользователя.
     /// </summary>
-    [Required(ErrorMessage = "Укажите имя пользователя.")]
-    [StringLength(TEXT_MAX_LENGTH, ErrorMessage = "Имя пользователя слишком длинное.")]
+    [Required(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.UserNameRequired))]
+    [StringLength(TEXT_MAX_LENGTH, ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.UserNameTooLong))]
     public string UserName { get; set; } = string.Empty;
 
     /// <summary>
     /// Возвращает или задаёт адрес электронной почты.
     /// </summary>
-    [Required(ErrorMessage = "Укажите адрес электронной почты.")]
-    [EmailAddress(ErrorMessage = "Адрес электронной почты указан неверно.")]
-    [StringLength(TEXT_MAX_LENGTH, ErrorMessage = "Адрес электронной почты слишком длинный.")]
+    [Required(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.EmailRequired))]
+    [EmailAddress(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.EmailInvalid))]
+    [StringLength(TEXT_MAX_LENGTH, ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.EmailTooLong))]
     public string Email { get; set; } = string.Empty;
 
     /// <summary>
     /// Возвращает или задаёт пароль.
     /// </summary>
-    [Required(ErrorMessage = "Укажите пароль.")]
-    [StringLength(PASSWORD_MAX_LENGTH, ErrorMessage = "Пароль слишком длинный.")]
+    [Required(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.PasswordRequired))]
+    [StringLength(PASSWORD_MAX_LENGTH, ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.PasswordTooLong))]
     public string Password { get; set; } = string.Empty;
 
     /// <summary>
     /// Возвращает или задаёт повтор пароля.
     /// </summary>
-    [Required(ErrorMessage = "Повторите пароль.")]
-    [Compare(nameof(Password), ErrorMessage = "Пароли не совпадают.")]
+    [Required(ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.PasswordConfirmationRequired))]
+    [Compare(nameof(Password), ErrorMessageResourceType = typeof(ValidationTexts), ErrorMessageResourceName = nameof(ValidationTexts.PasswordConfirmationMismatch))]
     public string PasswordConfirmation { get; set; } = string.Empty;
 }

@@ -39,6 +39,7 @@
     <Project Path="src/libs/janus/Janus.Mud/Janus.Mud.csproj" />
   </Folder>
   <Folder Name="/src/libs/core/">
+    <Project Path="src/libs/core/Dtoriki.Blazor.Localization/Dtoriki.Blazor.Localization.csproj" />
     <Project Path="src/libs/core/Dtoriki.Data.Core/Dtoriki.Data.Core.csproj" />
     <Project Path="src/libs/core/Dtoriki.Extensions.Assembly/Dtoriki.Extensions.Assembly.csproj" />
     <Project Path="src/libs/core/Dtoriki.Hosting/Dtoriki.Hosting.csproj" />
@@ -59,8 +60,10 @@
     <Project Path="tests/janus/Janus.Mail.Layout.Tests/Janus.Mail.Layout.Tests.csproj" />
     <Project Path="tests/janus/Janus.Mail.Worker.Tests/Janus.Mail.Worker.Tests.csproj" />
     <Project Path="tests/janus/Janus.Mud.Tests/Janus.Mud.Tests.csproj" />
+    <Project Path="tests/janus/Janus.Resources.Tests/Janus.Resources.Tests.csproj" />
   </Folder>
   <Folder Name="/tests/core/">
+    <Project Path="tests/core/Dtoriki.Blazor.Localization.Tests/Dtoriki.Blazor.Localization.Tests.csproj" />
     <Project Path="tests/core/Dtoriki.Data.Core.Tests/Dtoriki.Data.Core.Tests.csproj" />
     <Project Path="tests/core/Dtoriki.Identity.Data.Tests/Dtoriki.Identity.Data.Tests.csproj" />
     <Project Path="tests/core/Dtoriki.Identity.Services.Tests/Dtoriki.Identity.Services.Tests.csproj" />

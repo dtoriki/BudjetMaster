@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SignInRejected" xml:space="preserve">
+    <value>Неверное имя пользователя или пароль. После нескольких неудачных попыток вход временно блокируется.</value>
+  </data>
+  <data name="SignInEmptyCredentials" xml:space="preserve">
+    <value>Имя пользователя или пароль не указаны.</value>
+  </data>
+  <data name="SignInCancelled" xml:space="preserve">
+    <value>Операция входа отменена.</value>
+  </data>
+  <data name="SignInForbidden" xml:space="preserve">
+    <value>Вход для этой учётной записи запрещён.</value>
+  </data>
+  <data name="SignInTwoFactorRequired" xml:space="preserve">
+    <value>Для входа требуется второй фактор.</value>
+  </data>
+  <data name="RegistrationLimitExceeded" xml:space="preserve">
+    <value>Слишком много попыток регистрации. Повторите попытку позже.</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>Пользователь с идентификатором {0} не найден.</value>
+  </data>
+  <data name="LinkInvalid" xml:space="preserve">
+    <value>Ссылка недействительна или устарела. Запросите новую.</value>
+  </data>
+  <data name="PasswordNotChanged" xml:space="preserve">
+    <value>Новый пароль должен отличаться от текущего.</value>
+  </data>
+  <data name="DefaultError" xml:space="preserve">
+    <value>Не удалось выполнить операцию. Повторите попытку позже.</value>
+  </data>
+  <data name="ConcurrencyFailure" xml:space="preserve">
+    <value>Данные уже изменены другим запросом. Повторите попытку.</value>
+  </data>
+  <data name="DuplicateAccount" xml:space="preserve">
+    <value>Имя пользователя или адрес электронной почты уже используются.</value>
+  </data>
+  <data name="InvalidUserName" xml:space="preserve">
+    <value>Имя пользователя может содержать только латинские буквы, цифры и знаки «-», «.», «_», «+».</value>
+  </data>
+  <data name="InvalidEmail" xml:space="preserve">
+    <value>Адрес электронной почты указан неверно.</value>
+  </data>
+  <data name="PasswordTooShort" xml:space="preserve">
+    <value>Минимальная длина пароля — {0}.</value>
+  </data>
+  <data name="PasswordRequiresUniqueChars" xml:space="preserve">
+    <value>Минимальное число разных символов в пароле — {0}.</value>
+  </data>
+  <data name="PasswordRequiresNonAlphanumeric" xml:space="preserve">
+    <value>Пароль должен содержать хотя бы один знак, кроме букв и цифр.</value>
+  </data>
+  <data name="PasswordRequiresDigit" xml:space="preserve">
+    <value>Пароль должен содержать хотя бы одну цифру.</value>
+  </data>
+  <data name="PasswordRequiresLower" xml:space="preserve">
+    <value>Пароль должен содержать хотя бы одну строчную латинскую букву.</value>
+  </data>
+  <data name="PasswordRequiresUpper" xml:space="preserve">
+    <value>Пароль должен содержать хотя бы одну заглавную латинскую букву.</value>
+  </data>
+  <data name="PasswordMismatch" xml:space="preserve">
+    <value>Текущий пароль указан неверно.</value>
+  </data>
+  <data name="InvalidToken" xml:space="preserve">
+    <value>Код недействителен или устарел.</value>
+  </data>
+  <data name="ConfirmationLetterTitle" xml:space="preserve">
+    <value>Подтвердите адрес</value>
+  </data>
+  <data name="ConfirmationLetterIntro" xml:space="preserve">
+    <value>Этот адрес указан в учётной записи {0} в {1}. Подтвердите его, чтобы можно было восстановить пароль.</value>
+  </data>
+  <data name="ConfirmationLetterAction" xml:space="preserve">
+    <value>Подтвердить адрес</value>
+  </data>
+  <data name="ConfirmationLetterOutro" xml:space="preserve">
+    <value>Ссылка действует 3 дня. Если вы не регистрировались, не открывайте её и удалите письмо.</value>
+  </data>
+  <data name="ResetLetterTitle" xml:space="preserve">
+    <value>Новый пароль</value>
+  </data>
+  <data name="ResetLetterIntro" xml:space="preserve">
+    <value>Для учётной записи {0} в {1} запрошен новый пароль.</value>
+  </data>
+  <data name="ResetLetterAction" xml:space="preserve">
+    <value>Задать новый пароль</value>
+  </data>
+  <data name="ResetLetterOutro" xml:space="preserve">
+    <value>Ссылка действует 1 час и только один раз. Если вы не просили новый пароль, удалите письмо: старый продолжит работать.</value>
+  </data>
+</root>

@@ -1,17 +1,18 @@
 @page "/confirm-email"
 @namespace Janus.Auth.Pages
+@inherits LocalizedComponentBase<AuthTexts>
 @layout RootLayout
 @using Microsoft.AspNetCore.Authorization
 @attribute [AllowAnonymous]
 
-<PageTitle>Подтверждение адреса — Janus Ins & Outs</PageTitle>
+<PageTitle>@Localizer[AuthTexts.CONFIRM_EMAIL_PAGE_TITLE] — Janus Ins & Outs</PageTitle>
 
 <AuthenticationFrame>
     <ChildContent>
         <EmailConfirmationForm UserId="@UserId" Code="@Code" />
     </ChildContent>
     <Footer>
-        <MudLink Href="/login">Перейти ко входу</MudLink>
+        <MudLink Href="/login">@Localizer[AuthTexts.GO_TO_LOGIN_LINK]</MudLink>
     </Footer>
 </AuthenticationFrame>
 

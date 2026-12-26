@@ -5,6 +5,7 @@
 **Зависимости:**
 
 - [MudBlazor](https://www.nuget.org/packages/MudBlazor)
+- [Dtoriki.Blazor.Localization](../../../core/Dtoriki.Blazor.Localization/docs/README.md)
 - [Microsoft.AspNetCore.App](https://learn.microsoft.com/aspnet/core/fundamentals/metapackage-app)
 
 [← Назад к обзору кодовой базы](../../../../../docs/src/README.md)
@@ -28,6 +29,7 @@
 
 - Задаёт цвета и шрифт Janus для светлой и тёмной тем MudBlazor.
 - Переключает тему и хранит выбор в браузере.
+- Выводит переключатель языка страницы.
 - Содержит каркас страниц входа и регистрации с анимированным рисунком.
 - Содержит значки страницы для вкладки браузера и главного экрана.
 
@@ -37,9 +39,11 @@
 
 Классы:
 
-- `AuthenticationFrame` — каркас страницы на весь экран: рисунок, логотип, название, место для формы (`ChildContent`) и строка под карточкой (`Footer`).
+- `AuthenticationFrame` — каркас страницы на весь экран: рисунок, логотип, название, место для формы (`ChildContent`), строка под карточкой (`Footer`), переключатели языка и темы.
 
 - `JanusFlow` — рисунок: доходы стекаются к кругу Janus, расходы расходятся из него.
+
+- `JanusLanguageSwitch` — переключатель языка: по кнопке на каждый язык из `RequestLocalizationOptions.SupportedUICultures`.
 
 - `JanusThemeProvider` — подключает тему MudBlazor и CSS-переменные, передаёт содержимому выбранный режим.
   Исключения: `JSException`.
@@ -76,6 +80,7 @@
 | Цвета | Любая тема | Заданы только в `JanusPalette` |
 | Режим темы | Выбор не сделан | Действует тема операционной системы |
 | Режим темы | Выбор сделан | Сохраняется после перезагрузки и передаётся в другие вкладки |
+| Язык | Любой язык страницы | Кнопка языка названа на нём самом |
 | Рисунок | Ширина окна до 900 px | Полоса высотой 250 px вверху страницы |
 | Рисунок | Включено уменьшение движения | Один неподвижный кадр |
 | Рисунок | Вкладка скрыта или компонент удалён | Анимация остановлена |
@@ -106,12 +111,15 @@ flowchart LR
 <link rel="apple-touch-icon" href="_content/Janus.Mud/apple-touch-icon.png" />
 ```
 
-Тема в корневой разметке:
+Тема и язык в корневой разметке. Подключение языка описано в документации
+[Dtoriki.Blazor.Localization](../../../core/Dtoriki.Blazor.Localization/docs/README.md#сценарии-использования):
 
 ```razor
-<JanusThemeProvider>
-    @Body
-</JanusThemeProvider>
+<LanguageProvider>
+    <JanusThemeProvider>
+        @Body
+    </JanusThemeProvider>
+</LanguageProvider>
 ```
 
 Страница в каркасе:
@@ -146,7 +154,7 @@ flowchart LR
 
 | Область | Ограничение |
 |---------|------------|
-| Рендеринг | Рисунок и переключатель работают только в интерактивном режиме |
+| Рендеринг | Рисунок и переключатели работают только в интерактивном режиме |
 | Каркас | Занимает весь экран, поэтому размещается вне контейнеров с отступами |
 | Шрифт | Содержит кириллицу и латиницу, остальные символы выводит системный шрифт |
 | Лицензия шрифта | SIL Open Font License 1.1, текст — в `wwwroot/fonts/LICENSE.txt` |
@@ -155,8 +163,8 @@ flowchart LR
 
 ## Покрытие тестами
 
-Разметку каркаса и переключателя, смену режима и правила CSS проверяют тесты `AuthenticationFrameTests`,
-`JanusThemeSwitchTests`, `JanusThemeProviderTests` и `JanusThemeTests`. Рисование на холсте тестами не покрыто.
+Разметку каркаса и переключателей, смену режима и правила CSS проверяют тесты `AuthenticationFrameTests`,
+`JanusLanguageSwitchTests`, `JanusThemeSwitchTests`, `JanusThemeProviderTests` и `JanusThemeTests`. Рисование на холсте тестами не покрыто.
 
 ---
 

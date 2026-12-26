@@ -1,14 +1,15 @@
 @namespace Janus.Mud.Components
+@inherits LocalizedComponentBase<JanusMudTexts>
 
-<div class="janus-theme-switch @Class" role="group" aria-label="Тема">
+<div class="janus-theme-switch @Class" role="group" aria-label="@Localizer[JanusMudTexts.THEME_GROUP]">
     @foreach (ThemeOption option in _options)
     {
         <MudIconButton @key="option.Mode"
                        Icon="@option.Icon"
                        Class="@($"janus-theme-switch__item janus-theme-switch__item--{option.Name}")"
                        OnClick="@(() => SelectAsync(option.Mode))"
-                       title="@option.Label"
-                       aria-label="@option.Label"
+                       title="@option.ReadLabel(Localizer).Value"
+                       aria-label="@option.ReadLabel(Localizer).Value"
                        aria-pressed="@(ThemeProvider?.Mode == option.Mode ? "true" : "false")" />
     }
 </div>

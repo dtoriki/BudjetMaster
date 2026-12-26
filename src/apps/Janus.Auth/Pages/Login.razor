@@ -1,17 +1,18 @@
 @page "/login"
 @namespace Janus.Auth.Pages
+@inherits LocalizedComponentBase<AuthTexts>
 @layout RootLayout
 @using Microsoft.AspNetCore.Authorization
 @attribute [AllowAnonymous]
 
-<PageTitle>Вход — Janus Ins & Outs</PageTitle>
+<PageTitle>@Localizer[AuthTexts.LOGIN_PAGE_TITLE] — Janus Ins & Outs</PageTitle>
 
 <AuthenticationFrame>
     <ChildContent>
         <AuthenticationForm ReturnUrl="@ReturnUrl" ForgotPasswordUrl="@(WithReturnUrl("/forgot-password"))" />
     </ChildContent>
     <Footer>
-        Нет учётной записи? <MudLink Href="@(WithReturnUrl("/register"))">Зарегистрироваться</MudLink>
+        @Localizer[AuthTexts.NO_ACCOUNT_QUESTION] <MudLink Href="@(WithReturnUrl("/register"))">@Localizer[AuthTexts.REGISTER_LINK]</MudLink>
     </Footer>
 </AuthenticationFrame>
 

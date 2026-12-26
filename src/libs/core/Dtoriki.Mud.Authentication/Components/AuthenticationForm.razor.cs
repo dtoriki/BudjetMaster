@@ -1,4 +1,6 @@
+using Dtoriki.Blazor.Localization;
 using Dtoriki.Identity.Services.Sign;
+using Dtoriki.Mud.Authentication.Resources;
 using Microsoft.AspNetCore.Components;
 
 namespace Dtoriki.Mud.Authentication.Components;
@@ -17,9 +19,10 @@ namespace Dtoriki.Mud.Authentication.Components;
 /// </para>
 /// </remarks>
 /// <exception cref="InvalidOperationException"/>
-public partial class AuthenticationForm : ComponentBase
+public partial class AuthenticationForm : LocalizedComponentBase<AuthenticationTexts>
 {
-    private const string GENERIC_ERROR_MESSAGE = "Не удалось выполнить вход. Повторите попытку позже.";
+    // Хранится итог, а не текст ошибки: текст меняется вместе с языком страницы.
+    private SignInOperationResult<Guid>? _failure;
 
     /// <summary>
     /// Возвращает или задаёт службу проверки учётных данных.
@@ -34,10 +37,10 @@ public partial class AuthenticationForm : ComponentBase
     private NavigationManager NavigationManager { get; set; } = default!;
 
     /// <summary>
-    /// Возвращает или задаёт заголовок формы.
+    /// Возвращает или задаёт заголовок формы. Если он не задан, используется стандартный.
     /// </summary>
     [Parameter]
-    public string Title { get; set; } = "Вход в систему";
+    public string? Title { get; set; }
 
     /// <summary>
     /// Возвращает или задаёт локальный адрес возврата после успешного входа.
@@ -63,9 +66,19 @@ public partial class AuthenticationForm : ComponentBase
     protected AuthenticationFormModel Model { get; set; } = new();
 
     /// <summary>
-    /// Возвращает или задаёт сообщение об ошибке, отображаемое над полями формы.
+    /// Возвращает сообщение об ошибке, отображаемое над полями формы.
     /// </summary>
-    protected string? ErrorMessage { get; set; }
+    protected string? ErrorMessage
+    {
+        get
+        {
+            ApplyCulture();
+
+            return _failure is null || !string.IsNullOrWhiteSpace(_failure.Reason)
+                ? _failure?.Reason
+                : Localizer[AuthenticationTexts.SIGN_IN_FAILED];
+        }
+    }
 
     /// <summary>
     /// Возвращает или задаёт признак выполнения запроса входа.
@@ -84,7 +97,7 @@ public partial class AuthenticationForm : ComponentBase
         }
 
         IsBusy = true;
-        ErrorMessage = null;
+        _failure = null;
 
         try
         {
@@ -94,7 +107,7 @@ public partial class AuthenticationForm : ComponentBase
 
             if (!result.IsSuccess || string.IsNullOrWhiteSpace(token))
             {
-                ErrorMessage = string.IsNullOrWhiteSpace(result.Reason) ? GENERIC_ERROR_MESSAGE : result.Reason;
+                _failure = result;
 
                 if (OnSignInFailed.HasDelegate)
                 {

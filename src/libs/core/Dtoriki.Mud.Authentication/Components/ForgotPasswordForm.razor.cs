@@ -1,4 +1,6 @@
+using Dtoriki.Blazor.Localization;
 using Dtoriki.Identity.Services.Accounts;
+using Dtoriki.Mud.Authentication.Resources;
 using Microsoft.AspNetCore.Components;
 
 namespace Dtoriki.Mud.Authentication.Components;
@@ -9,10 +11,8 @@ namespace Dtoriki.Mud.Authentication.Components;
 /// <remarks>
 /// Ответ одинаков для зарегистрированного и неизвестного адреса.
 /// </remarks>
-public partial class ForgotPasswordForm : ComponentBase
+public partial class ForgotPasswordForm : LocalizedComponentBase<AuthenticationTexts>
 {
-    private const string LIMIT_MESSAGE = "Слишком много запросов. Повторите попытку позже.";
-
     /// <summary>
     /// Возвращает или задаёт службу восстановления пароля.
     /// </summary>
@@ -20,10 +20,10 @@ public partial class ForgotPasswordForm : ComponentBase
     private IPasswordRecoveryService RecoveryService { get; set; } = default!;
 
     /// <summary>
-    /// Возвращает или задаёт заголовок формы.
+    /// Возвращает или задаёт заголовок формы. Если он не задан, используется стандартный.
     /// </summary>
     [Parameter]
-    public string Title { get; set; } = "Восстановление пароля";
+    public string? Title { get; set; }
 
     /// <summary>
     /// Возвращает или задаёт модель данных формы.
@@ -31,9 +31,9 @@ public partial class ForgotPasswordForm : ComponentBase
     protected ForgotPasswordFormModel Model { get; set; } = new();
 
     /// <summary>
-    /// Возвращает или задаёт сообщение об ошибке, отображаемое над полем.
+    /// Возвращает или задаёт признак превышения числа запросов.
     /// </summary>
-    protected string? ErrorMessage { get; set; }
+    protected bool IsLimitExceeded { get; set; }
 
     /// <summary>
     /// Возвращает или задаёт признак выполнения запроса.
@@ -57,16 +57,12 @@ public partial class ForgotPasswordForm : ComponentBase
         }
 
         IsBusy = true;
-        ErrorMessage = null;
+        IsLimitExceeded = false;
 
         try
         {
             IsCompleted = await RecoveryService.RequestAsync(Model.Email, ClientAddressHubFilter.Current).ConfigureAwait(true);
-
-            if (!IsCompleted)
-            {
-                ErrorMessage = LIMIT_MESSAGE;
-            }
+            IsLimitExceeded = !IsCompleted;
         }
         finally
         {

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\libs\core\Dtoriki.Blazor.Localization\Dtoriki.Blazor.Localization.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,10 +1,13 @@
 using System.Net;
 using Dtoriki.Identity.Data.Entities;
 using Dtoriki.Identity.Services.Blocking;
+using Dtoriki.Identity.Services.Errors;
+using Dtoriki.Identity.Services.Resources;
 using Dtoriki.Identity.Services.Results;
 using Dtoriki.Mail;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
@@ -13,13 +16,13 @@ namespace Dtoriki.Identity.Services.Accounts;
 internal sealed class PasswordRecoveryService : IPasswordRecoveryService
 {
     private const string LETTER_KIND = "password-reset";
-    private const string INVALID_LINK_REASON = "Ссылка недействительна или устарела. Запросите новую.";
 
     private readonly IServiceScopeFactory _serviceScopeFactory;
     private readonly IMailQueue _mailQueue;
     private readonly IMailLayout _mailLayout;
     private readonly AccountLetterLimiter _limiter;
     private readonly AccountMailOptions _options;
+    private readonly IStringLocalizer<IdentityTexts> _localizer;
     private readonly ILogger<PasswordRecoveryService> _logger;
 
     public PasswordRecoveryService(
@@ -28,6 +31,7 @@ internal sealed class PasswordRecoveryService : IPasswordRecoveryService
         IMailLayout mailLayout,
         AccountLetterLimiter limiter,
         IOptions<AccountMailOptions> options,
+        IStringLocalizer<IdentityTexts> localizer,
         ILogger<PasswordRecoveryService> logger)
     {
         ArgumentNullException.ThrowIfNull(serviceScopeFactory);
@@ -35,6 +39,7 @@ internal sealed class PasswordRecoveryService : IPasswordRecoveryService
         ArgumentNullException.ThrowIfNull(mailLayout);
         ArgumentNullException.ThrowIfNull(limiter);
         ArgumentNullException.ThrowIfNull(options);
+        ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(logger);
 
         _serviceScopeFactory = serviceScopeFactory;
@@ -42,6 +47,7 @@ internal sealed class PasswordRecoveryService : IPasswordRecoveryService
         _mailLayout = mailLayout;
         _limiter = limiter;
         _options = options.Value;
+        _localizer = localizer;
         _logger = logger;
     }
 
@@ -87,7 +93,8 @@ internal sealed class PasswordRecoveryService : IPasswordRecoveryService
         // Сбой остаётся в журнале: ошибка в ответе показала бы, что адрес зарегистрирован.
         try
         {
-            await _mailQueue.EnqueueAsync(AccountLetterFactory.CreatePasswordReset(user, token, _options, _mailLayout), cancellationToken).ConfigureAwait(false);
+            MailLetter letter = AccountLetterFactory.CreatePasswordReset(user, token, _options, _mailLayout, _localizer);
+            await _mailQueue.EnqueueAsync(letter, cancellationToken).ConfigureAwait(false);
         }
         catch (Exception exception) when (!cancellationToken.IsCancellationRequested)
         {
@@ -113,18 +120,18 @@ internal sealed class PasswordRecoveryService : IPasswordRecoveryService
         IdentityUserEntity? user = await userManager.FindByIdAsync(userId.ToString()).ConfigureAwait(false);
         if (user is null || !user.EmailConfirmed || user.IsBlocked || AccountLetterFactory.DecodeToken(code) is not { } token)
         {
-            return OperationResult<string>.Failure(INVALID_LINK_REASON);
+            return OperationResult<string>.Failure(() => [_localizer[IdentityTexts.LINK_INVALID]]);
         }
 
         IdentityResult result = await userManager.ResetPasswordAsync(user, token, newPassword).ConfigureAwait(false);
         if (!result.Succeeded)
         {
-            string[] reasons = result.Errors
-                .Select(error => error.Code == nameof(IdentityErrorDescriber.InvalidToken) ? INVALID_LINK_REASON : error.Description)
+            return OperationResult<string>.Failure(() => result.Errors
+                .Select(error => error.Code == nameof(IdentityErrorDescriber.InvalidToken)
+                    ? _localizer[IdentityTexts.LINK_INVALID]
+                    : LocalizedIdentityError.GetText(error))
                 .Distinct()
-                .ToArray();
-
-            return OperationResult<string>.Failure(reasons);
+                .ToArray());
         }
 
         // Временная блокировка за неверные пароли снимается: иначе и новый пароль не подошёл бы до её окончания.

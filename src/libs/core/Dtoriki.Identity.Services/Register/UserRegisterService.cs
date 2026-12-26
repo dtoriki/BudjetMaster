@@ -1,7 +1,10 @@
 using Dtoriki.Identity.Data.Entities;
+using Dtoriki.Identity.Services.Errors;
+using Dtoriki.Identity.Services.Resources;
 using Dtoriki.Identity.Services.Results;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
 
 namespace Dtoriki.Identity.Services.Register;
@@ -23,6 +26,7 @@ public sealed class UserRegisterService : IUserRegisterService
 {
     private readonly UserManager<IdentityUserEntity> _userManager;
     private readonly RoleManager<IdentityRoleEntity> _roleManager;
+    private readonly IStringLocalizer<IdentityTexts> _localizer;
     private readonly ILogger<UserRegisterService> _logger;
 
     /// <summary>
@@ -30,19 +34,23 @@ public sealed class UserRegisterService : IUserRegisterService
     /// </summary>
     /// <param name="userManager">Менеджер пользователей ASP.NET Core Identity.</param>
     /// <param name="roleManager">Менеджер ролей ASP.NET Core Identity.</param>
+    /// <param name="localizer">Словарь текстов.</param>
     /// <param name="logger">Логгер для записи результатов операций.</param>
     /// <exception cref="ArgumentNullException">Выбрасывается, если любой из аргументов равен <see langword="null"/>.</exception>
     public UserRegisterService(
         UserManager<IdentityUserEntity> userManager,
         RoleManager<IdentityRoleEntity> roleManager,
+        IStringLocalizer<IdentityTexts> localizer,
         ILogger<UserRegisterService> logger)
     {
         ArgumentNullException.ThrowIfNull(userManager);
         ArgumentNullException.ThrowIfNull(roleManager);
+        ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(logger);
 
         _userManager = userManager;
         _roleManager = roleManager;
+        _localizer = localizer;
         _logger = logger;
     }
 
@@ -89,8 +97,7 @@ public sealed class UserRegisterService : IUserRegisterService
         IdentityResult createResult = await CreateUserAsync(user, password).ConfigureAwait(false);
         if (!createResult.Succeeded)
         {
-            return OperationResult<UserRegisterSuccessObject>.Failure(
-                createResult.Errors.Select(error => error.Description).ToArray());
+            return LocalizedIdentityError.CreateFailure<UserRegisterSuccessObject>(createResult);
         }
 
         // После создания пользователя отмена не проверяется: регистрация доводится до конца.
@@ -99,8 +106,7 @@ public sealed class UserRegisterService : IUserRegisterService
         {
             await RollbackUserAsync(user).ConfigureAwait(false);
 
-            return OperationResult<UserRegisterSuccessObject>.Failure(
-                addToRolesResult.Errors.Select(error => error.Description).ToArray());
+            return LocalizedIdentityError.CreateFailure<UserRegisterSuccessObject>(addToRolesResult);
         }
 
         _logger.LogInformation("Зарегистрирован пользователь {UserId} с ролями {Roles}.", user.Id, distinctRoles);
@@ -117,14 +123,13 @@ public sealed class UserRegisterService : IUserRegisterService
         IdentityUserEntity? user = await _userManager.FindByIdAsync(userId.ToString()).ConfigureAwait(false);
         if (user is null)
         {
-            return OperationResult<UserDeletionSuccessObject>.Failure($"Пользователь с идентификатором {userId} не найден.");
+            return OperationResult<UserDeletionSuccessObject>.Failure(() => [_localizer[IdentityTexts.USER_NOT_FOUND, userId]]);
         }
 
         IdentityResult deleteResult = await _userManager.DeleteAsync(user).ConfigureAwait(false);
         if (!deleteResult.Succeeded)
         {
-            return OperationResult<UserDeletionSuccessObject>.Failure(
-                deleteResult.Errors.Select(error => error.Description).ToArray());
+            return LocalizedIdentityError.CreateFailure<UserDeletionSuccessObject>(deleteResult);
         }
 
         _logger.LogInformation("Выполнено мягкое удаление пользователя {UserId}.", userId);
@@ -181,7 +186,6 @@ public sealed class UserRegisterService : IUserRegisterService
             return null;
         }
 
-        return OperationResult<UserRegisterSuccessObject>.Failure(
-            createRoleResult.Errors.Select(error => error.Description).ToArray());
+        return LocalizedIdentityError.CreateFailure<UserRegisterSuccessObject>(createRoleResult);
     }
 }

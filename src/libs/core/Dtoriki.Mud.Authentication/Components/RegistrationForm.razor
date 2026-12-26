@@ -1,18 +1,20 @@
 @namespace Dtoriki.Mud.Authentication.Components
+@inherits LocalizedComponentBase<AuthenticationTexts>
 
 <MudPaper Class="pa-8" Elevation="4" Width="100%" MaxWidth="420px">
-    <MudText Typo="Typo.h5" HtmlTag="h2" Class="mb-6">@Title</MudText>
+    <MudText Typo="Typo.h5" HtmlTag="h2" Class="mb-6">@(Title ?? Localizer[AuthenticationTexts.REGISTRATION_TITLE])</MudText>
 
     @if (IsCompleted)
     {
         <MudAlert Severity="Severity.Success" Dense="true" role="status">
-            Учётная запись создана. Теперь можно войти. На @Model.Email отправлено письмо: подтвердите адрес, чтобы при необходимости восстановить пароль.
+            @Localizer[AuthenticationTexts.REGISTRATION_COMPLETED, Model.Email]
         </MudAlert>
     }
     else
     {
         <EditForm Model="@Model" OnValidSubmit="@SubmitAsync">
             <DataAnnotationsValidator />
+            <ValidationLanguageRefresher />
 
             @if (Errors.Count > 0)
             {
@@ -26,8 +28,8 @@
 
             <MudTextField @bind-Value="Model.UserName"
                           For="@(() => Model.UserName)"
-                          Label="Имя пользователя"
-                          Placeholder="Придумайте имя"
+                          Label="@Localizer[AuthenticationTexts.REGISTRATION_USER_NAME_LABEL]"
+                          Placeholder="@Localizer[AuthenticationTexts.REGISTRATION_USER_NAME_PLACEHOLDER]"
                           Variant="Variant.Outlined"
                           Immediate="true"
                           Disabled="@IsBusy"
@@ -36,8 +38,8 @@
 
             <MudTextField @bind-Value="Model.Email"
                           For="@(() => Model.Email)"
-                          Label="Email"
-                          Placeholder="Введите email"
+                          Label="@Localizer[AuthenticationTexts.EMAIL_LABEL]"
+                          Placeholder="@Localizer[AuthenticationTexts.EMAIL_PLACEHOLDER]"
                           Variant="Variant.Outlined"
                           InputType="InputType.Email"
                           Disabled="@IsBusy"
@@ -46,7 +48,7 @@
 
             <PasswordField @bind-Value="Model.Password"
                            For="@(() => Model.Password)"
-                           Placeholder="Придумайте пароль"
+                           Placeholder="@Localizer[AuthenticationTexts.PASSWORD_CREATE_PLACEHOLDER]"
                            HelperText="@PasswordHint"
                            Autocomplete="new-password"
                            Immediate="true"
@@ -55,8 +57,8 @@
 
             <PasswordField @bind-Value="Model.PasswordConfirmation"
                            For="@(() => Model.PasswordConfirmation)"
-                           Label="Повторите пароль"
-                           Placeholder="Введите пароль ещё раз"
+                           Label="@Localizer[AuthenticationTexts.PASSWORD_CONFIRMATION_LABEL]"
+                           Placeholder="@Localizer[AuthenticationTexts.PASSWORD_CONFIRMATION_PLACEHOLDER]"
                            Autocomplete="new-password"
                            Disabled="@IsBusy"
                            Class="mb-6" />
@@ -69,11 +71,11 @@
                 @if (IsBusy)
                 {
                     <MudProgressCircular Class="mr-2" Size="Size.Small" Indeterminate="true" />
-                    <text>Регистрация…</text>
+                    <text>@Localizer[AuthenticationTexts.REGISTRATION_BUSY]</text>
                 }
                 else
                 {
-                    <text>Зарегистрироваться</text>
+                    <text>@Localizer[AuthenticationTexts.REGISTRATION_SUBMIT]</text>
                 }
             </MudButton>
         </EditForm>

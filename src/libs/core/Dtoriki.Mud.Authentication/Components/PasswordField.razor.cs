@@ -1,4 +1,6 @@
 using System.Linq.Expressions;
+using Dtoriki.Blazor.Localization;
+using Dtoriki.Mud.Authentication.Resources;
 using Microsoft.AspNetCore.Components;
 
 namespace Dtoriki.Mud.Authentication.Components;
@@ -9,7 +11,7 @@ namespace Dtoriki.Mud.Authentication.Components;
 /// <remarks>
 /// Кнопка доступна с клавиатуры и следует в порядке обхода сразу за полем.
 /// </remarks>
-public partial class PasswordField : ComponentBase
+public partial class PasswordField : LocalizedComponentBase<AuthenticationTexts>
 {
     // Занимает в поле место под кнопку, чтобы длинный пароль не заходил под неё.
     private const string EMPTY_ICON = "<g></g>";
@@ -33,10 +35,10 @@ public partial class PasswordField : ComponentBase
     public Expression<Func<string>>? For { get; set; }
 
     /// <summary>
-    /// Возвращает или задаёт подпись поля.
+    /// Возвращает или задаёт подпись поля. Если она не задана, используется стандартная.
     /// </summary>
     [Parameter]
-    public string Label { get; set; } = "Пароль";
+    public string? Label { get; set; }
 
     /// <summary>
     /// Возвращает или задаёт подсказку внутри пустого поля.

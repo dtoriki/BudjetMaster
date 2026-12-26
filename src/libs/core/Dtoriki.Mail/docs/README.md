@@ -5,6 +5,7 @@
 **Зависимости:**
 
 - [MailKit](https://www.nuget.org/packages/MailKit)
+- [Microsoft.Extensions.Localization](https://www.nuget.org/packages/Microsoft.Extensions.Localization)
 - [Microsoft.Extensions.Options.ConfigurationExtensions](https://www.nuget.org/packages/Microsoft.Extensions.Options.ConfigurationExtensions)
 
 [← Назад к обзору кодовой базы](../../../../../docs/src/README.md)
@@ -70,6 +71,7 @@ Records:
 | Настройки | Задано имя для входа | Допустимы только `StartTls` и `SslOnConnect`: пароль не уходит открыто |
 | Отправка | Сервер не отвечает дольше `Timeout` | Отправка прерывается с исключением |
 | Оформление | Значения `MailContent` содержат разметку | Экранируются |
+| Оформление | Действует русский или английский язык | Язык разметки и пояснение к ссылке совпадают с ним |
 | Очередь | Постановка завершилась без исключения | Письмо принято к отправке |
 
 ---

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SignInRejected" xml:space="preserve">
+    <value>Incorrect username or password. After several failed attempts, sign-in is temporarily blocked.</value>
+  </data>
+  <data name="SignInEmptyCredentials" xml:space="preserve">
+    <value>Username or password is missing.</value>
+  </data>
+  <data name="SignInCancelled" xml:space="preserve">
+    <value>Sign-in was cancelled.</value>
+  </data>
+  <data name="SignInForbidden" xml:space="preserve">
+    <value>This account isn't allowed to sign in.</value>
+  </data>
+  <data name="SignInTwoFactorRequired" xml:space="preserve">
+    <value>A second factor is required to sign in.</value>
+  </data>
+  <data name="RegistrationLimitExceeded" xml:space="preserve">
+    <value>Too many registration attempts. Please try again later.</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>User with ID {0} was not found.</value>
+  </data>
+  <data name="LinkInvalid" xml:space="preserve">
+    <value>The link is invalid or has expired. Request a new one.</value>
+  </data>
+  <data name="PasswordNotChanged" xml:space="preserve">
+    <value>The new password must be different from the current one.</value>
+  </data>
+  <data name="DefaultError" xml:space="preserve">
+    <value>Something went wrong. Please try again later.</value>
+  </data>
+  <data name="ConcurrencyFailure" xml:space="preserve">
+    <value>The data was changed by another request. Please try again.</value>
+  </data>
+  <data name="DuplicateAccount" xml:space="preserve">
+    <value>The username or email address is already in use.</value>
+  </data>
+  <data name="InvalidUserName" xml:space="preserve">
+    <value>A username can only contain Latin letters, digits and the characters “-”, “.”, “_”, “+”.</value>
+  </data>
+  <data name="InvalidEmail" xml:space="preserve">
+    <value>The email address is not valid.</value>
+  </data>
+  <data name="PasswordTooShort" xml:space="preserve">
+    <value>Minimum password length: {0}.</value>
+  </data>
+  <data name="PasswordRequiresUniqueChars" xml:space="preserve">
+    <value>Minimum number of different characters in the password: {0}.</value>
+  </data>
+  <data name="PasswordRequiresNonAlphanumeric" xml:space="preserve">
+    <value>The password must contain at least one character that isn't a letter or digit.</value>
+  </data>
+  <data name="PasswordRequiresDigit" xml:space="preserve">
+    <value>The password must contain at least one digit.</value>
+  </data>
+  <data name="PasswordRequiresLower" xml:space="preserve">
+    <value>The password must contain at least one lowercase Latin letter.</value>
+  </data>
+  <data name="PasswordRequiresUpper" xml:space="preserve">
+    <value>The password must contain at least one uppercase Latin letter.</value>
+  </data>
+  <data name="PasswordMismatch" xml:space="preserve">
+    <value>The current password is incorrect.</value>
+  </data>
+  <data name="InvalidToken" xml:space="preserve">
+    <value>The code is invalid or has expired.</value>
+  </data>
+  <data name="ConfirmationLetterTitle" xml:space="preserve">
+    <value>Confirm your email</value>
+  </data>
+  <data name="ConfirmationLetterIntro" xml:space="preserve">
+    <value>This address is used by the account {0} in {1}. Confirm it so you can reset your password if needed.</value>
+  </data>
+  <data name="ConfirmationLetterAction" xml:space="preserve">
+    <value>Confirm address</value>
+  </data>
+  <data name="ConfirmationLetterOutro" xml:space="preserve">
+    <value>The link is valid for 3 days. If you didn't create an account, don't open it and delete this email.</value>
+  </data>
+  <data name="ResetLetterTitle" xml:space="preserve">
+    <value>Reset your password</value>
+  </data>
+  <data name="ResetLetterIntro" xml:space="preserve">
+    <value>A new password was requested for the account {0} in {1}.</value>
+  </data>
+  <data name="ResetLetterAction" xml:space="preserve">
+    <value>Set a new password</value>
+  </data>
+  <data name="ResetLetterOutro" xml:space="preserve">
+    <value>The link is valid for 1 hour and works only once. If you didn't request a new password, delete this email: your current one will keep working.</value>
+  </data>
+</root>

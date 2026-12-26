@@ -1,3 +1,4 @@
+using Dtoriki.Blazor.Localization.DependencyInjection;
 using Dtoriki.Identity.Data.DependencyInjection;
 using Dtoriki.Identity.Data.Entities;
 using Dtoriki.Identity.Services.DependencyInjection;
@@ -95,6 +96,8 @@ public sealed class AppStartup
         services.AddSingleton<OpenIddictSeeder>();
         services.AddSingleton<AdministratorSeeder>();
 
+        services.AddJanusLanguages();
+        services.AddBlazorLocalization();
         services.AddRazorPages();
         services
             .AddServerSideBlazor()
@@ -126,6 +129,7 @@ public sealed class AppStartup
         application.UseHttpsRedirection();
         application.UseStaticFiles();
 
+        application.UseRequestLocalization();
         application.UseRouting();
 
         /*
@@ -174,7 +178,7 @@ public sealed class AppStartup
         services
             .AddIdentity<IdentityUserEntity, IdentityRoleEntity>(options => options.ApplyJanusRules())
             .AddIdentityContextStores<JanusIdentityContext>()
-            .AddErrorDescriber<RussianIdentityErrorDescriber>()
+            .AddErrorDescriber<LocalizedIdentityErrorDescriber>()
             .AddDefaultTokenProviders()
             .AddAccountTokenProviders()
             .AddNewPasswordValidator();

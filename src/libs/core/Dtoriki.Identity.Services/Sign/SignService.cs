@@ -1,6 +1,8 @@
 using Dtoriki.Identity.Data.Entities;
+using Dtoriki.Identity.Services.Resources;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Localization;
 
 namespace Dtoriki.Identity.Services.Sign;
 
@@ -20,29 +22,29 @@ namespace Dtoriki.Identity.Services.Sign;
 /// <exception cref="ArgumentNullException"/>
 public sealed class SignService : ISignService
 {
-    /*
-     * Один текст для неизвестного имени, неверного пароля и блокировки: по разнице сообщений можно было бы
-     * подбирать существующие учётные записи. Точная причина остаётся в статусе — для журнала и метрик.
-     */
-    private const string REJECTED_REASON =
-        "Неверное имя пользователя или пароль. После нескольких неудачных попыток вход временно блокируется.";
-
     private readonly IServiceScopeFactory _serviceScopeFactory;
     private readonly ISignInTokenCache _tokenCache;
+    private readonly IStringLocalizer<IdentityTexts> _localizer;
 
     /// <summary>
     /// Инициализирует новый экземпляр класса <see cref="SignService"/>.
     /// </summary>
     /// <param name="serviceScopeFactory">Фабрика областей служб DI-контейнера.</param>
     /// <param name="tokenCache">Хранилище одноразовых токенов входа.</param>
+    /// <param name="localizer">Словарь текстов.</param>
     /// <exception cref="ArgumentNullException">Выбрасывается, если любой из аргументов равен <see langword="null"/>.</exception>
-    public SignService(IServiceScopeFactory serviceScopeFactory, ISignInTokenCache tokenCache)
+    public SignService(
+        IServiceScopeFactory serviceScopeFactory,
+        ISignInTokenCache tokenCache,
+        IStringLocalizer<IdentityTexts> localizer)
     {
         ArgumentNullException.ThrowIfNull(serviceScopeFactory);
         ArgumentNullException.ThrowIfNull(tokenCache);
+        ArgumentNullException.ThrowIfNull(localizer);
 
         _serviceScopeFactory = serviceScopeFactory;
         _tokenCache = tokenCache;
+        _localizer = localizer;
     }
 
     /// <inheritdoc/>
@@ -58,7 +60,7 @@ public sealed class SignService : ISignService
         }
         catch (OperationCanceledException)
         {
-            return SignInOperationResult<Guid>.Fail(SignInStatus.Cancelled, "Операция входа отменена.");
+            return SignInOperationResult<Guid>.Fail(SignInStatus.Cancelled, () => _localizer[IdentityTexts.SIGN_IN_CANCELLED]);
         }
     }
 
@@ -82,7 +84,7 @@ public sealed class SignService : ISignService
         return (result, token);
     }
 
-    private static async Task<(SignInOperationResult<Guid>? Failure, IdentityUserEntity? User)> FindAndValidateUserAsync(
+    private async Task<(SignInOperationResult<Guid>? Failure, IdentityUserEntity? User)> FindAndValidateUserAsync(
         UserManager<IdentityUserEntity> userManager,
         SignInManager<IdentityUserEntity> signInManager,
         string userName,
@@ -91,7 +93,7 @@ public sealed class SignService : ISignService
     {
         if (string.IsNullOrWhiteSpace(userName) || string.IsNullOrWhiteSpace(password))
         {
-            return (SignInOperationResult<Guid>.Fail(SignInStatus.InvalidCredentials, "Имя пользователя или пароль не указаны."), null);
+            return (SignInOperationResult<Guid>.Fail(SignInStatus.InvalidCredentials, () => _localizer[IdentityTexts.SIGN_IN_EMPTY_CREDENTIALS]), null);
         }
 
         IdentityUserEntity? user = await userManager.FindByNameAsync(userName).ConfigureAwait(false)
@@ -99,15 +101,19 @@ public sealed class SignService : ISignService
 
         cancellationToken.ThrowIfCancellationRequested();
 
+        /*
+         * Один текст для неизвестного имени, неверного пароля и блокировки: по разнице сообщений можно было бы
+         * подбирать существующие учётные записи. Точная причина остаётся в статусе — для журнала и метрик.
+         */
         if (user is null)
         {
-            return (SignInOperationResult<Guid>.Fail(SignInStatus.NotFound, REJECTED_REASON), null);
+            return (SignInOperationResult<Guid>.Fail(SignInStatus.NotFound, () => _localizer[IdentityTexts.SIGN_IN_REJECTED]), null);
         }
 
         // Блокировка проверяется до пароля: иначе по ответу можно было бы продолжать подбор.
         if (await userManager.IsLockedOutAsync(user).ConfigureAwait(false))
         {
-            return (SignInOperationResult<Guid>.Fail(SignInStatus.LockedOut, REJECTED_REASON), null);
+            return (SignInOperationResult<Guid>.Fail(SignInStatus.LockedOut, () => _localizer[IdentityTexts.SIGN_IN_REJECTED]), null);
         }
 
         bool isPasswordValid = await userManager.CheckPasswordAsync(user, password).ConfigureAwait(false);
@@ -120,7 +126,7 @@ public sealed class SignService : ISignService
                 ? SignInStatus.LockedOut
                 : SignInStatus.InvalidCredentials;
 
-            return (SignInOperationResult<Guid>.Fail(status, REJECTED_REASON), null);
+            return (SignInOperationResult<Guid>.Fail(status, () => _localizer[IdentityTexts.SIGN_IN_REJECTED]), null);
         }
 
         cancellationToken.ThrowIfCancellationRequested();
@@ -130,13 +136,13 @@ public sealed class SignService : ISignService
 
         if (!canSignIn)
         {
-            return (SignInOperationResult<Guid>.Fail(SignInStatus.CannotSignIn, "Вход для этой учётной записи запрещён."), null);
+            return (SignInOperationResult<Guid>.Fail(SignInStatus.CannotSignIn, () => _localizer[IdentityTexts.SIGN_IN_FORBIDDEN]), null);
         }
 
         // Ввод второго фактора пока не реализован, поэтому вход отклоняется, а не выполняется по одному паролю.
         if (await userManager.GetTwoFactorEnabledAsync(user).ConfigureAwait(false))
         {
-            return (SignInOperationResult<Guid>.Fail(SignInStatus.RequiresTwoFactor, "Для входа требуется второй фактор."), null);
+            return (SignInOperationResult<Guid>.Fail(SignInStatus.RequiresTwoFactor, () => _localizer[IdentityTexts.SIGN_IN_TWO_FACTOR_REQUIRED]), null);
         }
 
         await userManager.ResetAccessFailedCountAsync(user).ConfigureAwait(false);
