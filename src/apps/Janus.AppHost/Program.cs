@@ -1,4 +1,5 @@
 using Aspire.Hosting.Dotnet;
+using Janus.AppHost;
 using Microsoft.Extensions.Configuration;
 
 IDistributedApplicationBuilder builder = DistributedApplication.CreateBuilder(args);
@@ -18,6 +19,7 @@ IDistributedApplicationBuilder builder = DistributedApplication.CreateBuilder(ar
  *
  * Данные Postgres лежат в томе Docker и сохраняются между запусками.
  * Имя тома зависит от пути к AppHost, поэтому у каждой рабочей копии своя база.
+ * При первом запуске в новой рабочей копии туда копируется база основной папки, дальше они независимы.
  * Пароль Aspire создаёт сам и хранит вне репозитория, отдельно для каждого DOTNET_ENVIRONMENT.
  * Если сменить окружение, вход в базу из существующего тома не сработает.
  */
@@ -25,6 +27,11 @@ IResourceBuilder<PostgresServerResource> postgres = builder
     .AddPostgres("postgres")
     .WithDataVolume()
     .WithPgAdmin();
+
+if (builder.ExecutionContext.IsRunMode)
+{
+    await DatabaseCopy.CopyFromMainFolderAsync(postgres.Resource, Path.Combine(builder.AppHostDirectory, "Janus.AppHost.csproj"));
+}
 
 IResourceBuilder<PostgresDatabaseResource> janusDb = postgres
     .AddDatabase("JanusDb", databaseName: "janus");
