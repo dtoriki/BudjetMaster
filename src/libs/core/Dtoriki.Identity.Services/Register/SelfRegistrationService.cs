@@ -2,9 +2,11 @@ using System.Net;
 using System.Net.Sockets;
 using System.Threading.RateLimiting;
 using Dtoriki.Identity.Services.Accounts;
+using Dtoriki.Identity.Services.Resources;
 using Dtoriki.Identity.Services.Results;
 using Dtoriki.Identity.Services.Sign;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
@@ -30,11 +32,11 @@ public sealed class SelfRegistrationService : ISelfRegistrationService, IDisposa
 {
     private const int IPV6_NETWORK_BYTES = 8;
     private const string UNKNOWN_ADDRESS = "unknown";
-    private const string LIMIT_REASON = "Слишком много попыток регистрации. Повторите попытку позже.";
 
     private readonly IServiceScopeFactory _serviceScopeFactory;
     private readonly ISignInTokenCache _tokenCache;
     private readonly IEmailConfirmationService _confirmationService;
+    private readonly IStringLocalizer<IdentityTexts> _localizer;
     private readonly ILogger<SelfRegistrationService> _logger;
     private readonly PartitionedRateLimiter<string> _limiter;
 
@@ -45,6 +47,7 @@ public sealed class SelfRegistrationService : ISelfRegistrationService, IDisposa
     /// <param name="tokenCache">Хранилище одноразовых токенов входа.</param>
     /// <param name="confirmationService">Служба подтверждения адреса электронной почты.</param>
     /// <param name="options">Параметры самостоятельной регистрации.</param>
+    /// <param name="localizer">Словарь текстов.</param>
     /// <param name="logger">Логгер для записи неотправленных писем.</param>
     /// <exception cref="ArgumentNullException">Выбрасывается, если любой из аргументов равен <see langword="null"/>.</exception>
     public SelfRegistrationService(
@@ -52,17 +55,20 @@ public sealed class SelfRegistrationService : ISelfRegistrationService, IDisposa
         ISignInTokenCache tokenCache,
         IEmailConfirmationService confirmationService,
         IOptions<SelfRegistrationOptions> options,
+        IStringLocalizer<IdentityTexts> localizer,
         ILogger<SelfRegistrationService> logger)
     {
         ArgumentNullException.ThrowIfNull(serviceScopeFactory);
         ArgumentNullException.ThrowIfNull(tokenCache);
         ArgumentNullException.ThrowIfNull(confirmationService);
         ArgumentNullException.ThrowIfNull(options);
+        ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(logger);
 
         _serviceScopeFactory = serviceScopeFactory;
         _tokenCache = tokenCache;
         _confirmationService = confirmationService;
+        _localizer = localizer;
         _logger = logger;
         _limiter = CreateLimiter(options.Value);
     }
@@ -81,7 +87,7 @@ public sealed class SelfRegistrationService : ISelfRegistrationService, IDisposa
         using RateLimitLease lease = _limiter.AttemptAcquire(GetPartitionKey(clientAddress));
         if (!lease.IsAcquired)
         {
-            return OperationResult<string>.Failure(LIMIT_REASON);
+            return OperationResult<string>.Failure(() => [_localizer[IdentityTexts.REGISTRATION_LIMIT_EXCEEDED]]);
         }
 
         await using AsyncServiceScope scope = _serviceScopeFactory.CreateAsyncScope();
@@ -93,7 +99,7 @@ public sealed class SelfRegistrationService : ISelfRegistrationService, IDisposa
 
         if (!result.IsSuccess)
         {
-            return OperationResult<string>.Failure(result.Reasons.Distinct().ToArray());
+            return OperationResult<string>.Failure(() => result.Reasons.Distinct().ToArray());
         }
 
         await SendConfirmationAsync(result.Value.User.Id).ConfigureAwait(false);

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SignInTitle" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="SignInUserNameLabel" xml:space="preserve">
+    <value>Username or email</value>
+  </data>
+  <data name="SignInUserNamePlaceholder" xml:space="preserve">
+    <value>Enter your username or email</value>
+  </data>
+  <data name="SignInPasswordPlaceholder" xml:space="preserve">
+    <value>Enter your password</value>
+  </data>
+  <data name="SignInRememberMe" xml:space="preserve">
+    <value>Remember me</value>
+  </data>
+  <data name="SignInForgotPassword" xml:space="preserve">
+    <value>Forgot your password?</value>
+  </data>
+  <data name="SignInSubmit" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="SignInBusy" xml:space="preserve">
+    <value>Signing in…</value>
+  </data>
+  <data name="SignInFailed" xml:space="preserve">
+    <value>Couldn't sign you in. Please try again later.</value>
+  </data>
+  <data name="PasswordLabel" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="PasswordShow" xml:space="preserve">
+    <value>Show password</value>
+  </data>
+  <data name="PasswordHide" xml:space="preserve">
+    <value>Hide password</value>
+  </data>
+  <data name="PasswordCreatePlaceholder" xml:space="preserve">
+    <value>Create a password</value>
+  </data>
+  <data name="PasswordConfirmationLabel" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="PasswordConfirmationPlaceholder" xml:space="preserve">
+    <value>Enter the password again</value>
+  </data>
+  <data name="EmailLabel" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="EmailPlaceholder" xml:space="preserve">
+    <value>Enter your email</value>
+  </data>
+  <data name="RegistrationTitle" xml:space="preserve">
+    <value>Create an account</value>
+  </data>
+  <data name="RegistrationCompleted" xml:space="preserve">
+    <value>Your account has been created. You can sign in now. We've sent an email to {0}: confirm the address so you can reset your password if you ever need to.</value>
+  </data>
+  <data name="RegistrationUserNameLabel" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="RegistrationUserNamePlaceholder" xml:space="preserve">
+    <value>Choose a username</value>
+  </data>
+  <data name="RegistrationSubmit" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="RegistrationBusy" xml:space="preserve">
+    <value>Creating account…</value>
+  </data>
+  <data name="ForgotPasswordTitle" xml:space="preserve">
+    <value>Reset your password</value>
+  </data>
+  <data name="ForgotPasswordCompleted" xml:space="preserve">
+    <value>If this address is registered and confirmed, you'll receive an email with a link. Check your spam folder too.</value>
+  </data>
+  <data name="ForgotPasswordHint" xml:space="preserve">
+    <value>We'll send you a link to set a new password. The address must be confirmed.</value>
+  </data>
+  <data name="ForgotPasswordSubmit" xml:space="preserve">
+    <value>Send link</value>
+  </data>
+  <data name="ForgotPasswordBusy" xml:space="preserve">
+    <value>Sending…</value>
+  </data>
+  <data name="ForgotPasswordLimitExceeded" xml:space="preserve">
+    <value>Too many requests. Please try again later.</value>
+  </data>
+  <data name="ResetPasswordTitle" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="ResetPasswordLabel" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="ResetPasswordCompleted" xml:space="preserve">
+    <value>Your password has been changed. You can now sign in as</value>
+  </data>
+  <data name="ResetPasswordIncompleteLink" xml:space="preserve">
+    <value>The link is incomplete. Open the full link from the email or request a new one.</value>
+  </data>
+  <data name="ResetPasswordSubmit" xml:space="preserve">
+    <value>Save password</value>
+  </data>
+  <data name="ResetPasswordBusy" xml:space="preserve">
+    <value>Saving…</value>
+  </data>
+  <data name="EmailConfirmationTitle" xml:space="preserve">
+    <value>Confirm your email</value>
+  </data>
+  <data name="EmailConfirmationCompleted" xml:space="preserve">
+    <value>Your address is confirmed. You can now use it to reset your password.</value>
+  </data>
+  <data name="EmailConfirmationIncompleteLink" xml:space="preserve">
+    <value>The link is incomplete. Open the full link from the email.</value>
+  </data>
+  <data name="EmailConfirmationRejected" xml:space="preserve">
+    <value>The link is invalid or has expired.</value>
+  </data>
+  <data name="EmailConfirmationHint" xml:space="preserve">
+    <value>Press the button to confirm your email address.</value>
+  </data>
+  <data name="EmailConfirmationBusy" xml:space="preserve">
+    <value>Please wait…</value>
+  </data>
+  <data name="EmailConfirmationSubmit" xml:space="preserve">
+    <value>Confirm address</value>
+  </data>
+  <data name="EmailConfirmationSendLetter" xml:space="preserve">
+    <value>Send a new link</value>
+  </data>
+  <data name="EmailConfirmationLetterQueued" xml:space="preserve">
+    <value>A new link has been sent to the address in your account.</value>
+  </data>
+  <data name="EmailConfirmationLetterNotRequired" xml:space="preserve">
+    <value>No new link is needed: the address is already confirmed or the account is unavailable.</value>
+  </data>
+  <data name="EmailConfirmationLetterLimitExceeded" xml:space="preserve">
+    <value>Too many emails have been sent. Please try again later.</value>
+  </data>
+  <data name="EmailConfirmationLetterUnavailable" xml:space="preserve">
+    <value>The email can't be sent right now. Please try again later.</value>
+  </data>
+</root>

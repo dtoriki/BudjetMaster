@@ -1,4 +1,6 @@
+using System.Globalization;
 using System.Net;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.DependencyInjection;
@@ -19,6 +21,12 @@ internal sealed class ComponentRenderer : IAsyncDisposable
     {
         _provider = new ServiceCollection()
             .AddLogging()
+            .AddLocalization()
+            .Configure<RequestLocalizationOptions>(options => options.SupportedUICultures =
+            [
+                CultureInfo.GetCultureInfo("ru"),
+                CultureInfo.GetCultureInfo("en"),
+            ])
             .AddMudServices()
             .AddSingleton(JsRuntime.Object)
             .BuildServiceProvider();

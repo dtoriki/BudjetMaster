@@ -1,4 +1,6 @@
+using Dtoriki.Blazor.Localization;
 using Dtoriki.Identity.Services.Accounts;
+using Dtoriki.Mud.Authentication.Resources;
 using Microsoft.AspNetCore.Components;
 using MudBlazor;
 
@@ -11,7 +13,7 @@ namespace Dtoriki.Mud.Authentication.Components;
 /// Адрес подтверждает нажатие кнопки, а не открытие страницы: почтовые сервисы сами открывают ссылки
 /// из писем при проверке на вирусы.
 /// </remarks>
-public partial class EmailConfirmationForm : ComponentBase
+public partial class EmailConfirmationForm : LocalizedComponentBase<AuthenticationTexts>
 {
     private bool HasLink => UserId is not null && !string.IsNullOrWhiteSpace(Code);
 
@@ -22,10 +24,10 @@ public partial class EmailConfirmationForm : ComponentBase
     private IEmailConfirmationService ConfirmationService { get; set; } = default!;
 
     /// <summary>
-    /// Возвращает или задаёт заголовок формы.
+    /// Возвращает или задаёт заголовок формы. Если он не задан, используется стандартный.
     /// </summary>
     [Parameter]
-    public string Title { get; set; } = "Подтверждение адреса";
+    public string? Title { get; set; }
 
     /// <summary>
     /// Возвращает или задаёт идентификатор пользователя из ссылки.
@@ -55,14 +57,30 @@ public partial class EmailConfirmationForm : ComponentBase
     protected bool IsRejected { get; set; }
 
     /// <summary>
-    /// Возвращает или задаёт сообщение об итоге запроса нового письма. До запроса — <see langword="null"/>.
+    /// Возвращает или задаёт итог запроса нового письма. До запроса — <see langword="null"/>.
     /// </summary>
-    protected string? LetterMessage { get; set; }
+    protected ConfirmationLetterStatus? LetterStatus { get; set; }
 
     /// <summary>
-    /// Возвращает или задаёт вид сообщения об итоге запроса нового письма.
+    /// Возвращает сообщение об итоге запроса нового письма.
     /// </summary>
-    protected Severity LetterSeverity { get; set; }
+    protected string LetterMessage => LetterStatus switch
+    {
+        ConfirmationLetterStatus.Queued => Localizer[AuthenticationTexts.EMAIL_CONFIRMATION_LETTER_QUEUED],
+        ConfirmationLetterStatus.NotRequired => Localizer[AuthenticationTexts.EMAIL_CONFIRMATION_LETTER_NOT_REQUIRED],
+        ConfirmationLetterStatus.LimitExceeded => Localizer[AuthenticationTexts.EMAIL_CONFIRMATION_LETTER_LIMIT_EXCEEDED],
+        _ => Localizer[AuthenticationTexts.EMAIL_CONFIRMATION_LETTER_UNAVAILABLE],
+    };
+
+    /// <summary>
+    /// Возвращает вид сообщения об итоге запроса нового письма.
+    /// </summary>
+    protected Severity LetterSeverity => LetterStatus switch
+    {
+        ConfirmationLetterStatus.Queued => Severity.Success,
+        ConfirmationLetterStatus.NotRequired => Severity.Info,
+        _ => Severity.Error,
+    };
 
     /// <summary>
     /// Подтверждает адрес кодом из ссылки.
@@ -103,15 +121,7 @@ public partial class EmailConfirmationForm : ComponentBase
 
         try
         {
-            ConfirmationLetterStatus status = await ConfirmationService.SendAsync(userId).ConfigureAwait(true);
-
-            (LetterSeverity, LetterMessage) = status switch
-            {
-                ConfirmationLetterStatus.Queued => (Severity.Success, "Новая ссылка отправлена на адрес из учётной записи."),
-                ConfirmationLetterStatus.NotRequired => (Severity.Info, "Новая ссылка не нужна: адрес уже подтверждён или учётная запись недоступна."),
-                ConfirmationLetterStatus.LimitExceeded => (Severity.Error, "Писем отправлено слишком много. Повторите попытку позже."),
-                _ => (Severity.Error, "Письмо сейчас нельзя отправить. Повторите попытку позже."),
-            };
+            LetterStatus = await ConfirmationService.SendAsync(userId).ConfigureAwait(true);
         }
         finally
         {

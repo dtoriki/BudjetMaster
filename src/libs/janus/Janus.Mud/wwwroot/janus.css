@@ -66,6 +66,39 @@ body {
     outline-color: var(--janus-action-text);
 }
 
+.janus-language-switch {
+    display: flex;
+    overflow: hidden;
+    border: 1px solid var(--janus-line);
+    border-radius: 12px;
+    background: var(--janus-card);
+}
+
+.janus-language-switch__item {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    font: 600 14px/1 "Golos Text", system-ui, sans-serif;
+    color: var(--janus-text-muted);
+    background: none;
+    cursor: pointer;
+}
+
+.janus-language-switch__item:focus-visible {
+    outline: 2px solid var(--janus-text);
+    outline-offset: -4px;
+}
+
+.janus-language-switch__item[aria-pressed="true"] {
+    color: var(--janus-action-text);
+    background: var(--janus-action);
+}
+
+.janus-language-switch__item[aria-pressed="true"]:focus-visible {
+    outline-color: var(--janus-action-text);
+}
+
 .janus-auth {
     position: relative;
     box-sizing: border-box;
@@ -77,8 +110,10 @@ body {
     background: var(--janus-background);
 }
 
-.janus-auth__theme {
+.janus-auth__tools {
     position: absolute;
+    display: flex;
+    gap: 8px;
     z-index: 2;
     top: 24px;
     right: 24px;
@@ -95,7 +130,7 @@ body {
     min-height: 100vh;
     min-height: 100dvh;
     margin-left: auto;
-    padding: 40px 24px;
+    padding: 88px 24px 24px;
 }
 
 .janus-auth__logo {
@@ -249,7 +284,7 @@ body {
         height: 250px;
     }
 
-    .janus-auth__theme {
+    .janus-auth__tools {
         top: 12px;
         right: 12px;
     }

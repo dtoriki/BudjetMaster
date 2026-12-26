@@ -1,8 +1,10 @@
 using Dtoriki.Identity.Data.Entities;
 using Dtoriki.Identity.Services.Blocking;
+using Dtoriki.Identity.Services.Resources;
 using Dtoriki.Mail;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
@@ -21,6 +23,7 @@ internal sealed class EmailConfirmationService : IEmailConfirmationService
     private readonly IMailLayout _mailLayout;
     private readonly AccountLetterLimiter _limiter;
     private readonly AccountMailOptions _options;
+    private readonly IStringLocalizer<IdentityTexts> _localizer;
     private readonly ILogger<EmailConfirmationService> _logger;
 
     public EmailConfirmationService(
@@ -29,6 +32,7 @@ internal sealed class EmailConfirmationService : IEmailConfirmationService
         IMailLayout mailLayout,
         AccountLetterLimiter limiter,
         IOptions<AccountMailOptions> options,
+        IStringLocalizer<IdentityTexts> localizer,
         ILogger<EmailConfirmationService> logger)
     {
         ArgumentNullException.ThrowIfNull(serviceScopeFactory);
@@ -36,6 +40,7 @@ internal sealed class EmailConfirmationService : IEmailConfirmationService
         ArgumentNullException.ThrowIfNull(mailLayout);
         ArgumentNullException.ThrowIfNull(limiter);
         ArgumentNullException.ThrowIfNull(options);
+        ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(logger);
 
         _serviceScopeFactory = serviceScopeFactory;
@@ -43,6 +48,7 @@ internal sealed class EmailConfirmationService : IEmailConfirmationService
         _mailLayout = mailLayout;
         _limiter = limiter;
         _options = options.Value;
+        _localizer = localizer;
         _logger = logger;
     }
 
@@ -68,7 +74,8 @@ internal sealed class EmailConfirmationService : IEmailConfirmationService
 
         try
         {
-            await _mailQueue.EnqueueAsync(AccountLetterFactory.CreateConfirmation(user, token, _options, _mailLayout), cancellationToken).ConfigureAwait(false);
+            MailLetter letter = AccountLetterFactory.CreateConfirmation(user, token, _options, _mailLayout, _localizer);
+            await _mailQueue.EnqueueAsync(letter, cancellationToken).ConfigureAwait(false);
         }
         catch (Exception exception) when (!cancellationToken.IsCancellationRequested)
         {

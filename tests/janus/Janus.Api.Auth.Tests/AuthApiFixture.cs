@@ -100,9 +100,13 @@ internal sealed class AuthApiFixture : IAsyncDisposable
         return new JsonWebTokenHandler().CreateToken(descriptor);
     }
 
-    public Task<HttpResponseMessage> SendAsAdministratorAsync(HttpMethod method, string uri, CancellationToken cancellationToken)
+    public Task<HttpResponseMessage> SendAsAdministratorAsync(
+        HttpMethod method,
+        string uri,
+        CancellationToken cancellationToken,
+        string? acceptLanguage = null)
     {
-        return SendAsync(method, uri, CreateToken(AdministratorId.ToString()), cancellationToken);
+        return SendAsync(method, uri, CreateToken(AdministratorId.ToString()), cancellationToken, acceptLanguage: acceptLanguage);
     }
 
     public Task<HttpResponseMessage> SendAsUserAsync(HttpMethod method, string uri, CancellationToken cancellationToken, object? body = null)
@@ -115,9 +119,15 @@ internal sealed class AuthApiFixture : IAsyncDisposable
         string uri,
         string? token,
         CancellationToken cancellationToken,
-        object? body = null)
+        object? body = null,
+        string? acceptLanguage = null)
     {
         HttpRequestMessage request = new(method, uri);
+        if (acceptLanguage is not null)
+        {
+            request.Headers.Add("Accept-Language", acceptLanguage);
+        }
+
         if (token is not null)
         {
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);

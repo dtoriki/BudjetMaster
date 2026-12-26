@@ -17,6 +17,7 @@ public sealed class OperationResult<TSuccess>
     where TSuccess : class
 {
     private readonly TSuccess? _value;
+    private readonly Func<IReadOnlyList<string>> _readReasons;
 
     /// <summary>
     /// Возвращает <see langword="true"/>, если операция завершилась успешно; иначе <see langword="false"/>.
@@ -26,7 +27,7 @@ public sealed class OperationResult<TSuccess>
     /// <summary>
     /// Возвращает перечень причин отказа. Для успешного результата коллекция пуста.
     /// </summary>
-    public IReadOnlyList<string> Reasons { get; }
+    public IReadOnlyList<string> Reasons => _readReasons();
 
     /// <summary>
     /// Возвращает значение успешного результата.
@@ -46,11 +47,11 @@ public sealed class OperationResult<TSuccess>
         }
     }
 
-    private OperationResult(bool isSuccess, TSuccess? value, IReadOnlyList<string> reasons)
+    private OperationResult(bool isSuccess, TSuccess? value, Func<IReadOnlyList<string>> readReasons)
     {
         IsSuccess = isSuccess;
         _value = value;
-        Reasons = reasons;
+        _readReasons = readReasons;
     }
 
     /// <summary>
@@ -63,7 +64,7 @@ public sealed class OperationResult<TSuccess>
     {
         ArgumentNullException.ThrowIfNull(value);
 
-        return new OperationResult<TSuccess>(isSuccess: true, value, []);
+        return new OperationResult<TSuccess>(isSuccess: true, value, () => []);
     }
 
     /// <summary>
@@ -82,6 +83,14 @@ public sealed class OperationResult<TSuccess>
             throw new ArgumentException("Неуспешный результат должен содержать хотя бы одну причину.", nameof(reasons));
         }
 
-        return new OperationResult<TSuccess>(isSuccess: false, value: null, reasons);
+        return new OperationResult<TSuccess>(isSuccess: false, value: null, () => reasons);
+    }
+
+    // Причины читаются при каждом обращении, поэтому показанная ошибка меняется вместе с языком страницы.
+    internal static OperationResult<TSuccess> Failure(Func<IReadOnlyList<string>> readReasons)
+    {
+        ArgumentNullException.ThrowIfNull(readReasons);
+
+        return new OperationResult<TSuccess>(isSuccess: false, value: null, readReasons);
     }
 }

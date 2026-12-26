@@ -2,9 +2,11 @@ using Dtoriki.Identity.Data.Entities;
 using Dtoriki.Identity.Services.Accounts;
 using Janus.Api.Auth.Authorization;
 using Janus.Api.Auth.Models;
+using Janus.Api.Auth.Resources;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace Janus.Api.Auth.Controllers;
 
@@ -17,6 +19,7 @@ namespace Janus.Api.Auth.Controllers;
 public sealed class ProfileController : AuthApiController
 {
     private readonly IEmailConfirmationService _confirmationService;
+    private readonly IStringLocalizer<ApiAuthTexts> _localizer;
     private readonly ILogger<ProfileController> _logger;
 
     /// <summary>
@@ -24,18 +27,22 @@ public sealed class ProfileController : AuthApiController
     /// </summary>
     /// <param name="userManager">Менеджер пользователей ASP.NET Core Identity.</param>
     /// <param name="confirmationService">Служба подтверждения адреса электронной почты.</param>
+    /// <param name="localizer">Словарь текстов.</param>
     /// <param name="logger">Логгер для записи неотправленных писем.</param>
     /// <exception cref="ArgumentNullException">Выбрасывается, если любой из аргументов равен <see langword="null"/>.</exception>
     public ProfileController(
         UserManager<IdentityUserEntity> userManager,
         IEmailConfirmationService confirmationService,
+        IStringLocalizer<ApiAuthTexts> localizer,
         ILogger<ProfileController> logger)
         : base(userManager)
     {
         ArgumentNullException.ThrowIfNull(confirmationService);
+        ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(logger);
 
         _confirmationService = confirmationService;
+        _localizer = localizer;
         _logger = logger;
     }
 
@@ -107,9 +114,9 @@ public sealed class ProfileController : AuthApiController
             ConfirmationLetterStatus.Queued => Accepted(),
             ConfirmationLetterStatus.NotRequired => NoContent(),
             ConfirmationLetterStatus.LimitExceeded => Problem(
-                "Писем отправлено слишком много. Повторите попытку позже.",
+                _localizer[ApiAuthTexts.LETTER_LIMIT_EXCEEDED],
                 statusCode: StatusCodes.Status429TooManyRequests),
-            _ => Problem("Письмо сейчас нельзя отправить. Повторите попытку позже.", statusCode: StatusCodes.Status503ServiceUnavailable),
+            _ => Problem(_localizer[ApiAuthTexts.LETTER_UNAVAILABLE], statusCode: StatusCodes.Status503ServiceUnavailable),
         };
     }
 
@@ -133,7 +140,7 @@ public sealed class ProfileController : AuthApiController
         if (await UserManager.IsLockedOutAsync(user).ConfigureAwait(false))
         {
             return Problem(
-                "Слишком много неверных паролей. Повторите попытку позже.",
+                _localizer[ApiAuthTexts.PASSWORD_LOCKED_OUT],
                 statusCode: StatusCodes.Status423Locked);
         }
 

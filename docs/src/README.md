@@ -21,6 +21,7 @@
 src/
 ├── libs/
 │   ├── core/                                      # Общие библиотеки, не зависящие от приложения
+│   │   ├── Dtoriki.Blazor.Localization/           # Смена языка страниц Blazor Server без перезагрузки
 │   │   ├── Dtoriki.Data.Core/                     # Ядро работы с данными (EF Core, сущности, контекст)
 │   │   ├── Dtoriki.Data.Npgsql/                   # Настройка EF Core под PostgreSQL
 │   │   ├── Dtoriki.Extensions.Assembly/           # Чтение встроенных ресурсов сборки
@@ -49,6 +50,8 @@ src/
 ---
 
 ## Библиотеки
+
+- `Dtoriki.Blazor.Localization` — смена языка страниц Blazor Server без перезагрузки. [Документация](../../src/libs/core/Dtoriki.Blazor.Localization/docs/README.md)
 
 - `Dtoriki.Data.Core` — ядро доступа к данным: контекст, сущности, EF-конфигурации, расширения. [Документация](../../src/libs/core/Dtoriki.Data.Core/docs/README.md)
 
@@ -84,7 +87,7 @@ src/
 
 - `Janus.Mail.Layout` — оформление писем в стиле страниц входа Janus. [Документация](../../src/libs/janus/Janus.Mail.Layout/docs/README.md)
 
-- `Janus.Mud` — тема MudBlazor в цветах Janus, переключатель темы, анимированный рисунок и каркас страниц входа и регистрации. [Документация](../../src/libs/janus/Janus.Mud/docs/README.md)
+- `Janus.Mud` — тема MudBlazor в цветах Janus, переключатели темы и языка, анимированный рисунок и каркас страниц входа и регистрации. [Документация](../../src/libs/janus/Janus.Mud/docs/README.md)
 
 ---
 

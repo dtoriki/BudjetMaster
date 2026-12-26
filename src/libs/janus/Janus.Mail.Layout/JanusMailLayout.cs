@@ -1,5 +1,7 @@
 using System.Net;
 using Dtoriki.Mail;
+using Dtoriki.Mail.Resources;
+using Microsoft.Extensions.Localization;
 
 namespace Janus.Mail.Layout;
 
@@ -40,11 +42,18 @@ public sealed class JanusMailLayout : IMailLayout
         </tr></table>
         """;
 
+    private readonly IStringLocalizer<MailTexts> _localizer;
+
     /// <summary>
     /// Инициализирует новый экземпляр класса <see cref="JanusMailLayout"/>.
     /// </summary>
-    public JanusMailLayout()
+    /// <param name="localizer">Словарь общих текстов писем.</param>
+    /// <exception cref="ArgumentNullException">Выбрасывается, если <paramref name="localizer"/> равен <see langword="null"/>.</exception>
+    public JanusMailLayout(IStringLocalizer<MailTexts> localizer)
     {
+        ArgumentNullException.ThrowIfNull(localizer);
+
+        _localizer = localizer;
     }
 
     /// <inheritdoc/>
@@ -58,7 +67,7 @@ public sealed class JanusMailLayout : IMailLayout
 
         return $"""
             <!DOCTYPE html>
-            <html lang="ru">
+            <html lang="{_localizer[MailTexts.LANGUAGE]}">
             <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -82,7 +91,7 @@ public sealed class JanusMailLayout : IMailLayout
             </td></tr></table>
             <p style="margin:24px 0 0;color:{TEXT_MUTED};font-size:14px;line-height:21px">{WebUtility.HtmlEncode(content.Outro)}</p>
             </td></tr>
-            <tr><td style="padding:20px 24px 0;{FONT};color:{TEXT_MUTED};font-size:12px;line-height:18px;word-wrap:break-word">Если кнопка не открывается, скопируйте адрес в браузер:<br>
+            <tr><td style="padding:20px 24px 0;{FONT};color:{TEXT_MUTED};font-size:12px;line-height:18px;word-wrap:break-word">{WebUtility.HtmlEncode(_localizer[MailTexts.LINK_FALLBACK])}<br>
             <a href="{link}" style="color:{TEXT_MUTED};text-decoration:underline;word-break:break-all">{link}</a></td></tr>
             </table>
             <!--[if mso]></td></tr></table><![endif]-->

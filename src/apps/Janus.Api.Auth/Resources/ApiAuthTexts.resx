@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="LetterLimitExceeded" xml:space="preserve">
+    <value>Писем отправлено слишком много. Повторите попытку позже.</value>
+  </data>
+  <data name="LetterUnavailable" xml:space="preserve">
+    <value>Письмо сейчас нельзя отправить. Повторите попытку позже.</value>
+  </data>
+  <data name="PasswordLockedOut" xml:space="preserve">
+    <value>Слишком много неверных паролей. Повторите попытку позже.</value>
+  </data>
+  <data name="SelfDeletionForbidden" xml:space="preserve">
+    <value>Нельзя удалить собственную учётную запись.</value>
+  </data>
+  <data name="SelfBlockForbidden" xml:space="preserve">
+    <value>Нельзя заблокировать собственную учётную запись.</value>
+  </data>
+  <data name="SelfDemotionForbidden" xml:space="preserve">
+    <value>Нельзя снять роль администратора с собственной учётной записи.</value>
+  </data>
+</root>

@@ -4,11 +4,13 @@ using Dtoriki.Identity.Services.Register;
 using Dtoriki.Identity.Services.Results;
 using Janus.Api.Auth.Authorization;
 using Janus.Api.Auth.Models;
+using Janus.Api.Auth.Resources;
 using Janus.Identity.Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace Janus.Api.Auth.Controllers;
 
@@ -27,6 +29,7 @@ public sealed class UsersController : AuthApiController
     private readonly JanusIdentityContext _context;
     private readonly RoleManager<IdentityRoleEntity> _roleManager;
     private readonly IUserRegisterService _registerService;
+    private readonly IStringLocalizer<ApiAuthTexts> _localizer;
 
     /// <summary>
     /// Инициализирует новый экземпляр класса <see cref="UsersController"/>.
@@ -35,21 +38,25 @@ public sealed class UsersController : AuthApiController
     /// <param name="userManager">Менеджер пользователей ASP.NET Core Identity.</param>
     /// <param name="roleManager">Менеджер ролей ASP.NET Core Identity.</param>
     /// <param name="registerService">Служба регистрации и удаления пользователей.</param>
+    /// <param name="localizer">Словарь текстов.</param>
     /// <exception cref="ArgumentNullException">Выбрасывается, если любой из аргументов равен <see langword="null"/>.</exception>
     public UsersController(
         JanusIdentityContext context,
         UserManager<IdentityUserEntity> userManager,
         RoleManager<IdentityRoleEntity> roleManager,
-        IUserRegisterService registerService)
+        IUserRegisterService registerService,
+        IStringLocalizer<ApiAuthTexts> localizer)
         : base(userManager)
     {
         ArgumentNullException.ThrowIfNull(context);
         ArgumentNullException.ThrowIfNull(roleManager);
         ArgumentNullException.ThrowIfNull(registerService);
+        ArgumentNullException.ThrowIfNull(localizer);
 
         _context = context;
         _roleManager = roleManager;
         _registerService = registerService;
+        _localizer = localizer;
     }
 
     /// <summary>
@@ -122,7 +129,7 @@ public sealed class UsersController : AuthApiController
     {
         if (IsCurrentUser(userId))
         {
-            return SelfChangeConflict("Нельзя удалить собственную учётную запись.");
+            return SelfChangeConflict(_localizer[ApiAuthTexts.SELF_DELETION_FORBIDDEN]);
         }
 
         if (await FindUserAsync(userId).ConfigureAwait(false) is null)
@@ -147,7 +154,7 @@ public sealed class UsersController : AuthApiController
     {
         if (IsCurrentUser(userId))
         {
-            return SelfChangeConflict("Нельзя заблокировать собственную учётную запись.");
+            return SelfChangeConflict(_localizer[ApiAuthTexts.SELF_BLOCK_FORBIDDEN]);
         }
 
         IdentityUserEntity? user = await FindUserAsync(userId).ConfigureAwait(false);
@@ -210,7 +217,7 @@ public sealed class UsersController : AuthApiController
     {
         if (IsCurrentUser(userId) && string.Equals(role, JanusRoles.ADMINISTRATOR, StringComparison.OrdinalIgnoreCase))
         {
-            return SelfChangeConflict("Нельзя снять роль администратора с собственной учётной записи.");
+            return SelfChangeConflict(_localizer[ApiAuthTexts.SELF_DEMOTION_FORBIDDEN]);
         }
 
         IdentityUserEntity? user = await FindUserAsync(userId).ConfigureAwait(false);

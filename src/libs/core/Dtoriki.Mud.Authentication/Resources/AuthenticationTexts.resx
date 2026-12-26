@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SignInTitle" xml:space="preserve">
+    <value>Вход в систему</value>
+  </data>
+  <data name="SignInUserNameLabel" xml:space="preserve">
+    <value>Имя пользователя или email</value>
+  </data>
+  <data name="SignInUserNamePlaceholder" xml:space="preserve">
+    <value>Введите имя или email</value>
+  </data>
+  <data name="SignInPasswordPlaceholder" xml:space="preserve">
+    <value>Введите пароль</value>
+  </data>
+  <data name="SignInRememberMe" xml:space="preserve">
+    <value>Запомнить меня</value>
+  </data>
+  <data name="SignInForgotPassword" xml:space="preserve">
+    <value>Забыли пароль?</value>
+  </data>
+  <data name="SignInSubmit" xml:space="preserve">
+    <value>Войти</value>
+  </data>
+  <data name="SignInBusy" xml:space="preserve">
+    <value>Входим…</value>
+  </data>
+  <data name="SignInFailed" xml:space="preserve">
+    <value>Не удалось выполнить вход. Повторите попытку позже.</value>
+  </data>
+  <data name="PasswordLabel" xml:space="preserve">
+    <value>Пароль</value>
+  </data>
+  <data name="PasswordShow" xml:space="preserve">
+    <value>Показать пароль</value>
+  </data>
+  <data name="PasswordHide" xml:space="preserve">
+    <value>Скрыть пароль</value>
+  </data>
+  <data name="PasswordCreatePlaceholder" xml:space="preserve">
+    <value>Придумайте пароль</value>
+  </data>
+  <data name="PasswordConfirmationLabel" xml:space="preserve">
+    <value>Повторите пароль</value>
+  </data>
+  <data name="PasswordConfirmationPlaceholder" xml:space="preserve">
+    <value>Введите пароль ещё раз</value>
+  </data>
+  <data name="EmailLabel" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="EmailPlaceholder" xml:space="preserve">
+    <value>Введите email</value>
+  </data>
+  <data name="RegistrationTitle" xml:space="preserve">
+    <value>Регистрация</value>
+  </data>
+  <data name="RegistrationCompleted" xml:space="preserve">
+    <value>Учётная запись создана. Теперь можно войти. На {0} отправлено письмо: подтвердите адрес, чтобы при необходимости восстановить пароль.</value>
+  </data>
+  <data name="RegistrationUserNameLabel" xml:space="preserve">
+    <value>Имя пользователя</value>
+  </data>
+  <data name="RegistrationUserNamePlaceholder" xml:space="preserve">
+    <value>Придумайте имя</value>
+  </data>
+  <data name="RegistrationSubmit" xml:space="preserve">
+    <value>Зарегистрироваться</value>
+  </data>
+  <data name="RegistrationBusy" xml:space="preserve">
+    <value>Регистрация…</value>
+  </data>
+  <data name="ForgotPasswordTitle" xml:space="preserve">
+    <value>Восстановление пароля</value>
+  </data>
+  <data name="ForgotPasswordCompleted" xml:space="preserve">
+    <value>Если этот адрес есть в системе и подтверждён, на него придёт письмо со ссылкой. Проверьте и папку «Спам».</value>
+  </data>
+  <data name="ForgotPasswordHint" xml:space="preserve">
+    <value>Пришлём ссылку, по которой можно задать новый пароль. Адрес должен быть подтверждён.</value>
+  </data>
+  <data name="ForgotPasswordSubmit" xml:space="preserve">
+    <value>Отправить ссылку</value>
+  </data>
+  <data name="ForgotPasswordBusy" xml:space="preserve">
+    <value>Отправляем…</value>
+  </data>
+  <data name="ForgotPasswordLimitExceeded" xml:space="preserve">
+    <value>Слишком много запросов. Повторите попытку позже.</value>
+  </data>
+  <data name="ResetPasswordTitle" xml:space="preserve">
+    <value>Новый пароль</value>
+  </data>
+  <data name="ResetPasswordLabel" xml:space="preserve">
+    <value>Новый пароль</value>
+  </data>
+  <data name="ResetPasswordCompleted" xml:space="preserve">
+    <value>Пароль изменён. Теперь можно войти с именем</value>
+  </data>
+  <data name="ResetPasswordIncompleteLink" xml:space="preserve">
+    <value>Ссылка неполная. Откройте её из письма целиком или запросите новую.</value>
+  </data>
+  <data name="ResetPasswordSubmit" xml:space="preserve">
+    <value>Сохранить пароль</value>
+  </data>
+  <data name="ResetPasswordBusy" xml:space="preserve">
+    <value>Сохраняем…</value>
+  </data>
+  <data name="EmailConfirmationTitle" xml:space="preserve">
+    <value>Подтверждение адреса</value>
+  </data>
+  <data name="EmailConfirmationCompleted" xml:space="preserve">
+    <value>Адрес подтверждён. Теперь через него можно восстановить пароль.</value>
+  </data>
+  <data name="EmailConfirmationIncompleteLink" xml:space="preserve">
+    <value>Ссылка неполная. Откройте её из письма целиком.</value>
+  </data>
+  <data name="EmailConfirmationRejected" xml:space="preserve">
+    <value>Ссылка недействительна или устарела.</value>
+  </data>
+  <data name="EmailConfirmationHint" xml:space="preserve">
+    <value>Нажмите кнопку, чтобы подтвердить адрес электронной почты.</value>
+  </data>
+  <data name="EmailConfirmationBusy" xml:space="preserve">
+    <value>Подождите…</value>
+  </data>
+  <data name="EmailConfirmationSubmit" xml:space="preserve">
+    <value>Подтвердить адрес</value>
+  </data>
+  <data name="EmailConfirmationSendLetter" xml:space="preserve">
+    <value>Прислать новую ссылку</value>
+  </data>
+  <data name="EmailConfirmationLetterQueued" xml:space="preserve">
+    <value>Новая ссылка отправлена на адрес из учётной записи.</value>
+  </data>
+  <data name="EmailConfirmationLetterNotRequired" xml:space="preserve">
+    <value>Новая ссылка не нужна: адрес уже подтверждён или учётная запись недоступна.</value>
+  </data>
+  <data name="EmailConfirmationLetterLimitExceeded" xml:space="preserve">
+    <value>Писем отправлено слишком много. Повторите попытку позже.</value>
+  </data>
+  <data name="EmailConfirmationLetterUnavailable" xml:space="preserve">
+    <value>Письмо сейчас нельзя отправить. Повторите попытку позже.</value>
+  </data>
+</root>

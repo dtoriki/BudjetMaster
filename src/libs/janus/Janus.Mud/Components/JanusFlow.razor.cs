@@ -1,3 +1,5 @@
+using Dtoriki.Blazor.Localization;
+using Janus.Mud.Resources;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Logging;
 using Microsoft.JSInterop;
@@ -13,7 +15,7 @@ namespace Janus.Mud.Components;
 /// включено уменьшение движения, рисунок неподвижен. Цвета задаёт <see cref="JanusThemeProvider"/>.
 /// Ошибка рисунка записывается в журнал и не мешает работе страницы.
 /// </remarks>
-public partial class JanusFlow : ComponentBase, IAsyncDisposable
+public partial class JanusFlow : LocalizedComponentBase<JanusMudTexts>, IAsyncDisposable
 {
     private const string MODULE_PATH = "./_content/Janus.Mud/janus-flow.js";
 

@@ -8,4 +8,8 @@
     <PackageReference Include="MudBlazor" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\core\Dtoriki.Blazor.Localization\Dtoriki.Blazor.Localization.csproj" />
+  </ItemGroup>
+
 </Project>

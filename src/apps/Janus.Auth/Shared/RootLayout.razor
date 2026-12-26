@@ -1,10 +1,19 @@
 @namespace Janus.Auth.Shared
 @inherits LayoutComponentBase
+@inject IStringLocalizer<AuthTexts> Localizer
 
-<JanusThemeProvider>
-    <MudPopoverProvider />
-    <MudDialogProvider />
-    <MudSnackbarProvider />
+<LanguageProvider>
+    <JanusThemeProvider>
+        <MudPopoverProvider />
+        <MudDialogProvider />
+        <MudSnackbarProvider />
 
-    @Body
-</JanusThemeProvider>
+        @Body
+    </JanusThemeProvider>
+
+    @* Блок показывает и скрывает скрипт Blazor. *@
+    <div id="blazor-error-ui" style="display: none">
+        @Localizer[AuthTexts.UNHANDLED_ERROR]
+        <a href="" class="reload">@Localizer[AuthTexts.RELOAD]</a>
+    </div>
+</LanguageProvider>

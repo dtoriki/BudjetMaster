@@ -1,39 +1,52 @@
 using System.Text;
 using Dtoriki.Identity.Data.Entities;
+using Dtoriki.Identity.Services.Resources;
 using Dtoriki.Mail;
 using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.Extensions.Localization;
 
 namespace Dtoriki.Identity.Services.Accounts;
 
+// Текст письма создаётся на языке того, кто его запросил: в очередь попадает уже готовое письмо.
 internal static class AccountLetterFactory
 {
-    public static MailLetter CreateConfirmation(IdentityUserEntity user, string token, AccountMailOptions options, IMailLayout layout)
+    public static MailLetter CreateConfirmation(
+        IdentityUserEntity user,
+        string token,
+        AccountMailOptions options,
+        IMailLayout layout,
+        IStringLocalizer<IdentityTexts> localizer)
     {
         return Create(
             user,
             layout,
             options,
             new MailContent(
-                Title: "Подтвердите адрес",
-                Intro: $"Этот адрес указан в учётной записи {user.UserName} в {options.ProductName}. Подтвердите его, чтобы можно было восстановить пароль.",
-                Action: "Подтвердить адрес",
+                Title: localizer[IdentityTexts.CONFIRMATION_LETTER_TITLE],
+                Intro: localizer[IdentityTexts.CONFIRMATION_LETTER_INTRO, user.UserName ?? string.Empty, options.ProductName],
+                Action: localizer[IdentityTexts.CONFIRMATION_LETTER_ACTION],
                 Link: CreateLink(options, options.ConfirmEmailPath, user.Id, token),
-                Outro: "Ссылка действует 3 дня. Если вы не регистрировались, не открывайте её и удалите письмо."),
+                Outro: localizer[IdentityTexts.CONFIRMATION_LETTER_OUTRO]),
             AccountTokenLifetimes.EmailConfirmation);
     }
 
-    public static MailLetter CreatePasswordReset(IdentityUserEntity user, string token, AccountMailOptions options, IMailLayout layout)
+    public static MailLetter CreatePasswordReset(
+        IdentityUserEntity user,
+        string token,
+        AccountMailOptions options,
+        IMailLayout layout,
+        IStringLocalizer<IdentityTexts> localizer)
     {
         return Create(
             user,
             layout,
             options,
             new MailContent(
-                Title: "Новый пароль",
-                Intro: $"Для учётной записи {user.UserName} в {options.ProductName} запрошен новый пароль.",
-                Action: "Задать новый пароль",
+                Title: localizer[IdentityTexts.RESET_LETTER_TITLE],
+                Intro: localizer[IdentityTexts.RESET_LETTER_INTRO, user.UserName ?? string.Empty, options.ProductName],
+                Action: localizer[IdentityTexts.RESET_LETTER_ACTION],
                 Link: CreateLink(options, options.ResetPasswordPath, user.Id, token),
-                Outro: "Ссылка действует 1 час и только один раз. Если вы не просили новый пароль, удалите письмо: старый продолжит работать."),
+                Outro: localizer[IdentityTexts.RESET_LETTER_OUTRO]),
             AccountTokenLifetimes.PasswordReset);
     }
 

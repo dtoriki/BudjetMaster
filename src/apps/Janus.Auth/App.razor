@@ -1,4 +1,5 @@
 @namespace Janus.Auth
+@inject IStringLocalizer<AuthTexts> Localizer
 
 <Router AppAssembly="@typeof(App).Assembly">
     <Found Context="routeData">
@@ -7,7 +8,7 @@
     </Found>
     <NotFound>
         <LayoutView Layout="@typeof(Shared.MainLayout)">
-            <MudText Typo="Typo.h5">Страница не найдена</MudText>
+            <MudText Typo="Typo.h5">@Localizer[AuthTexts.NOT_FOUND]</MudText>
         </LayoutView>
     </NotFound>
 </Router>

@@ -1,11 +1,12 @@
 @page "/error"
 @namespace Janus.Auth.Pages
+@inherits LocalizedComponentBase<AuthTexts>
 @using Microsoft.AspNetCore.Authorization
 @attribute [AllowAnonymous]
 
-<PageTitle>Ошибка — Janus Ins & Outs</PageTitle>
+<PageTitle>@Localizer[AuthTexts.ERROR_PAGE_TITLE] — Janus Ins & Outs</PageTitle>
 
 <MudPaper Class="pa-8" Elevation="4">
-    <MudText Typo="Typo.h5" Class="mb-4">Произошла ошибка</MudText>
-    <MudText>Повторите попытку позже или обратитесь к администратору.</MudText>
+    <MudText Typo="Typo.h5" Class="mb-4">@Localizer[AuthTexts.ERROR_TITLE]</MudText>
+    <MudText>@Localizer[AuthTexts.ERROR_TEXT]</MudText>
 </MudPaper>

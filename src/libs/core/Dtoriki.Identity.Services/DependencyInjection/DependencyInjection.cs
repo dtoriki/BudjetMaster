@@ -29,6 +29,7 @@ public static class DependencyInjection
         /// </remarks>
         public IServiceCollection AddIdentityRegisterServices()
         {
+            services.AddLocalization();
             services.TryAddScoped<IUserRegisterService, UserRegisterService>();
 
             return services;
@@ -45,6 +46,8 @@ public static class DependencyInjection
         /// </remarks>
         public IServiceCollection AddSelfRegistration(IConfiguration? configuration = null)
         {
+            services.AddLocalization();
+
             OptionsBuilder<SelfRegistrationOptions> optionsBuilder = services
                 .AddOptions<SelfRegistrationOptions>()
                 .Validate(
@@ -84,6 +87,7 @@ public static class DependencyInjection
                 services.AddOptions<InMemorySignInTokenCacheOptions>();
             }
 
+            services.AddLocalization();
             services.TryAddSingleton<ISignInTokenCache, InMemorySignInTokenCache>();
             services.TryAddScoped<ISignInTokenProcessor, SignInTokenProcessor>();
             services.TryAddScoped<ISignService, SignService>();
@@ -125,6 +129,7 @@ public static class DependencyInjection
                 optionsBuilder.Bind(configuration.GetSection(AccountMailOptions.SECTION_NAME));
             }
 
+            services.AddLocalization();
             services.TryAddSingleton<IMailLayout, PlainMailLayout>();
             services.TryAddSingleton<AccountLetterLimiter>();
             services.TryAddSingleton<IEmailConfirmationService, EmailConfirmationService>();
@@ -166,6 +171,8 @@ public static class DependencyInjection
         /// <returns>Тот же построитель для цепочки вызовов.</returns>
         public IdentityBuilder AddNewPasswordValidator()
         {
+            builder.Services.AddLocalization();
+
             return builder.AddPasswordValidator<NewPasswordValidator>();
         }
     }

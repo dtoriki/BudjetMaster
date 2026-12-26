@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="NotFound" xml:space="preserve">
+    <value>Page not found</value>
+  </data>
+  <data name="UnhandledError" xml:space="preserve">
+    <value>An unexpected error occurred.</value>
+  </data>
+  <data name="Reload" xml:space="preserve">
+    <value>Reload</value>
+  </data>
+  <data name="LoginPageTitle" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="RegisterPageTitle" xml:space="preserve">
+    <value>Create an account</value>
+  </data>
+  <data name="ForgotPasswordPageTitle" xml:space="preserve">
+    <value>Reset your password</value>
+  </data>
+  <data name="ResetPasswordPageTitle" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="ConfirmEmailPageTitle" xml:space="preserve">
+    <value>Confirm your email</value>
+  </data>
+  <data name="ErrorPageTitle" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="AccessDeniedTitle" xml:space="preserve">
+    <value>Access denied</value>
+  </data>
+  <data name="AccessDeniedText" xml:space="preserve">
+    <value>Your account doesn't have permission to do this.</value>
+  </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Something went wrong</value>
+  </data>
+  <data name="ErrorText" xml:space="preserve">
+    <value>Please try again later or contact the administrator.</value>
+  </data>
+  <data name="NoAccountQuestion" xml:space="preserve">
+    <value>Don't have an account?</value>
+  </data>
+  <data name="RegisterLink" xml:space="preserve">
+    <value>Create one</value>
+  </data>
+  <data name="HasAccountQuestion" xml:space="preserve">
+    <value>Already have an account?</value>
+  </data>
+  <data name="RememberedPasswordQuestion" xml:space="preserve">
+    <value>Remembered your password?</value>
+  </data>
+  <data name="LoginLink" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="GoToLoginLink" xml:space="preserve">
+    <value>Go to sign-in</value>
+  </data>
+  <data name="Or" xml:space="preserve">
+    <value>or</value>
+  </data>
+  <data name="RequestNewLink" xml:space="preserve">
+    <value>request a new link</value>
+  </data>
+  <data name="PasswordHint" xml:space="preserve">
+    <value>At least 12 characters: lowercase and uppercase Latin letters, digits and other symbols.</value>
+  </data>
+</root>

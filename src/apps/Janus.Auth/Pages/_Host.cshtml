@@ -1,33 +1,34 @@
 @page "/"
 @namespace Janus.Auth.Pages
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using System.Globalization
 @using Microsoft.AspNetCore.Components.Web
+@using Microsoft.AspNetCore.Html
 @{
     Layout = null;
+
+    // Приложение выводится раньше head, чтобы HeadOutlet знал заголовок страницы.
+    IHtmlContent app = await Html.RenderComponentAsync<Janus.Auth.App>(Microsoft.AspNetCore.Mvc.Rendering.RenderMode.ServerPrerendered);
 }
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="@CultureInfo.CurrentUICulture.Name">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="~/" />
     @* Адреса из писем содержат код, и другим сайтам он передаваться не должен. *@
     <meta name="referrer" content="same-origin" />
-    <title>Janus Ins &amp; Outs — вход</title>
     <script src="_content/Janus.Mud/janus-theme.js" asp-append-version="true"></script>
+    <script src="_content/Dtoriki.Blazor.Localization/language.js" asp-append-version="true"></script>
     <link rel="stylesheet" href="_content/MudBlazor/MudBlazor.min.css" />
     <link rel="stylesheet" href="_content/Janus.Mud/janus.css" asp-append-version="true" />
     <link rel="icon" type="image/png" sizes="32x32" href="_content/Janus.Mud/favicon-32.png" asp-append-version="true" />
     <link rel="icon" type="image/svg+xml" href="_content/Janus.Mud/favicon.svg" asp-append-version="true" />
     <link rel="apple-touch-icon" href="_content/Janus.Mud/apple-touch-icon.png" asp-append-version="true" />
+    <component type="typeof(HeadOutlet)" render-mode="ServerPrerendered" />
 </head>
 <body>
-    <component type="typeof(Janus.Auth.App)" render-mode="ServerPrerendered" />
-
-    <div id="blazor-error-ui" style="display: none">
-        Произошла непредвиденная ошибка.
-        <a href="" class="reload">Перезагрузить</a>
-    </div>
+    @app
 
     <script src="_framework/blazor.server.js"></script>
     <script src="_content/MudBlazor/MudBlazor.min.js"></script>

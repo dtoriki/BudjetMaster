@@ -1,5 +1,7 @@
+using Dtoriki.Blazor.Localization;
 using Dtoriki.Identity.Services.Accounts;
 using Dtoriki.Identity.Services.Results;
+using Dtoriki.Mud.Authentication.Resources;
 using Microsoft.AspNetCore.Components;
 
 namespace Dtoriki.Mud.Authentication.Components;
@@ -7,8 +9,11 @@ namespace Dtoriki.Mud.Authentication.Components;
 /// <summary>
 /// Компонент формы нового пароля, которая открывается по ссылке из письма.
 /// </summary>
-public partial class ResetPasswordForm : ComponentBase
+public partial class ResetPasswordForm : LocalizedComponentBase<AuthenticationTexts>
 {
+    // Хранится итог, а не тексты причин: тексты меняются вместе с языком страницы.
+    private OperationResult<string>? _failure;
+
     private bool HasLink => UserId is not null && !string.IsNullOrWhiteSpace(Code);
 
     /// <summary>
@@ -18,10 +23,10 @@ public partial class ResetPasswordForm : ComponentBase
     private IPasswordRecoveryService RecoveryService { get; set; } = default!;
 
     /// <summary>
-    /// Возвращает или задаёт заголовок формы.
+    /// Возвращает или задаёт заголовок формы. Если он не задан, используется стандартный.
     /// </summary>
     [Parameter]
-    public string Title { get; set; } = "Новый пароль";
+    public string? Title { get; set; }
 
     /// <summary>
     /// Возвращает или задаёт идентификатор пользователя из ссылки.
@@ -47,9 +52,17 @@ public partial class ResetPasswordForm : ComponentBase
     protected ResetPasswordFormModel Model { get; set; } = new();
 
     /// <summary>
-    /// Возвращает или задаёт причины отказа, отображаемые над полями формы.
+    /// Возвращает причины отказа, отображаемые над полями формы.
     /// </summary>
-    protected IReadOnlyList<string> Errors { get; set; } = [];
+    protected IReadOnlyList<string> Errors
+    {
+        get
+        {
+            ApplyCulture();
+
+            return _failure?.Reasons ?? [];
+        }
+    }
 
     /// <summary>
     /// Возвращает или задаёт признак выполнения запроса.
@@ -73,7 +86,7 @@ public partial class ResetPasswordForm : ComponentBase
         }
 
         IsBusy = true;
-        Errors = [];
+        _failure = null;
 
         try
         {
@@ -81,7 +94,7 @@ public partial class ResetPasswordForm : ComponentBase
 
             if (!result.IsSuccess)
             {
-                Errors = result.Reasons;
+                _failure = result;
 
                 return;
             }

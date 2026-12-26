@@ -1,3 +1,5 @@
+
+
 /*
  * Этот файл сгенерирован с помощью Claude Opus 5.6 (claude-opus-5-6).
  * Он содержит модульные тесты, написанные с использованием xUnit.
@@ -10,6 +12,10 @@
  */
 
 using Dtoriki.Mail;
+using Janus.Mail.Layout.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Janus.Mail.Layout.Tests;
 
@@ -27,7 +33,7 @@ public partial class JanusMailLayoutTests
     public void Render_ContainsEncodedPart(string expected)
     {
         // Arrange
-        JanusMailLayout layout = new();
+        IMailLayout layout = CreateLayout();
 
         // Act
         string html = layout.Render(CreateContent());
@@ -47,13 +53,22 @@ public partial class JanusMailLayoutTests
     public void Render_DoesNotContainUnsupportedPart(string unexpected)
     {
         // Arrange
-        JanusMailLayout layout = new();
+        IMailLayout layout = CreateLayout();
 
         // Act
         string html = layout.Render(CreateContent());
 
         // Assert
         Assert.DoesNotContain(unexpected, html);
+    }
+
+    private static IMailLayout CreateLayout()
+    {
+        return new ServiceCollection()
+            .AddSingleton<ILoggerFactory>(NullLoggerFactory.Instance)
+            .AddJanusMailLayout()
+            .BuildServiceProvider()
+            .GetRequiredService<IMailLayout>();
     }
 
     private static MailContent CreateContent()

@@ -14,6 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Dtoriki.Blazor.Localization\Dtoriki.Blazor.Localization.csproj" />
     <ProjectReference Include="..\Dtoriki.Identity.Services\Dtoriki.Identity.Services.csproj" />
   </ItemGroup>
 

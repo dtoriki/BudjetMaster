@@ -80,6 +80,7 @@ public sealed class AppStartup
             .AllowAnyMethod()
             .AllowAnyHeader()));
 
+        services.AddJanusLanguages();
         services.AddProblemDetails();
         services.AddControllers();
 
@@ -104,6 +105,7 @@ public sealed class AppStartup
 
         application.UseHttpsRedirection();
 
+        application.UseRequestLocalization();
         application.UseRouting();
         application.UseCors();
 
@@ -127,7 +129,7 @@ public sealed class AppStartup
             .AddIdentityCore<IdentityUserEntity>(options => options.ApplyJanusRules())
             .AddRoles<IdentityRoleEntity>()
             .AddIdentityContextStores<JanusIdentityContext>()
-            .AddErrorDescriber<RussianIdentityErrorDescriber>()
+            .AddErrorDescriber<LocalizedIdentityErrorDescriber>()
             .AddAccountTokenProviders()
             .AddNewPasswordValidator();
 

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="NotFound" xml:space="preserve">
+    <value>Страница не найдена</value>
+  </data>
+  <data name="UnhandledError" xml:space="preserve">
+    <value>Произошла непредвиденная ошибка.</value>
+  </data>
+  <data name="Reload" xml:space="preserve">
+    <value>Перезагрузить</value>
+  </data>
+  <data name="LoginPageTitle" xml:space="preserve">
+    <value>Вход</value>
+  </data>
+  <data name="RegisterPageTitle" xml:space="preserve">
+    <value>Регистрация</value>
+  </data>
+  <data name="ForgotPasswordPageTitle" xml:space="preserve">
+    <value>Восстановление пароля</value>
+  </data>
+  <data name="ResetPasswordPageTitle" xml:space="preserve">
+    <value>Новый пароль</value>
+  </data>
+  <data name="ConfirmEmailPageTitle" xml:space="preserve">
+    <value>Подтверждение адреса</value>
+  </data>
+  <data name="ErrorPageTitle" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="AccessDeniedTitle" xml:space="preserve">
+    <value>Доступ запрещён</value>
+  </data>
+  <data name="AccessDeniedText" xml:space="preserve">
+    <value>У вашей учётной записи нет прав на выполнение этого действия.</value>
+  </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Произошла ошибка</value>
+  </data>
+  <data name="ErrorText" xml:space="preserve">
+    <value>Повторите попытку позже или обратитесь к администратору.</value>
+  </data>
+  <data name="NoAccountQuestion" xml:space="preserve">
+    <value>Нет учётной записи?</value>
+  </data>
+  <data name="RegisterLink" xml:space="preserve">
+    <value>Зарегистрироваться</value>
+  </data>
+  <data name="HasAccountQuestion" xml:space="preserve">
+    <value>Уже есть учётная запись?</value>
+  </data>
+  <data name="RememberedPasswordQuestion" xml:space="preserve">
+    <value>Вспомнили пароль?</value>
+  </data>
+  <data name="LoginLink" xml:space="preserve">
+    <value>Войти</value>
+  </data>
+  <data name="GoToLoginLink" xml:space="preserve">
+    <value>Перейти ко входу</value>
+  </data>
+  <data name="Or" xml:space="preserve">
+    <value>или</value>
+  </data>
+  <data name="RequestNewLink" xml:space="preserve">
+    <value>запросить новую ссылку</value>
+  </data>
+  <data name="PasswordHint" xml:space="preserve">
+    <value>Не менее 12 символов: строчные и заглавные латинские буквы, цифры и другие знаки.</value>
+  </data>
+</root>

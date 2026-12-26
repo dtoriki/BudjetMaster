@@ -19,7 +19,9 @@
     <NoPackageAnalysis>false</NoPackageAnalysis>
 
     <DefaultLanguage>ru-RU</DefaultLanguage>
-    <SatelliteResourceLanguages>ru</SatelliteResourceLanguages>
+    <!-- Словари без суффикса языка (*.resx) — русские -->
+    <NeutralLanguage>ru</NeutralLanguage>
+    <SatelliteResourceLanguages>ru;en</SatelliteResourceLanguages>
 
     <NoWarn>CS0067</NoWarn>
     <GenerateFullPaths Condition="'$(TERM_PROGRAM)' == 'vscode'">true</GenerateFullPaths>

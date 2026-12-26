@@ -1,11 +1,12 @@
 @page "/access-denied"
 @namespace Janus.Auth.Pages
+@inherits LocalizedComponentBase<AuthTexts>
 @using Microsoft.AspNetCore.Authorization
 @attribute [AllowAnonymous]
 
-<PageTitle>Доступ запрещён — Janus Ins & Outs</PageTitle>
+<PageTitle>@Localizer[AuthTexts.ACCESS_DENIED_TITLE] — Janus Ins & Outs</PageTitle>
 
 <MudPaper Class="pa-8" Elevation="4">
-    <MudText Typo="Typo.h5" Class="mb-4">Доступ запрещён</MudText>
-    <MudText>У вашей учётной записи нет прав на выполнение этого действия.</MudText>
+    <MudText Typo="Typo.h5" Class="mb-4">@Localizer[AuthTexts.ACCESS_DENIED_TITLE]</MudText>
+    <MudText>@Localizer[AuthTexts.ACCESS_DENIED_TEXT]</MudText>
 </MudPaper>

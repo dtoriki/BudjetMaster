@@ -17,6 +17,8 @@ public static class DependencyInjection
         /// <returns>Ту же коллекцию сервисов для построения цепочки вызовов.</returns>
         public IServiceCollection AddJanusMailLayout()
         {
+            services.AddLocalization();
+
             return services.Replace(ServiceDescriptor.Singleton<IMailLayout, JanusMailLayout>());
         }
     }

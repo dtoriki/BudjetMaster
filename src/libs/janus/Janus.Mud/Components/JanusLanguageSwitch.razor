@@ -1,0 +1,17 @@
+@namespace Janus.Mud.Components
+@inherits LocalizedComponentBase<JanusMudTexts>
+
+@* Нажатие обрабатывает language.js: выбор записывается в cookie, а она доступна только браузеру. *@
+<div class="janus-language-switch @Class" role="group" aria-label="@Localizer[JanusMudTexts.LANGUAGE_GROUP]">
+    @foreach (CultureInfo language in Languages)
+    {
+        <button @key="language.Name"
+                type="button"
+                class="janus-language-switch__item"
+                data-set-language="@language.Name"
+                lang="@language.Name"
+                title="@GetName(language)"
+                aria-label="@GetName(language)"
+                aria-pressed="@(language.Equals(Culture ?? CultureInfo.CurrentUICulture) ? "true" : "false")">@language.TwoLetterISOLanguageName.ToUpperInvariant()</button>
+    }
+</div>

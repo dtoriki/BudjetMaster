@@ -1,5 +1,7 @@
+using Dtoriki.Blazor.Localization;
 using Dtoriki.Identity.Services.Register;
 using Dtoriki.Identity.Services.Results;
+using Dtoriki.Mud.Authentication.Resources;
 using Microsoft.AspNetCore.Components;
 
 namespace Dtoriki.Mud.Authentication.Components;
@@ -12,8 +14,11 @@ namespace Dtoriki.Mud.Authentication.Components;
 /// которая обменивает одноразовый токен на куку и возвращает к прерванному запросу.
 /// Если адрес возврата не задан, вместо формы показывается сообщение об успехе.
 /// </remarks>
-public partial class RegistrationForm : ComponentBase
+public partial class RegistrationForm : LocalizedComponentBase<AuthenticationTexts>
 {
+    // Хранится итог, а не тексты причин: тексты меняются вместе с языком страницы.
+    private OperationResult<string>? _failure;
+
     /// <summary>
     /// Возвращает или задаёт службу самостоятельной регистрации.
     /// </summary>
@@ -27,10 +32,10 @@ public partial class RegistrationForm : ComponentBase
     private NavigationManager NavigationManager { get; set; } = default!;
 
     /// <summary>
-    /// Возвращает или задаёт заголовок формы.
+    /// Возвращает или задаёт заголовок формы. Если он не задан, используется стандартный.
     /// </summary>
     [Parameter]
-    public string Title { get; set; } = "Регистрация";
+    public string? Title { get; set; }
 
     /// <summary>
     /// Возвращает или задаёт локальный адрес возврата после регистрации.
@@ -50,9 +55,17 @@ public partial class RegistrationForm : ComponentBase
     protected RegistrationFormModel Model { get; set; } = new();
 
     /// <summary>
-    /// Возвращает или задаёт причины отказа, отображаемые над полями формы.
+    /// Возвращает причины отказа, отображаемые над полями формы.
     /// </summary>
-    protected IReadOnlyList<string> Errors { get; set; } = [];
+    protected IReadOnlyList<string> Errors
+    {
+        get
+        {
+            ApplyCulture();
+
+            return _failure?.Reasons ?? [];
+        }
+    }
 
     /// <summary>
     /// Возвращает или задаёт признак выполнения запроса регистрации.
@@ -76,7 +89,7 @@ public partial class RegistrationForm : ComponentBase
         }
 
         IsBusy = true;
-        Errors = [];
+        _failure = null;
 
         try
         {
@@ -86,7 +99,7 @@ public partial class RegistrationForm : ComponentBase
 
             if (!result.IsSuccess)
             {
-                Errors = result.Reasons;
+                _failure = result;
 
                 return;
             }
