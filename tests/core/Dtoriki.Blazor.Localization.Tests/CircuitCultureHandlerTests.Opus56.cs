@@ -10,6 +10,7 @@
  */
 
 using System.Globalization;
+using Dtoriki.Blazor.Localization.Server;
 
 namespace Dtoriki.Blazor.Localization.Tests;
 

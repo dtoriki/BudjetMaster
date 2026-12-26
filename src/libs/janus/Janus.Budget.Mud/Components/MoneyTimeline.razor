@@ -1,0 +1,49 @@
+@namespace Janus.Budget.Mud.Components
+@inherits LocalizedComponentBase<BudgetMudTexts>
+
+<section aria-label="@Localizer[BudgetMudTexts.TIME_TITLE]">
+    <div class="budget-timeline__lead">
+        <div>
+            <p>@Localizer[BudgetMudTexts.BALANCE_NOW]</p>
+            <h1>@MoneyText.Format(TodayBalance.Balance)</h1>
+        </div>
+        <p class="budget-timeline__forecast">@BudgetLabels.GetForecast(Localizer, Balances.Where(balance => balance.Date >= Today).ToArray(), Planned, Today)</p>
+    </div>
+    <div class="budget-timeline" @onpointerleave="@(() => _pointed = null)">
+        <BudgetCanvas Drawing="startTimeline" Data="_drawing" Description="@Localizer[BudgetMudTexts.TIME_CHART]" />
+        <span class="budget-timeline__today" aria-hidden="true">@Localizer[BudgetMudTexts.TIME_NOW]</span>
+
+        @foreach (decimal tick in _scale.Ticks.Where(tick => tick != 0))
+        {
+            <span @key="tick" class="budget-timeline__tick budget-wide" style="@GetTop(tick)" aria-hidden="true">@MoneyText.FormatNumber(tick)</span>
+        }
+        @foreach (int day in _axisDays)
+        {
+            DateOnly date = Today.AddDays(day);
+            <span @key="day" class="@($"budget-timeline__date{(Math.Abs(day) == NEAR_AXIS_DAY ? " budget-wide" : null)}")" style="@GetLeft(date)" aria-hidden="true">@BudgetLabels.GetDate(Localizer, date, date)</span>
+        }
+        @foreach (TimelineMark mark in _marks)
+        {
+            <div @key="mark.Operation.Id" class="@GetMarkClass(mark)" style="@($"{GetLeft(mark.Operation.Date)};{GetTop(GetBalance(mark.Operation.Date))}")" aria-hidden="true">
+                <span>@BudgetLabels.GetOperation(Localizer, mark.Operation)</span>
+                <b>@MoneyText.FormatChange(GetChange(mark.Operation))</b>
+            </div>
+        }
+        @foreach (DailyBalance balance in Balances)
+        {
+            <i @key="balance.Date" class="budget-timeline__day" style="@GetLeft(balance.Date)" @onpointerenter="@(() => _pointed = balance)"></i>
+        }
+        @if (_pointed is not null)
+        {
+            <i class="budget-timeline__cursor" style="@GetLeft(_pointed.Date)"></i>
+            <div class="@($"budget-timeline__tip{(_pointed.Date > Today ? " budget-timeline__tip--left" : null)}")" style="@GetLeft(_pointed.Date)">
+                <span>@BudgetLabels.GetDay(Localizer, _pointed.Date, Today)</span>
+                <b>@MoneyText.Format(_pointed.Balance)</b>
+                @foreach (OperationDetails operation in Operations.Where(operation => operation.Date == _pointed.Date && operation.Kind != OperationKind.Transfer).Take(TIP_OPERATIONS))
+                {
+                    <span @key="operation.Id">@BudgetLabels.GetOperation(Localizer, operation) @MoneyText.FormatChange(GetChange(operation))</span>
+                }
+            </div>
+        }
+    </div>
+</section>

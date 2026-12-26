@@ -1,0 +1,15 @@
+@namespace Janus.Budget.Mud.Components
+@inherits LocalizedComponentBase<BudgetMudTexts>
+
+<ul class="budget-list">
+    @foreach (AccountDetails account in Accounts)
+    {
+        <li @key="account.Id">
+            <button type="button" class="budget-row" @onclick="@(() => OnSelect.InvokeAsync(account))">
+                <span class="budget-row__name">@account.Name</span>
+                <b>@MoneyText.Format(account.Balance)</b>
+            </button>
+        </li>
+    }
+</ul>
+<button type="button" class="budget-link" @onclick="OnCreate">@Localizer[BudgetMudTexts.NEW_ACCOUNT]</button>

@@ -1,0 +1,19 @@
+@namespace Janus.Mud.Components
+@inherits LocalizedComponentBase<JanusMudTexts>
+
+<div class="janus-profile" @onkeydown="OnKeyDown">
+    <button type="button" class="janus-profile__button" aria-label="@Localizer[JanusMudTexts.PROFILE_MENU]" aria-expanded="@(_isOpen ? "true" : "false")" @onclick="Toggle">@Initial</button>
+    @if (_isOpen)
+    {
+        <button type="button" class="janus-profile__backdrop" tabindex="-1" aria-label="@Localizer[JanusMudTexts.PROFILE_MENU_CLOSE]" @onclick="Toggle"></button>
+        <div class="janus-profile__menu">
+            <div class="janus-profile__user">
+                <b>@Name</b>
+                <span>@Email</span>
+            </div>
+            <div class="janus-profile__setting"><span>@Localizer[JanusMudTexts.THEME_LABEL]</span><JanusThemeSwitch /></div>
+            <div class="janus-profile__setting"><span>@Localizer[JanusMudTexts.LANGUAGE_LABEL]</span><JanusLanguageSwitch /></div>
+            <div class="janus-profile__actions">@ChildContent</div>
+        </div>
+    }
+</div>

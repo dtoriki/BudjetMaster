@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Sections" xml:space="preserve">
+    <value>Sections</value>
+  </data>
+  <data name="SectionOverview" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="SectionOperations" xml:space="preserve">
+    <value>Transactions</value>
+  </data>
+  <data name="SectionAccounts" xml:space="preserve">
+    <value>Accounts</value>
+  </data>
+  <data name="AddOperation" xml:space="preserve">
+    <value>Add transaction</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="ExpenseCategories" xml:space="preserve">
+    <value>Expenses</value>
+  </data>
+  <data name="IncomeCategories" xml:space="preserve">
+    <value>Income</value>
+  </data>
+  <data name="NoCategories" xml:space="preserve">
+    <value>No categories yet. Create one here or type it while adding a transaction.</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="HomeTitle" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="NewAccountTitle" xml:space="preserve">
+    <value>New account</value>
+  </data>
+  <data name="NotFoundTitle" xml:space="preserve">
+    <value>Page not found</value>
+  </data>
+  <data name="GoHome" xml:space="preserve">
+    <value>Go to home page</value>
+  </data>
+  <data name="Accounts" xml:space="preserve">
+    <value>Accounts</value>
+  </data>
+  <data name="LastOperations" xml:space="preserve">
+    <value>Recent transactions</value>
+  </data>
+  <data name="NoOperations" xml:space="preserve">
+    <value>No transactions in this period.</value>
+  </data>
+  <data name="Past" xml:space="preserve">
+    <value>Before</value>
+  </data>
+  <data name="Now" xml:space="preserve">
+    <value>Now</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Ahead</value>
+  </data>
+  <data name="NoPast" xml:space="preserve">
+    <value>No transactions in the past two weeks.</value>
+  </data>
+  <data name="NoNext" xml:space="preserve">
+    <value>Nothing planned. Add a transaction with a future date.</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>Couldn't load your data. Check your connection and try again.</value>
+  </data>
+  <data name="SaveFailed" xml:space="preserve">
+    <value>Couldn't save. Check your connection and try again.</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="SignInFailed" xml:space="preserve">
+    <value>Couldn't sign you in</value>
+  </data>
+  <data name="SignInFailedText" xml:space="preserve">
+    <value>The sign-in server didn't respond or refused the request.</value>
+  </data>
+  <data name="SignOutFailed" xml:space="preserve">
+    <value>Couldn't sign you out</value>
+  </data>
+</root>

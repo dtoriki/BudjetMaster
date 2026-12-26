@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AccountNameRequired" xml:space="preserve">
+    <value>Назовите счёт.</value>
+  </data>
+  <data name="AccountNotFound" xml:space="preserve">
+    <value>Счёт не найден.</value>
+  </data>
+  <data name="AccountHasOperations" xml:space="preserve">
+    <value>Счёт с операциями удалить нельзя.</value>
+  </data>
+  <data name="AmountInvalid" xml:space="preserve">
+    <value>Укажите сумму до 999 999 999,99 ₽ с точностью до копеек.</value>
+  </data>
+  <data name="DateRequired" xml:space="preserve">
+    <value>Укажите дату.</value>
+  </data>
+  <data name="CategoryKindInvalid" xml:space="preserve">
+    <value>Категории бывают только у доходов и расходов.</value>
+  </data>
+  <data name="CategoryNameRequired" xml:space="preserve">
+    <value>Назовите категорию.</value>
+  </data>
+  <data name="CategoryExists" xml:space="preserve">
+    <value>Такая категория уже есть.</value>
+  </data>
+  <data name="MccInvalid" xml:space="preserve">
+    <value>MCC — четыре цифры. У перевода его нет.</value>
+  </data>
+  <data name="TargetAccountInvalid" xml:space="preserve">
+    <value>Для перевода нужны два разных счёта.</value>
+  </data>
+  <data name="PeriodInvalid" xml:space="preserve">
+    <value>Период задан неверно.</value>
+  </data>
+</root>

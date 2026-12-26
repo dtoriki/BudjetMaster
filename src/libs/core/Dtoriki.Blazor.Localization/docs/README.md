@@ -4,7 +4,8 @@
 
 **Зависимости:**
 
-- [Microsoft.AspNetCore.App](https://learn.microsoft.com/aspnet/core/fundamentals/metapackage-app)
+- [Microsoft.AspNetCore.Components.Web](https://www.nuget.org/packages/Microsoft.AspNetCore.Components.Web)
+- [Microsoft.Extensions.Localization](https://www.nuget.org/packages/Microsoft.Extensions.Localization)
 
 [← Назад к обзору кодовой базы](../../../../../docs/src/README.md)
 
@@ -26,7 +27,7 @@
 
 ## Назначение
 
-- Меняет язык страницы Blazor Server без перезагрузки: введённые в форму значения сохраняются.
+- Меняет язык страницы Blazor без перезагрузки, на сервере и в браузере (WebAssembly): введённые в форму значения сохраняются.
 - Запоминает выбор в cookie ASP.NET Core, поэтому следующая страница сразу открывается на нужном языке.
 - Переводит уже показанные ошибки формы.
 
@@ -45,11 +46,14 @@
 - `ValidationLanguageRefresher` — переводит показанные ошибки полей. Размещается внутри `EditForm`.
   Исключения: `InvalidOperationException`.
 
+- `BlazorLocalizationOptions` — языки, доступные для выбора (`Languages`).
+
 - `DependencyInjection` — метод расширения `AddBlazorLocalization`.
 
 Статические файлы:
 
-- `_content/Dtoriki.Blazor.Localization/language.js` — обрабатывает нажатие на элемент с атрибутом `data-set-language`.
+- `_content/Dtoriki.Blazor.Localization/language.js` — обрабатывает нажатие на элемент с атрибутом `data-set-language`. Атрибут скрипта `data-languages`
+  перечисляет языки страницы: тогда скрипт сам выбирает язык и записывает его в атрибут `lang` элемента `html`.
 
 ---
 
@@ -57,7 +61,7 @@
 
 | Область | Условие | Гарантия |
 |---------|---------|----------|
-| Доступные языки | Любой выбор | Только языки из `RequestLocalizationOptions.SupportedUICultures` |
+| Доступные языки | Любой выбор | Только языки из `BlazorLocalizationOptions.Languages` |
 | Введённые значения | Язык изменён | Сохраняются: компоненты не создаются заново |
 | Ошибки полей | Язык изменён | Переводятся только показанные, нетронутые поля не проверяются |
 | События страницы | Язык выбран | Обрабатываются с выбранной культурой |
@@ -82,29 +86,26 @@ flowchart LR
 
 ## Сценарии использования
 
-Подключение служб и языков. `UseRequestLocalization` стоит перед `UseRouting`:
+Подключение служб и языков:
 
 ```csharp
 CultureInfo[] cultures = [CultureInfo.GetCultureInfo("ru"), CultureInfo.GetCultureInfo("en")];
 
 services.AddBlazorLocalization();
-services.Configure<RequestLocalizationOptions>(options =>
-{
-    options.DefaultRequestCulture = new RequestCulture("ru");
-    options.SupportedCultures = cultures;
-    options.SupportedUICultures = cultures;
-});
-```
-
-```csharp
-app.UseRequestLocalization();
-app.UseRouting();
+services.Configure<BlazorLocalizationOptions>(options => options.Languages = cultures);
 ```
 
 Скрипт на странице и поставщик языка в корневой разметке:
 
 ```html
 <script src="_content/Dtoriki.Blazor.Localization/language.js"></script>
+```
+
+Для WebAssembly языки перечисляет атрибут, первый действует по умолчанию. Культуру из атрибута `lang` приложение
+применяет до первого вывода:
+
+```html
+<script src="_content/Dtoriki.Blazor.Localization/language.js" data-languages="ru en"></script>
 ```
 
 ```razor
@@ -155,7 +156,8 @@ public sealed class PageTexts
 
 | Область | Ограничение |
 |---------|------------|
-| Рендеринг | Без перезагрузки язык меняется только в интерактивном режиме Blazor Server |
+| Рендеринг | Без перезагрузки язык меняется только в интерактивном режиме |
+| WebAssembly | Переводы и правила всех языков загружаются при запуске |
 | Компоненты | Текст меняется у наследников `LocalizedComponentBase` и у содержимого, которое они выводят |
 | Готовый текст | Строка, прочитанная заранее и сохранённая в поле, не переводится: хранится состояние, а не текст |
 | Ошибки формы | Проверяются свойства самой модели, вложенные объекты не просматриваются |

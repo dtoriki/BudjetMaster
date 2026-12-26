@@ -1,0 +1,22 @@
+@page "/authentication/{action}"
+@namespace Janus.Web.Pages
+@inherits LocalizedComponentBase<WebTexts>
+@attribute [AllowAnonymous]
+
+<PageTitle>Janus</PageTitle>
+<RemoteAuthenticatorView Action="@Action">
+    <LoggingIn><WebLoading /></LoggingIn>
+    <CompletingLoggingIn><WebLoading /></CompletingLoggingIn>
+    <LogInFailed><WebMessage Title="@Localizer[WebTexts.SIGN_IN_FAILED]" Text="@Localizer[WebTexts.SIGN_IN_FAILED_TEXT]" /></LogInFailed>
+    <LogOut><WebLoading /></LogOut>
+    <CompletingLogOut><WebLoading /></CompletingLogOut>
+    <LogOutFailed><WebMessage Title="@Localizer[WebTexts.SIGN_OUT_FAILED]" /></LogOutFailed>
+</RemoteAuthenticatorView>
+
+@code {
+    /// <summary>
+    /// Возвращает или задаёт шаг входа или выхода из адреса страницы.
+    /// </summary>
+    [Parameter]
+    public string? Action { get; set; }
+}

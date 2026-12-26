@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <!-- Библиотека работает и на сервере, и в браузере (WebAssembly). -->
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MudBlazor" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Janus.Budget.Contracts\Janus.Budget.Contracts.csproj" />
+    <ProjectReference Include="..\Janus.Mud\Janus.Mud.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -2,7 +2,6 @@ using System.Globalization;
 using Dtoriki.Blazor.Localization;
 using Dtoriki.Blazor.Localization.Components;
 using Janus.Mud.Resources;
-using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Options;
 
@@ -13,17 +12,17 @@ namespace Janus.Mud.Components;
 /// </summary>
 /// <remarks>
 /// Работает внутри <see cref="LanguageProvider"/> и показывает языки из
-/// <see cref="RequestLocalizationOptions.SupportedUICultures"/>.
+/// <see cref="BlazorLocalizationOptions.Languages"/>.
 /// </remarks>
 public partial class JanusLanguageSwitch : LocalizedComponentBase<JanusMudTexts>
 {
-    private IList<CultureInfo> Languages => Options.Value.SupportedUICultures ?? [];
+    private IReadOnlyList<CultureInfo> Languages => Options.Value.Languages;
 
     /// <summary>
     /// Возвращает или задаёт параметры, которые содержат доступные языки.
     /// </summary>
     [Inject]
-    private IOptions<RequestLocalizationOptions> Options { get; set; } = default!;
+    private IOptions<BlazorLocalizationOptions> Options { get; set; } = default!;
 
     /// <summary>
     /// Возвращает или задаёт дополнительные CSS-классы.

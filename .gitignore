@@ -343,6 +343,7 @@ healthchecksdb
 /.vs/
 /.worktrees/
 
+/src/libs/janus/Janus.Budget.Data.Migrations/Migrations/JanusBudgetContextModelSnapshot.cs
 /src/libs/janus/Janus.DataProtection.Data.Migrations/Migrations/JanusDataProtectionContextModelSnapshot.cs
 /src/libs/janus/Janus.Identity.Data.Migrations/Migrations/JanusIdentityContextModelSnapshot.cs
 /src/libs/janus/Janus.Mail.Data.Migrations/Migrations/JanusMailContextModelSnapshot.cs

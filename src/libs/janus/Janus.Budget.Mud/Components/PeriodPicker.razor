@@ -1,0 +1,33 @@
+@namespace Janus.Budget.Mud.Components
+@inherits LocalizedComponentBase<BudgetMudTexts>
+
+<div class="budget-period" @onkeydown="OnKeyDown">
+    <button type="button" class="budget-icon-button" aria-label="@Localizer[BudgetMudTexts.PERIOD_PREVIOUS]" disabled="@(!Period.CanMoveBack(Today, FirstDay))" @onclick="@(() => PeriodChanged.InvokeAsync(Period.Shift(-1)))">
+        <MudIcon Icon="@Icons.Material.Filled.ChevronLeft" />
+    </button>
+    <button type="button" class="budget-period__name" aria-expanded="@(_isOpen ? "true" : "false")" @onclick="Toggle">
+        @BudgetLabels.GetPeriod(Localizer, Period, Today)
+        <MudIcon Icon="@Icons.Material.Filled.ExpandMore" Size="Size.Small" />
+    </button>
+    <button type="button" class="budget-icon-button" aria-label="@Localizer[BudgetMudTexts.PERIOD_NEXT]" disabled="@(!Period.CanMoveForward(Today))" @onclick="@(() => PeriodChanged.InvokeAsync(Period.Shift(1)))">
+        <MudIcon Icon="@Icons.Material.Filled.ChevronRight" />
+    </button>
+
+    @if (_isOpen)
+    {
+        <button type="button" class="budget-period__backdrop" tabindex="-1" aria-label="@Localizer[BudgetMudTexts.PERIOD_CLOSE]" @onclick="Toggle"></button>
+        <form class="budget-period__panel budget-form" aria-label="@Localizer[BudgetMudTexts.PERIOD_CHOICE]" @onsubmit="ApplyCustomAsync">
+            <div class="budget-period__presets">
+                @foreach ((BudgetPeriodKind kind, string key) in _presets)
+                {
+                    <button @key="kind" type="button" aria-pressed="@(Period.Kind == kind ? "true" : "false")" @onclick="@(() => SelectAsync(BudgetPeriod.Create(kind)))">@Localizer[key]</button>
+                }
+            </div>
+            <div class="budget-form__pair budget-period__own">
+                <MudDatePicker @bind-Date="_from" Label="@Localizer[BudgetMudTexts.PERIOD_FROM]" Variant="Variant.Outlined" Culture="@CultureInfo.CurrentCulture" MinDate="@MinDate" MaxDate="@MaxDate" Editable="true" />
+                <MudDatePicker @bind-Date="_to" Label="@Localizer[BudgetMudTexts.PERIOD_TO]" Variant="Variant.Outlined" Culture="@CultureInfo.CurrentCulture" MinDate="@MinDate" MaxDate="@MaxDate" Editable="true" />
+            </div>
+            <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" FullWidth="true" Disabled="@(_from is null || _to is null)">@Localizer[BudgetMudTexts.PERIOD_APPLY]</MudButton>
+        </form>
+    }
+</div>

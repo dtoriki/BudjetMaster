@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\src\libs\core\Dtoriki.Blazor.Localization\Dtoriki.Blazor.Localization.csproj" />
+    <ProjectReference Include="..\..\..\src\libs\core\Dtoriki.Blazor.Localization.Server\Dtoriki.Blazor.Localization.Server.csproj" />
   </ItemGroup>
 
 </Project>

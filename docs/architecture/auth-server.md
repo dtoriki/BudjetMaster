@@ -349,6 +349,10 @@ sequenceDiagram
 а отпечаток запроса сохраняется в `TempData`. После входа браузер возвращается с тем же запросом,
 отпечаток совпадает, и код выдаётся без второго показа формы.
 
+Своей главной страницы у сервера нет: корневой адрес перенаправляет в приложение из `AuthServer:ApplicationUrl`.
+Поэтому вход без `returnUrl` — например, со страницы, открытой напрямую, или после смены пароля — тоже
+заканчивается в приложении. Без этого адреса в настройках сервер не запускается.
+
 ---
 
 ## Язык интерфейса
@@ -752,6 +756,7 @@ builder.Services.AddOidcAuthentication(options =>
 {
   "AuthServer": {
     "Issuer": "https://auth.janus.local",
+    "ApplicationUrl": "https://app.janus.local",
     "ApiResources": [ "janus-api" ],
     "AuthApiResources": [ "janus-auth-api" ],
     "AccessTokenLifetime": "01:00:00",

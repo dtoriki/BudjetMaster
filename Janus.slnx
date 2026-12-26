@@ -21,14 +21,20 @@
   </Folder>
   <Folder Name="/src/" />
   <Folder Name="/src/apps/">
+    <Project Path="src/apps/Janus.Api/Janus.Api.csproj" />
     <Project Path="src/apps/Janus.Api.Auth/Janus.Api.Auth.csproj" />
     <Project Path="src/apps/Janus.AppHost/Janus.AppHost.csproj" />
     <Project Path="src/apps/Janus.Auth/Janus.Auth.csproj" />
     <Project Path="src/apps/Janus.Mail.Worker/Janus.Mail.Worker.csproj" />
+    <Project Path="src/apps/Janus.Web/Janus.Web.csproj" />
   </Folder>
   <Folder Name="/src/libs/" />
   <Folder Name="/src/libs/janus/">
     <Project Path="src/libs/janus/Janus.ServiceDefaults/Janus.ServiceDefaults.csproj" />
+    <Project Path="src/libs/janus/Janus.Budget.Contracts/Janus.Budget.Contracts.csproj" />
+    <Project Path="src/libs/janus/Janus.Budget.Data/Janus.Budget.Data.csproj" />
+    <Project Path="src/libs/janus/Janus.Budget.Data.Migrations/Janus.Budget.Data.Migrations.csproj" />
+    <Project Path="src/libs/janus/Janus.Budget.Mud/Janus.Budget.Mud.csproj" />
     <Project Path="src/libs/janus/Janus.DataProtection.Data/Janus.DataProtection.Data.csproj" />
     <Project Path="src/libs/janus/Janus.DataProtection.Data.Migrations/Janus.DataProtection.Data.Migrations.csproj" />
     <Project Path="src/libs/janus/Janus.Identity.Data/Janus.Identity.Data.csproj" />
@@ -40,6 +46,7 @@
   </Folder>
   <Folder Name="/src/libs/core/">
     <Project Path="src/libs/core/Dtoriki.Blazor.Localization/Dtoriki.Blazor.Localization.csproj" />
+    <Project Path="src/libs/core/Dtoriki.Blazor.Localization.Server/Dtoriki.Blazor.Localization.Server.csproj" />
     <Project Path="src/libs/core/Dtoriki.Data.Core/Dtoriki.Data.Core.csproj" />
     <Project Path="src/libs/core/Dtoriki.Extensions.Assembly/Dtoriki.Extensions.Assembly.csproj" />
     <Project Path="src/libs/core/Dtoriki.Hosting/Dtoriki.Hosting.csproj" />
@@ -54,13 +61,16 @@
   <Folder Name="/tests/" />
   <Folder Name="/tests/janus/">
     <Project Path="tests/janus/Janus.AppHost.Tests/Janus.AppHost.Tests.csproj" />
+    <Project Path="tests/janus/Janus.Api.Tests/Janus.Api.Tests.csproj" />
     <Project Path="tests/janus/Janus.Api.Auth.Tests/Janus.Api.Auth.Tests.csproj" />
     <Project Path="tests/janus/Janus.Auth.Tests/Janus.Auth.Tests.csproj" />
+    <Project Path="tests/janus/Janus.Budget.Mud.Tests/Janus.Budget.Mud.Tests.csproj" />
     <Project Path="tests/janus/Janus.Mail.Data.Tests/Janus.Mail.Data.Tests.csproj" />
     <Project Path="tests/janus/Janus.Mail.Layout.Tests/Janus.Mail.Layout.Tests.csproj" />
     <Project Path="tests/janus/Janus.Mail.Worker.Tests/Janus.Mail.Worker.Tests.csproj" />
     <Project Path="tests/janus/Janus.Mud.Tests/Janus.Mud.Tests.csproj" />
     <Project Path="tests/janus/Janus.Resources.Tests/Janus.Resources.Tests.csproj" />
+    <Project Path="tests/janus/Janus.Web.Tests/Janus.Web.Tests.csproj" />
   </Folder>
   <Folder Name="/tests/core/">
     <Project Path="tests/core/Dtoriki.Blazor.Localization.Tests/Dtoriki.Blazor.Localization.Tests.csproj" />

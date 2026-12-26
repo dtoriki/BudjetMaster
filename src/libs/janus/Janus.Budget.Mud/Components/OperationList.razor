@@ -1,0 +1,23 @@
+@namespace Janus.Budget.Mud.Components
+@inherits LocalizedComponentBase<BudgetMudTexts>
+
+<ul class="budget-list">
+    @foreach (OperationDetails operation in Operations.Take(_visibleCount))
+    {
+        <li @key="operation.Id">
+            <button type="button" class="budget-row" @onclick="@(() => OnSelect.InvokeAsync(operation))">
+                <span class="budget-row__name"><i class="@($"budget-row__dot budget-row__dot--{operation.Kind.ToString().ToLowerInvariant()}")"></i>@BudgetLabels.GetOperation(Localizer, operation)</span>
+                <b>@GetAmount(operation)</b>
+                <small>@BudgetLabels.GetDay(Localizer, operation.Date, Today), @GetAccounts(operation)@(operation.Mcc is null ? null : $" · {MccNames.GetName(Mccs, operation.Mcc)}")</small>
+            </button>
+        </li>
+    }
+</ul>
+@if (Operations.Count == 0)
+{
+    <p class="budget-list__empty">@EmptyText</p>
+}
+@if (Operations.Count > _visibleCount)
+{
+    <button type="button" class="budget-link" @onclick="@(() => _visibleCount += PAGE_SIZE)">@Localizer[BudgetMudTexts.SHOW_MORE]</button>
+}

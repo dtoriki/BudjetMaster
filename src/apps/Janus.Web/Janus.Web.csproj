@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <PropertyGroup>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <!-- Язык меняется без перезагрузки, поэтому правила обоих языков загружаются сразу. -->
+    <BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Authentication" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="MudBlazor" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\libs\janus\Janus.Budget.Contracts\Janus.Budget.Contracts.csproj" />
+    <ProjectReference Include="..\..\libs\janus\Janus.Budget.Mud\Janus.Budget.Mud.csproj" />
+    <ProjectReference Include="..\..\libs\janus\Janus.Mud\Janus.Mud.csproj" />
+    <ProjectReference Include="..\..\libs\core\Dtoriki.Blazor.Localization\Dtoriki.Blazor.Localization.csproj" />
+  </ItemGroup>
+
+</Project>

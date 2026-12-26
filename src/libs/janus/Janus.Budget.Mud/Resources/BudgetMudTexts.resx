@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CategoryRest" xml:space="preserve">
+    <value>Другие категории</value>
+  </data>
+  <data name="NoCategory" xml:space="preserve">
+    <value>Без категории</value>
+  </data>
+  <data name="CategoryNew" xml:space="preserve">
+    <value>Новая категория</value>
+  </data>
+  <data name="CategoryEdit" xml:space="preserve">
+    <value>Категория</value>
+  </data>
+  <data name="CategoryCreate" xml:space="preserve">
+    <value>Создать «{0}»</value>
+  </data>
+  <data name="CategoryHint" xml:space="preserve">
+    <value>Своя или новая</value>
+  </data>
+  <data name="CategoryWillBeCreated" xml:space="preserve">
+    <value>Категория «{0}» появится в вашем списке.</value>
+  </data>
+  <data name="CategoryNameError" xml:space="preserve">
+    <value>Назовите категорию.</value>
+  </data>
+  <data name="CategoryDeleteHint" xml:space="preserve">
+    <value>Операции останутся, но уже без категории.</value>
+  </data>
+  <data name="Transfer" xml:space="preserve">
+    <value>Перевод</value>
+  </data>
+  <data name="Expense" xml:space="preserve">
+    <value>Расход</value>
+  </data>
+  <data name="Income" xml:space="preserve">
+    <value>Доход</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>сегодня</value>
+  </data>
+  <data name="Yesterday" xml:space="preserve">
+    <value>вчера</value>
+  </data>
+  <data name="Tomorrow" xml:space="preserve">
+    <value>завтра</value>
+  </data>
+  <data name="DateWithYearFormat" xml:space="preserve">
+    <value>d MMMM yyyy</value>
+  </data>
+  <data name="PeriodDay" xml:space="preserve">
+    <value>День</value>
+  </data>
+  <data name="PeriodMonth" xml:space="preserve">
+    <value>Месяц</value>
+  </data>
+  <data name="PeriodThreeMonths" xml:space="preserve">
+    <value>3 месяца</value>
+  </data>
+  <data name="PeriodSixMonths" xml:space="preserve">
+    <value>6 месяцев</value>
+  </data>
+  <data name="PeriodTwelveMonths" xml:space="preserve">
+    <value>12 месяцев</value>
+  </data>
+  <data name="PeriodAll" xml:space="preserve">
+    <value>Всё время</value>
+  </data>
+  <data name="PeriodPrevious" xml:space="preserve">
+    <value>Предыдущий период</value>
+  </data>
+  <data name="PeriodNext" xml:space="preserve">
+    <value>Следующий период</value>
+  </data>
+  <data name="PeriodChoice" xml:space="preserve">
+    <value>Выбор периода</value>
+  </data>
+  <data name="PeriodClose" xml:space="preserve">
+    <value>Закрыть выбор периода</value>
+  </data>
+  <data name="PeriodFrom" xml:space="preserve">
+    <value>С какого дня</value>
+  </data>
+  <data name="PeriodTo" xml:space="preserve">
+    <value>По какой день</value>
+  </data>
+  <data name="PeriodApply" xml:space="preserve">
+    <value>Показать свой период</value>
+  </data>
+  <data name="ChangeDay" xml:space="preserve">
+    <value>{0} за день</value>
+  </data>
+  <data name="ChangeMonth" xml:space="preserve">
+    <value>{0} за месяц</value>
+  </data>
+  <data name="ChangeThreeMonths" xml:space="preserve">
+    <value>{0} за 3 месяца</value>
+  </data>
+  <data name="ChangeSixMonths" xml:space="preserve">
+    <value>{0} за 6 месяцев</value>
+  </data>
+  <data name="ChangeTwelveMonths" xml:space="preserve">
+    <value>{0} за 12 месяцев</value>
+  </data>
+  <data name="ChangeAll" xml:space="preserve">
+    <value>{0} за всё время</value>
+  </data>
+  <data name="ChangeCustom" xml:space="preserve">
+    <value>{0} за период</value>
+  </data>
+  <data name="FlowTitle" xml:space="preserve">
+    <value>Движение денег за период</value>
+  </data>
+  <data name="BalanceNow" xml:space="preserve">
+    <value>Сейчас на счетах</value>
+  </data>
+  <data name="BalanceOn" xml:space="preserve">
+    <value>На {0}</value>
+  </data>
+  <data name="MoneyIn" xml:space="preserve">
+    <value>Пришло</value>
+  </data>
+  <data name="MoneyOut" xml:space="preserve">
+    <value>Ушло</value>
+  </data>
+  <data name="NoIncome" xml:space="preserve">
+    <value>Доходов не было</value>
+  </data>
+  <data name="NoExpenses" xml:space="preserve">
+    <value>Расходов не было</value>
+  </data>
+  <data name="TimeTitle" xml:space="preserve">
+    <value>Деньги вчера, сегодня и завтра</value>
+  </data>
+  <data name="TimeChart" xml:space="preserve">
+    <value>График остатка: две недели назад и две недели вперёд. Операции есть в списках ниже.</value>
+  </data>
+  <data name="TimeNow" xml:space="preserve">
+    <value>Сегодня</value>
+  </data>
+  <data name="ForecastEnough" xml:space="preserve">
+    <value>До поступления {0} денег хватит: меньше всего будет {1}, {2}.</value>
+  </data>
+  <data name="ForecastShort" xml:space="preserve">
+    <value>До поступления {0} не хватит {1}.</value>
+  </data>
+  <data name="ForecastLowest" xml:space="preserve">
+    <value>За две недели меньше всего будет {0}, {1}.</value>
+  </data>
+  <data name="ForecastShortOn" xml:space="preserve">
+    <value>{0} не хватит {1}: запланированы расходы больше остатка.</value>
+  </data>
+  <data name="ForecastEmpty" xml:space="preserve">
+    <value>Добавьте операцию с будущей датой, и здесь появится прогноз.</value>
+  </data>
+  <data name="ShowMore" xml:space="preserve">
+    <value>Показать ещё</value>
+  </data>
+  <data name="NewAccount" xml:space="preserve">
+    <value>Новый счёт</value>
+  </data>
+  <data name="ViewGroup" xml:space="preserve">
+    <value>Вид главной</value>
+  </data>
+  <data name="ViewFlow" xml:space="preserve">
+    <value>Поток</value>
+  </data>
+  <data name="ViewTime" xml:space="preserve">
+    <value>Время</value>
+  </data>
+  <data name="OperationNew" xml:space="preserve">
+    <value>Новая операция</value>
+  </data>
+  <data name="OperationEdit" xml:space="preserve">
+    <value>Операция</value>
+  </data>
+  <data name="OperationKind" xml:space="preserve">
+    <value>Вид операции</value>
+  </data>
+  <data name="FieldAmount" xml:space="preserve">
+    <value>Сумма, ₽</value>
+  </data>
+  <data name="FieldAccount" xml:space="preserve">
+    <value>Счёт</value>
+  </data>
+  <data name="FieldAccountFrom" xml:space="preserve">
+    <value>Откуда</value>
+  </data>
+  <data name="FieldAccountTo" xml:space="preserve">
+    <value>Куда</value>
+  </data>
+  <data name="FieldCategory" xml:space="preserve">
+    <value>Категория</value>
+  </data>
+  <data name="FieldDate" xml:space="preserve">
+    <value>Дата</value>
+  </data>
+  <data name="FieldMcc" xml:space="preserve">
+    <value>Вид магазина (MCC)</value>
+  </data>
+  <data name="MccHint" xml:space="preserve">
+    <value>Код или название</value>
+  </data>
+  <data name="MccError" xml:space="preserve">
+    <value>Выберите из списка или введите четыре цифры.</value>
+  </data>
+  <data name="FieldTitle" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="FieldTitleHint" xml:space="preserve">
+    <value>Необязательно</value>
+  </data>
+  <data name="PlannedHint" xml:space="preserve">
+    <value>Плановый платёж: войдёт в остаток в этот день.</value>
+  </data>
+  <data name="TransferNeedsAccounts" xml:space="preserve">
+    <value>Для перевода нужен второй счёт.</value>
+  </data>
+  <data name="AmountError" xml:space="preserve">
+    <value>Введите сумму больше нуля, не больше двух цифр после запятой.</value>
+  </data>
+  <data name="BalanceError" xml:space="preserve">
+    <value>Введите сумму, не больше двух цифр после запятой.</value>
+  </data>
+  <data name="DateError" xml:space="preserve">
+    <value>Выберите дату.</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="DeleteConfirm" xml:space="preserve">
+    <value>Точно удалить</value>
+  </data>
+  <data name="AccountEdit" xml:space="preserve">
+    <value>Счёт</value>
+  </data>
+  <data name="FieldName" xml:space="preserve">
+    <value>Название счёта</value>
+  </data>
+  <data name="FieldOpeningBalance" xml:space="preserve">
+    <value>Остаток до первой операции, ₽</value>
+  </data>
+  <data name="NameError" xml:space="preserve">
+    <value>Назовите счёт, чтобы отличать его от других.</value>
+  </data>
+  <data name="FirstAccountTitle" xml:space="preserve">
+    <value>Где сейчас ваши деньги?</value>
+  </data>
+  <data name="FirstAccountText" xml:space="preserve">
+    <value>Создайте первый счёт: карту или кошелёк. Остальные добавите потом.</value>
+  </data>
+  <data name="NextAccountText" xml:space="preserve">
+    <value>Назовите счёт и укажите, сколько на нём сейчас.</value>
+  </data>
+  <data name="FrequentNames" xml:space="preserve">
+    <value>Частые названия</value>
+  </data>
+  <data name="NameCard" xml:space="preserve">
+    <value>Карта</value>
+  </data>
+  <data name="NameCash" xml:space="preserve">
+    <value>Наличные</value>
+  </data>
+  <data name="NamePlaceholder" xml:space="preserve">
+    <value>Например, карта</value>
+  </data>
+  <data name="FieldCurrentBalance" xml:space="preserve">
+    <value>Сколько на нём сейчас, ₽</value>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>Создать счёт</value>
+  </data>
+  <data name="AccountCreated" xml:space="preserve">
+    <value>Счёт «{0}» создан</value>
+  </data>
+  <data name="AccountCreatedText" xml:space="preserve">
+    <value>Теперь запишите первый доход или расход, и по линиям пойдут деньги.</value>
+  </data>
+  <data name="GoHome" xml:space="preserve">
+    <value>Перейти на главную</value>
+  </data>
+  <data name="AnotherAccount" xml:space="preserve">
+    <value>Добавить ещё один счёт</value>
+  </data>
+  <data name="NothingYet" xml:space="preserve">
+    <value>Пока пусто</value>
+  </data>
+</root>

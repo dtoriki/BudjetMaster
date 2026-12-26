@@ -1,0 +1,950 @@
+/* Компоненты главной страницы. Цвета приходят переменными --janus-* и --mud-palette-* из Janus.Mud. */
+
+.budget-page {
+    position: relative;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font: 400 16px/1.4 "Golos Text", system-ui, sans-serif;
+    color: var(--janus-text);
+    background: var(--janus-background);
+}
+
+.budget-page *,
+.budget-dialog * {
+    box-sizing: border-box;
+}
+
+:where(.budget-page) :is(h1, h2, p, ul),
+:where(.budget-dialog) :is(h2, p) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+:where(.budget-page, .budget-dialog) h2 {
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+/* Заголовок получает фокус программно, чтобы его прочитал экранный диктор. */
+.budget-page h1:focus {
+    outline: none;
+}
+
+:is(.budget-page, .budget-dialog) button:not(.mud-button-root) {
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+:is(.budget-page, .budget-dialog) button:disabled {
+    cursor: default;
+}
+
+:is(.budget-page, .budget-dialog) :is(button, a):focus-visible {
+    outline: 2px solid var(--janus-text);
+    outline-offset: 2px;
+}
+
+.budget-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.budget-icon-button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid var(--janus-line);
+    border-radius: 12px;
+    background: none;
+}
+
+.budget-page .budget-icon-button {
+    color: var(--janus-text-muted);
+}
+
+.budget-page .budget-icon-button:hover:not(:disabled) {
+    color: var(--janus-text);
+}
+
+.budget-icon-button:disabled {
+    opacity: .35;
+}
+
+.budget-link {
+    padding: 10px 0;
+    border: 0;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-color: var(--mud-palette-lines-inputs);
+    text-underline-offset: 4px;
+    background: none;
+}
+
+/* Переключатель вида */
+
+.budget-view-switch {
+    display: flex;
+    overflow: hidden;
+    border: 1px solid var(--janus-line);
+    border-radius: 12px;
+}
+
+.budget-view-switch button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 13px;
+    border: 0;
+    font-size: 15px;
+    font-weight: 500;
+    background: none;
+}
+
+.budget-page .budget-view-switch button {
+    color: var(--janus-text-muted);
+}
+
+.budget-page .budget-view-switch button:hover {
+    color: var(--janus-text);
+}
+
+.budget-page .budget-view-switch button[aria-pressed="true"] {
+    color: var(--janus-background);
+    background: var(--janus-text);
+}
+
+.budget-page .budget-view-switch button:focus-visible {
+    outline-offset: -4px;
+}
+
+.budget-page .budget-view-switch button[aria-pressed="true"]:focus-visible {
+    outline-color: var(--janus-background);
+}
+
+/* Поток */
+
+.budget-flow {
+    position: relative;
+    height: 560px;
+}
+
+.budget-period {
+    position: absolute;
+    z-index: 4;
+    top: 10px;
+    right: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.budget-period > * {
+    pointer-events: auto;
+}
+
+.budget-period__name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 210px;
+    height: 46px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+    background: none;
+}
+
+.budget-period__name:hover,
+.budget-period__name[aria-expanded="true"] {
+    background: var(--mud-palette-surface);
+}
+
+.budget-period__name .mud-icon-root {
+    color: var(--janus-text-muted);
+}
+
+.budget-period__backdrop {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    border: 0;
+    background: none;
+}
+
+.budget-page .budget-period__backdrop {
+    cursor: default;
+}
+
+.budget-period__panel {
+    position: absolute;
+    top: 56px;
+    left: 50%;
+    width: min(384px, calc(100vw - 24px));
+    padding: 18px;
+    border: 1px solid var(--janus-line);
+    border-radius: 18px;
+    background: var(--mud-palette-surface);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .35);
+    transform: translateX(-50%);
+}
+
+.budget-period__presets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.budget-period__presets button {
+    height: 46px;
+    padding: 0;
+    border: 1px solid var(--janus-line);
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    background: none;
+}
+
+.budget-period__presets button:hover {
+    border-color: var(--mud-palette-lines-inputs);
+}
+
+.budget-page .budget-period__presets button[aria-pressed="true"] {
+    border-color: var(--janus-text);
+    color: var(--janus-background);
+    background: var(--janus-text);
+}
+
+.budget-period__own {
+    padding-top: 16px;
+    border-top: 1px solid var(--janus-line);
+}
+
+.budget-flow__total {
+    position: absolute;
+    top: 318px;
+    right: 0;
+    left: 0;
+    text-align: center;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.budget-flow__total p {
+    font-size: 15px;
+    color: var(--janus-text-muted);
+}
+
+.budget-flow__total h1 {
+    font-size: 48px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+
+/* Длинная сумма в круг не помещается, поэтому шрифт меньше. */
+.budget-flow__total h1.budget-flow__long {
+    font-size: 36px;
+}
+
+.budget-flow__side {
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    width: 210px;
+}
+
+.budget-flow__side--in {
+    left: 48px;
+    text-align: right;
+}
+
+.budget-flow__side--out {
+    right: 48px;
+}
+
+.budget-flow__sum {
+    height: 66px;
+    color: var(--janus-text-muted);
+}
+
+.budget-flow__sum strong {
+    display: block;
+    font-size: 24px;
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--janus-text);
+}
+
+.budget-flow__side ul {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.budget-flow__side li {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.3;
+}
+
+.budget-flow__side li span {
+    font-size: 15px;
+    color: var(--janus-text-muted);
+}
+
+.budget-flow__side li b {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* Время */
+
+.budget-timeline__lead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 48px;
+    padding: 26px 48px 0;
+}
+
+.budget-timeline__lead p {
+    color: var(--janus-text-muted);
+}
+
+.budget-timeline__lead h1 {
+    font-size: 60px;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+
+.budget-timeline__lead .budget-timeline__forecast {
+    max-width: 390px;
+    font-size: 18px;
+    color: var(--janus-text);
+    text-wrap: pretty;
+}
+
+.budget-timeline {
+    position: relative;
+    height: 400px;
+    margin-top: 4px;
+    overflow: hidden;
+}
+
+.budget-timeline__today {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--janus-background);
+    background: var(--janus-text);
+    transform: translateX(-50%);
+}
+
+.budget-timeline__tick {
+    position: absolute;
+    right: 8px;
+    font-size: 13px;
+    color: var(--janus-text-muted);
+    text-shadow: 0 0 5px var(--janus-background), 0 0 9px var(--janus-background);
+    transform: translateY(-50%);
+}
+
+.budget-timeline__date {
+    position: absolute;
+    bottom: 8px;
+    font-size: 14px;
+    white-space: nowrap;
+    color: var(--janus-text-muted);
+    transform: translateX(-50%);
+}
+
+.budget-timeline__mark {
+    position: absolute;
+    font-size: 14px;
+    line-height: 1.3;
+    text-align: center;
+    text-shadow: 0 0 5px var(--janus-background), 0 0 5px var(--janus-background), 0 0 9px var(--janus-background), 0 0 9px var(--janus-background);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.budget-timeline__mark span {
+    display: block;
+    max-width: 150px;
+    overflow: hidden;
+    color: var(--janus-text-muted);
+    text-overflow: ellipsis;
+}
+
+.budget-timeline__mark b {
+    font-weight: 600;
+}
+
+/* Подпись дохода стоит над линией, подпись расхода — под ней. */
+.budget-timeline__mark--in {
+    transform: translate(-50%, -48px);
+}
+
+.budget-timeline__mark--out {
+    transform: translate(-50%, 12px);
+}
+
+.budget-timeline__day {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3.25%;
+    transform: translateX(-50%);
+}
+
+.budget-timeline__cursor {
+    position: absolute;
+    top: 44px;
+    bottom: 36px;
+    width: 1px;
+    background: var(--mud-palette-lines-inputs);
+    pointer-events: none;
+}
+
+.budget-timeline__tip {
+    position: absolute;
+    z-index: 2;
+    top: 48px;
+    min-width: 176px;
+    padding: 10px 14px;
+    border: 1px solid var(--janus-line);
+    border-radius: 12px;
+    font-size: 14px;
+    background: var(--mud-palette-surface);
+    pointer-events: none;
+    transform: translateX(12px);
+}
+
+.budget-timeline__tip--left {
+    transform: translateX(calc(-100% - 12px));
+}
+
+.budget-timeline__tip b {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.budget-timeline__tip span {
+    display: block;
+    color: var(--janus-text-muted);
+}
+
+/* Списки */
+
+.budget-lists {
+    display: grid;
+    gap: 56px;
+    margin: 0 auto;
+    padding: 36px 48px 64px;
+}
+
+.budget-lists--flow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 72px;
+    max-width: 1240px;
+}
+
+.budget-lists--time {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 1440px;
+}
+
+.budget-lists h2 {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 6px;
+}
+
+.budget-title {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 28px 48px 0;
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+.budget-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 16px;
+    width: 100%;
+    padding: 13px 0;
+    border: 0;
+    border-top: 1px solid var(--janus-line);
+    font-size: 16px;
+    line-height: 1.4;
+    text-align: left;
+    background: none;
+}
+
+.budget-row:hover .budget-row__name {
+    text-decoration: underline;
+    text-decoration-color: var(--mud-palette-lines-inputs);
+    text-underline-offset: 4px;
+}
+
+.budget-row__name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.budget-row__dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 10px;
+    border-radius: 50%;
+    vertical-align: 1px;
+    background: var(--janus-text-muted);
+}
+
+.budget-row__dot--income {
+    background: var(--janus-ins);
+}
+
+.budget-row__dot--expense {
+    background: var(--janus-outs);
+}
+
+.budget-row b {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.budget-row small {
+    grid-column: 1 / -1;
+    font-size: 14px;
+    color: var(--janus-text-muted);
+}
+
+.budget-page .budget-list__empty {
+    padding: 13px 0;
+    border-top: 1px solid var(--janus-line);
+    color: var(--janus-text-muted);
+}
+
+/* Поля и окна */
+
+.budget-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.budget-form__pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+}
+
+.budget-form__wide {
+    grid-column: 1 / -1;
+}
+
+.budget-form .mud-input-control {
+    margin: 0;
+}
+
+.budget-form .mud-input.mud-input-outlined {
+    border-radius: var(--mud-default-borderradius);
+    background: var(--janus-field);
+}
+
+.budget-form .mud-input-label:not(.mud-input-error) {
+    color: var(--janus-text) !important;
+}
+
+.budget-form .mud-input > input.mud-input-root::placeholder {
+    color: var(--janus-text-muted);
+    opacity: 1;
+}
+
+.budget-money .mud-input > input.mud-input-root {
+    height: 36px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 600;
+}
+
+.budget-segments {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: hidden;
+    border: 1px solid var(--mud-palette-lines-inputs);
+    border-radius: 12px;
+}
+
+.budget-segments button {
+    height: 46px;
+    padding: 0;
+    border: 0;
+    font-size: 16px;
+    font-weight: 500;
+    background: none;
+}
+
+.budget-dialog .budget-segments button {
+    color: var(--janus-text-muted);
+}
+
+.budget-dialog .budget-segments button[aria-pressed="true"] {
+    color: var(--janus-action-text);
+    background: var(--janus-action);
+}
+
+.budget-dialog .budget-segments button:focus-visible {
+    outline-offset: -4px;
+}
+
+.budget-dialog .budget-segments button[aria-pressed="true"]:focus-visible {
+    outline-color: var(--janus-action-text);
+}
+
+.budget-form__hint {
+    font-size: 14px;
+    color: var(--janus-text-muted);
+}
+
+.budget-form__error {
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    color: var(--janus-error-text);
+    background: var(--janus-error-surface);
+}
+
+:is(.budget-page, .budget-dialog) .mud-button-filled {
+    min-height: 46px;
+    padding: 0 20px;
+    border-radius: 12px;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.budget-dialog.mud-dialog {
+    max-width: 560px;
+    border: 1px solid var(--janus-line);
+    border-radius: 20px;
+    font: 400 16px/1.4 "Golos Text", system-ui, sans-serif;
+    color: var(--janus-text);
+    background: var(--mud-palette-surface);
+}
+
+.budget-dialog .mud-dialog-title {
+    padding: 28px 28px 0;
+}
+
+.budget-dialog .mud-dialog-content {
+    margin: 0;
+    padding: 18px 28px;
+}
+
+.budget-dialog .mud-dialog-actions {
+    gap: 20px;
+    padding: 0 28px 28px;
+}
+
+.budget-link--start {
+    margin-right: auto;
+}
+
+/* Новый счёт */
+
+.budget-start {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: calc(100vh - 82px);
+    overflow: hidden;
+}
+
+.budget-start__total {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 60%;
+    text-align: center;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.budget-start__total p {
+    color: var(--janus-text-muted);
+}
+
+.budget-start__total strong {
+    display: block;
+    font-size: 44px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+
+.budget-start__form {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 40%;
+    margin-left: auto;
+    padding: 24px 96px 24px 0;
+}
+
+.budget-start__form h1 {
+    font-size: 38px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+}
+
+.budget-start__form > p:not(.budget-form__error) {
+    font-size: 18px;
+    color: var(--janus-text-muted);
+    text-wrap: pretty;
+}
+
+.budget-page .budget-start__form .mud-button-filled {
+    min-height: 54px;
+}
+
+.budget-start__form .budget-link {
+    align-self: flex-start;
+}
+
+.budget-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.budget-chips button {
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--mud-palette-lines-inputs);
+    border-radius: 22px;
+    font-size: 16px;
+    background: none;
+}
+
+.budget-page .budget-chips button[aria-pressed="true"] {
+    border-color: var(--janus-text);
+    color: var(--janus-background);
+    background: var(--janus-text);
+}
+
+@media (max-width: 900px) {
+    .budget-wide {
+        display: none;
+    }
+
+    .budget-view-switch button {
+        padding: 0;
+    }
+
+    .budget-view-switch span {
+        display: none;
+    }
+
+    .budget-flow {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        height: auto;
+        padding: 336px 16px 0;
+    }
+
+    .budget-flow .budget-canvas {
+        height: 330px;
+    }
+
+    .budget-period {
+        top: 0;
+        gap: 4px;
+    }
+
+    .budget-period__name {
+        flex: 0 1 auto;
+        min-width: 0;
+        padding: 0 8px;
+        font-size: 18px;
+    }
+
+    .budget-flow__total {
+        top: 194px;
+    }
+
+    .budget-flow__total p {
+        font-size: 13px;
+    }
+
+    .budget-flow__total h1 {
+        font-size: 31px;
+    }
+
+    .budget-flow__total h1.budget-flow__long {
+        font-size: 23px;
+    }
+
+    .budget-flow__side {
+        position: static;
+        width: auto;
+        text-align: left;
+    }
+
+    .budget-flow__side ul {
+        display: block;
+    }
+
+    .budget-flow__side li {
+        padding: 9px 0;
+        border-top: 1px solid var(--janus-line);
+    }
+
+    .budget-timeline__lead {
+        padding: 14px 16px 0;
+    }
+
+    .budget-timeline__lead h1 {
+        font-size: 42px;
+    }
+
+    .budget-timeline__lead .budget-timeline__forecast {
+        font-size: 16px;
+    }
+
+    .budget-timeline {
+        height: 300px;
+    }
+
+    .budget-timeline__tip {
+        min-width: 0;
+    }
+
+    .budget-lists {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+        padding: 32px 16px;
+    }
+
+    .budget-title {
+        padding: 16px 16px 0;
+        font-size: 26px;
+    }
+
+    .budget-lists__now {
+        order: -2;
+    }
+
+    .budget-lists__next {
+        order: -1;
+    }
+
+    .budget-dialog.mud-dialog {
+        width: calc(100% - 24px);
+        max-width: none;
+        margin: 12px;
+    }
+
+    /* Дата целиком помещается рядом с кнопкой календаря. */
+    .budget-form .mud-picker .mud-input.mud-input-outlined {
+        padding-right: 2px;
+    }
+
+    .budget-form .mud-picker .mud-input > input.mud-input-root {
+        padding-right: 0;
+        padding-left: 12px;
+    }
+
+    .budget-dialog .mud-dialog-title {
+        padding: 20px 18px 0;
+    }
+
+    .budget-dialog .mud-dialog-content {
+        padding: 16px 18px;
+    }
+
+    .budget-dialog .mud-dialog-actions {
+        gap: 16px;
+        padding: 0 18px 20px;
+    }
+
+    .budget-start {
+        display: block;
+        min-height: 0;
+    }
+
+    .budget-start .budget-canvas {
+        height: 290px;
+    }
+
+    .budget-start__total {
+        top: 145px;
+        width: 100%;
+    }
+
+    .budget-start__total p {
+        font-size: 14px;
+    }
+
+    .budget-start__total strong {
+        font-size: 29px;
+    }
+
+    .budget-start__form {
+        width: 100%;
+        padding: 294px 16px 28px;
+    }
+
+    .budget-start__form h1 {
+        font-size: 30px;
+    }
+
+    .budget-start__form > p:not(.budget-form__error) {
+        font-size: 16px;
+    }
+}

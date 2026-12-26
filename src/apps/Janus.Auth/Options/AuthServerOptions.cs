@@ -16,6 +16,12 @@ public sealed class AuthServerOptions
     public string Issuer { get; set; } = string.Empty;
 
     /// <summary>
+    /// Возвращает или задаёт адрес приложения, в которое попадает пользователь, открывший корневой адрес сервера
+    /// или вошедший без адреса возврата.
+    /// </summary>
+    public string ApplicationUrl { get; set; } = string.Empty;
+
+    /// <summary>
     /// Возвращает или задаёт список ресурсов (audience), которым адресована область <c>budget-api</c>.
     /// </summary>
     public string[] ApiResources { get; set; } = [];

@@ -1,0 +1,16 @@
+@namespace Janus.Budget.Mud.Components
+
+<MudTextField T="string"
+              Class="budget-money"
+              Value="@_text"
+              ValueChanged="OnTextChangedAsync"
+              OnBlur="OnBlur"
+              Label="@Label"
+              Variant="Variant.Outlined"
+              Immediate="true"
+              AutoFocus="@AutoFocus"
+              InputMode="@(InputMode.@decimal)"
+              Placeholder="0"
+              autocomplete="off"
+              Error="@(ErrorText is not null)"
+              ErrorText="@ErrorText" />
