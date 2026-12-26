@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Dtoriki.Identity.Data\Dtoriki.Identity.Data.csproj" />
+    <ProjectReference Include="..\Dtoriki.Mail\Dtoriki.Mail.csproj" />
   </ItemGroup>
 
 </Project>

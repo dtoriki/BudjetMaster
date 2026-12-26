@@ -43,6 +43,8 @@
 
 - `JanusDataProtectionDbConnection` — параметры подключения. Имя секции конфигурации по умолчанию — `JanusDb` (константа `SECTION_NAME`).
 
+- `JanusDataProtectionDefaults` — имя приложения Data Protection, общее для приложений Janus (константа `APPLICATION_NAME`).
+
 - `DataProtectionKeyConfiguration` — имена таблицы и колонок ключа в стиле lower_snake_case.
   Исключения: `ArgumentNullException`.
 
@@ -80,14 +82,14 @@
 Регистрация в приложении:
 
 ```csharp
-services.AddJanusDataProtection(configuration, "Janus.Auth");
+services.AddJanusDataProtection(configuration, JanusDataProtectionDefaults.APPLICATION_NAME);
 ```
 
 Регистрация с шифрованием ключей сертификатом:
 
 ```csharp
 services
-    .AddJanusDataProtection(configuration, "Janus.Auth")
+    .AddJanusDataProtection(configuration, JanusDataProtectionDefaults.APPLICATION_NAME)
     .ProtectKeysWithCertificate(certificate);
 ```
 

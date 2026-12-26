@@ -85,6 +85,18 @@ public sealed class RussianIdentityErrorDescriber : IdentityErrorDescriber
         return Create(nameof(PasswordRequiresUpper), "Пароль должен содержать хотя бы одну заглавную латинскую букву.");
     }
 
+    /// <inheritdoc/>
+    public override IdentityError PasswordMismatch()
+    {
+        return Create(nameof(PasswordMismatch), "Текущий пароль указан неверно.");
+    }
+
+    /// <inheritdoc/>
+    public override IdentityError InvalidToken()
+    {
+        return Create(nameof(InvalidToken), "Код недействителен или устарел.");
+    }
+
     private static IdentityError Create(string code, string description)
     {
         return new IdentityError

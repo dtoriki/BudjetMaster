@@ -424,6 +424,12 @@ public sealed class AuthorizationController : Controller
             return ForbidInvalidGrant("Пользователю запрещён вход в систему.");
         }
 
+        // Метка меняется вместе с паролем и адресом: без проверки прежние сессии обновляли бы токены и после восстановления доступа.
+        if (await _signInManager.ValidateSecurityStampAsync(authenticateResult.Principal).ConfigureAwait(false) is null)
+        {
+            return ForbidInvalidGrant("Данные для входа изменились, требуется войти заново.");
+        }
+
         ClaimsPrincipal principal = await CreatePrincipalAsync(user, authenticateResult.Principal.GetScopes()).ConfigureAwait(false);
 
         return SignIn(principal, OpenIddictServerAspNetCoreDefaults.AuthenticationScheme);

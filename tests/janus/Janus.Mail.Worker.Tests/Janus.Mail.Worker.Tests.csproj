@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\apps\Janus.Mail.Worker\Janus.Mail.Worker.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\Shared\MailQueueFixture.cs" Link="MailQueueFixture.cs" />
+    <Compile Include="..\..\Shared\ManualTimeProvider.cs" Link="ManualTimeProvider.cs" />
+  </ItemGroup>
+
+</Project>

@@ -8,10 +8,10 @@
 
 <AuthenticationFrame>
     <ChildContent>
-        <AuthenticationForm ReturnUrl="@ReturnUrl" />
+        <AuthenticationForm ReturnUrl="@ReturnUrl" ForgotPasswordUrl="@(WithReturnUrl("/forgot-password"))" />
     </ChildContent>
     <Footer>
-        Нет учётной записи? <MudLink Href="@RegisterUrl">Зарегистрироваться</MudLink>
+        Нет учётной записи? <MudLink Href="@(WithReturnUrl("/register"))">Зарегистрироваться</MudLink>
     </Footer>
 </AuthenticationFrame>
 
@@ -24,7 +24,8 @@
 
     private string ReturnUrl => string.IsNullOrWhiteSpace(ReturnUrlQuery) ? "/" : ReturnUrlQuery;
 
-    private string RegisterUrl => string.IsNullOrWhiteSpace(ReturnUrlQuery)
-        ? "/register"
-        : $"/register?returnUrl={Uri.EscapeDataString(ReturnUrlQuery)}";
+    private string WithReturnUrl(string path)
+    {
+        return string.IsNullOrWhiteSpace(ReturnUrlQuery) ? path : $"{path}?returnUrl={Uri.EscapeDataString(ReturnUrlQuery)}";
+    }
 }

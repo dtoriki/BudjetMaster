@@ -46,6 +46,12 @@ public partial class AuthenticationForm : ComponentBase
     public string ReturnUrl { get; set; } = "/";
 
     /// <summary>
+    /// Возвращает или задаёт адрес страницы восстановления пароля. Если он не задан, ссылка не показывается.
+    /// </summary>
+    [Parameter]
+    public string? ForgotPasswordUrl { get; set; }
+
+    /// <summary>
     /// Возвращает или задаёт обратный вызов, выполняемый после неуспешной попытки входа.
     /// </summary>
     [Parameter]

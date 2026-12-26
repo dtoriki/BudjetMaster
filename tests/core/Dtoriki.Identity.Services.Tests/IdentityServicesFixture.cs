@@ -1,8 +1,10 @@
 using Dtoriki.Identity.Data.DependencyInjection;
 using Dtoriki.Identity.Data.Entities;
+using Dtoriki.Identity.Services.Accounts;
 using Dtoriki.Identity.Services.DependencyInjection;
 using Dtoriki.Identity.Services.Errors;
 using Dtoriki.Identity.Services.Register;
+using Dtoriki.Mail;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -18,9 +20,12 @@ internal sealed class IdentityServicesFixture : IDisposable
     public const string PASSWORD = "CorrectHorseBattery1!";
     public const int MAX_FAILED_ATTEMPTS = 3;
     public const int REGISTRATION_LIMIT = 2;
+    public const int LETTER_LIMIT = 2;
+    public const string BASE_URL = "https://auth.test";
 
     private readonly SqliteIdentityDatabase _database = new();
     private readonly ServiceProvider _serviceProvider;
+    public CapturingMailQueue MailQueue { get; } = new();
 
     public IdentityServicesFixture()
     {
@@ -31,10 +36,19 @@ internal sealed class IdentityServicesFixture : IDisposable
             .AddIdentity<IdentityUserEntity, IdentityRoleEntity>(options => options.Lockout.MaxFailedAccessAttempts = MAX_FAILED_ATTEMPTS)
             .AddIdentityContextStores<TestIdentityContext>()
             .AddErrorDescriber<RussianIdentityErrorDescriber>()
-            .AddDefaultTokenProviders();
+            .AddDefaultTokenProviders()
+            .AddAccountTokenProviders()
+            .AddNewPasswordValidator();
         services.AddIdentityRegisterServices();
         services.AddSign();
         services.AddSelfRegistration();
+        services.AddSingleton<IMailQueue>(MailQueue);
+        services.AddAccountMail(options =>
+        {
+            options.ProductName = "Test & Co";
+            options.BaseUrl = BASE_URL + "/";
+            options.UserPermitLimit = LETTER_LIMIT;
+        });
         services.Configure<SelfRegistrationOptions>(options => options.PermitLimit = REGISTRATION_LIMIT);
 
         _serviceProvider = services.BuildServiceProvider();

@@ -28,6 +28,7 @@ src/
 │   │   ├── Dtoriki.Identity.HostDefault/          # Реализации хост-билдера и хост-раннера
 │   │   ├── Dtoriki.Identity.Data/                 # Слой данных Identity: сущности, контексты, конфигурации
 │   │   ├── Dtoriki.Identity.Services/             # Регистрация пользователей и вход по одноразовому токену
+│   │   ├── Dtoriki.Mail/                          # Отправка писем по SMTP и контракт очереди
 │   │   ├── Dtoriki.OpenIddict.Data/               # Сущности OpenIddict с аудитом и snake_case-схемой
 │   │   └── Dtoriki.Mud.Authentication/            # Формы входа и регистрации на MudBlazor и выдача куки
 │   └── janus/                                     # Библиотеки приложения
@@ -35,10 +36,14 @@ src/
 │       ├── Janus.DataProtection.Data.Migrations/  # Миграции контекста ключей
 │       ├── Janus.Identity.Data/                   # Контекст Identity и OpenIddict для Janus
 │       ├── Janus.Identity.Data.Migrations/        # Миграции контекста Identity
+│       ├── Janus.Mail.Data/                       # Очередь писем в базе
+│       ├── Janus.Mail.Data.Migrations/            # Миграции очереди писем
+│       ├── Janus.Mail.Layout/                     # Оформление писем в стиле Janus
 │       └── Janus.Mud/                             # Тема MudBlazor, рисунок и каркас страниц входа
 └── apps/
     ├── Janus.Auth/                                # Сервер авторизации (OpenID Connect)
-    └── Janus.Api.Auth/                            # API управления пользователями
+    ├── Janus.Api.Auth/                            # API управления пользователями
+    └── Janus.Mail.Worker/                         # Отправка писем из очереди
 ```
 
 ---
@@ -51,7 +56,9 @@ src/
 
 - `Dtoriki.Identity.Data` — сущности и контексты ASP.NET Core Identity с аудитом времени и мягким удалением. [Документация](../../src/libs/core/Dtoriki.Identity.Data/docs/README.md)
 
-- `Dtoriki.Identity.Services` — регистрация, удаление и блокировка пользователей, проверка учётных данных и выдача одноразового токена входа. [Документация](../../src/libs/core/Dtoriki.Identity.Services/docs/README.md)
+- `Dtoriki.Identity.Services` — регистрация, удаление и блокировка пользователей, проверка учётных данных, выдача одноразового токена входа, подтверждение адреса и восстановление пароля. [Документация](../../src/libs/core/Dtoriki.Identity.Services/docs/README.md)
+
+- `Dtoriki.Mail` — отправка писем по SMTP и контракт очереди писем. [Документация](../../src/libs/core/Dtoriki.Mail/docs/README.md)
 
 - `Dtoriki.Extensions.Assembly` — чтение встроенных ресурсов сборки: файлов конфигурации и корневых сертификатов.
 
@@ -61,7 +68,7 @@ src/
 
 - `Dtoriki.OpenIddict.Data` — сущности OpenIddict с аудитом времени и схемой в стиле lower_snake_case. [Документация](../../src/libs/core/Dtoriki.OpenIddict.Data/docs/README.md)
 
-- `Dtoriki.Mud.Authentication` — формы входа и регистрации на MudBlazor и страница обмена одноразового токена на аутентификационную куку.
+- `Dtoriki.Mud.Authentication` — формы входа, регистрации, подтверждения адреса и восстановления пароля на MudBlazor и страница обмена одноразового токена на аутентификационную куку.
 
 - `Janus.DataProtection.Data` — хранение ключей ASP.NET Core Data Protection в базе `janus`, в схеме `data_protection`. [Документация](../../src/libs/janus/Janus.DataProtection.Data/docs/README.md)
 
@@ -70,6 +77,12 @@ src/
 - `Janus.Identity.Data` — контекст сервера авторизации, объединяющий таблицы Identity и OpenIddict. [Документация](../../src/libs/janus/Janus.Identity.Data/docs/README.md)
 
 - `Janus.Identity.Data.Migrations` — сборка миграций контекста сервера авторизации. Содержит только сгенерированный код EF Core.
+
+- `Janus.Mail.Data` — очередь писем в базе `janus`, в схеме `mail`, с зашифрованным содержимым. [Документация](../../src/libs/janus/Janus.Mail.Data/docs/README.md)
+
+- `Janus.Mail.Data.Migrations` — сборка миграций очереди писем. Содержит только сгенерированный код EF Core.
+
+- `Janus.Mail.Layout` — оформление писем в стиле страниц входа Janus. [Документация](../../src/libs/janus/Janus.Mail.Layout/docs/README.md)
 
 - `Janus.Mud` — тема MudBlazor в цветах Janus, переключатель темы, анимированный рисунок и каркас страниц входа и регистрации. [Документация](../../src/libs/janus/Janus.Mud/docs/README.md)
 
@@ -80,6 +93,8 @@ src/
 - `Janus.Auth` — сервер авторизации OpenID Connect на OpenIddict. [Архитектура](../architecture/auth-server.md)
 
 - `Janus.Api.Auth` — API профиля, пользователей и ролей. [Описание](../architecture/auth-server.md#api-управления-пользователями)
+
+- `Janus.Mail.Worker` — отправка писем из очереди с повторами. [Описание](../architecture/auth-server.md#очередь-и-отправка)
 
 ---
 

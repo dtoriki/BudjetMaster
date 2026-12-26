@@ -1,0 +1,32 @@
+@page "/confirm-email"
+@namespace Janus.Auth.Pages
+@layout RootLayout
+@using Microsoft.AspNetCore.Authorization
+@attribute [AllowAnonymous]
+
+<PageTitle>Подтверждение адреса — Janus Ins & Outs</PageTitle>
+
+<AuthenticationFrame>
+    <ChildContent>
+        <EmailConfirmationForm UserId="@UserId" Code="@Code" />
+    </ChildContent>
+    <Footer>
+        <MudLink Href="/login">Перейти ко входу</MudLink>
+    </Footer>
+</AuthenticationFrame>
+
+@code {
+    private Guid? UserId => Guid.TryParse(UserIdQuery, out Guid userId) ? userId : null;
+
+    /// <summary>
+    /// Возвращает или задаёт идентификатор пользователя из ссылки.
+    /// </summary>
+    [SupplyParameterFromQuery(Name = "userId")]
+    private string? UserIdQuery { get; set; }
+
+    /// <summary>
+    /// Возвращает или задаёт код из ссылки.
+    /// </summary>
+    [SupplyParameterFromQuery(Name = "code")]
+    private string? Code { get; set; }
+}

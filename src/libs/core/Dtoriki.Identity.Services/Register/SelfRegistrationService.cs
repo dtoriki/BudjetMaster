@@ -1,9 +1,11 @@
 using System.Net;
 using System.Net.Sockets;
 using System.Threading.RateLimiting;
+using Dtoriki.Identity.Services.Accounts;
 using Dtoriki.Identity.Services.Results;
 using Dtoriki.Identity.Services.Sign;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
 namespace Dtoriki.Identity.Services.Register;
@@ -16,6 +18,7 @@ namespace Dtoriki.Identity.Services.Register;
 /// внутри SignalR-соединения, и отдельного HTTP-запроса на каждую отправку нет.
 /// <para>
 /// Регистрация выполняется в отдельной области служб с собственным контекстом данных.
+/// После неё пользователю отправляется письмо для подтверждения адреса; сбой отправки регистрацию не отменяет.
 /// Счётчики хранятся в памяти процесса, поэтому при нескольких экземплярах приложения у каждого свой счёт.
 /// </para>
 /// </remarks>
@@ -31,6 +34,8 @@ public sealed class SelfRegistrationService : ISelfRegistrationService, IDisposa
 
     private readonly IServiceScopeFactory _serviceScopeFactory;
     private readonly ISignInTokenCache _tokenCache;
+    private readonly IEmailConfirmationService _confirmationService;
+    private readonly ILogger<SelfRegistrationService> _logger;
     private readonly PartitionedRateLimiter<string> _limiter;
 
     /// <summary>
@@ -38,19 +43,27 @@ public sealed class SelfRegistrationService : ISelfRegistrationService, IDisposa
     /// </summary>
     /// <param name="serviceScopeFactory">Фабрика областей служб DI-контейнера.</param>
     /// <param name="tokenCache">Хранилище одноразовых токенов входа.</param>
+    /// <param name="confirmationService">Служба подтверждения адреса электронной почты.</param>
     /// <param name="options">Параметры самостоятельной регистрации.</param>
+    /// <param name="logger">Логгер для записи неотправленных писем.</param>
     /// <exception cref="ArgumentNullException">Выбрасывается, если любой из аргументов равен <see langword="null"/>.</exception>
     public SelfRegistrationService(
         IServiceScopeFactory serviceScopeFactory,
         ISignInTokenCache tokenCache,
-        IOptions<SelfRegistrationOptions> options)
+        IEmailConfirmationService confirmationService,
+        IOptions<SelfRegistrationOptions> options,
+        ILogger<SelfRegistrationService> logger)
     {
         ArgumentNullException.ThrowIfNull(serviceScopeFactory);
         ArgumentNullException.ThrowIfNull(tokenCache);
+        ArgumentNullException.ThrowIfNull(confirmationService);
         ArgumentNullException.ThrowIfNull(options);
+        ArgumentNullException.ThrowIfNull(logger);
 
         _serviceScopeFactory = serviceScopeFactory;
         _tokenCache = tokenCache;
+        _confirmationService = confirmationService;
+        _logger = logger;
         _limiter = CreateLimiter(options.Value);
     }
 
@@ -82,6 +95,8 @@ public sealed class SelfRegistrationService : ISelfRegistrationService, IDisposa
         {
             return OperationResult<string>.Failure(result.Reasons.Distinct().ToArray());
         }
+
+        await SendConfirmationAsync(result.Value.User.Id).ConfigureAwait(false);
 
         string token = _tokenCache.Store(result.Value.User.Id.ToString(), isPersistent: false);
 
@@ -119,6 +134,19 @@ public sealed class SelfRegistrationService : ISelfRegistrationService, IDisposa
         Array.Clear(bytes, IPV6_NETWORK_BYTES, bytes.Length - IPV6_NETWORK_BYTES);
 
         return new IPAddress(bytes).ToString();
+    }
+
+    // Учётная запись уже создана, поэтому сбой с письмом не отменяет регистрацию, а отмена запроса не мешает отправке.
+    private async Task SendConfirmationAsync(Guid userId)
+    {
+        try
+        {
+            await _confirmationService.SendAsync(userId, CancellationToken.None).ConfigureAwait(false);
+        }
+        catch (Exception exception)
+        {
+            _logger.LogError(exception, "Письмо для подтверждения адреса пользователя {UserId} не создано.", userId);
+        }
     }
 
     private static PartitionedRateLimiter<string> CreateLimiter(SelfRegistrationOptions options)

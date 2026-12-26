@@ -5,7 +5,9 @@
 
     @if (IsCompleted)
     {
-        <MudAlert Severity="Severity.Success" Dense="true" role="status">Учётная запись создана. Теперь можно войти.</MudAlert>
+        <MudAlert Severity="Severity.Success" Dense="true" role="status">
+            Учётная запись создана. Теперь можно войти. На @Model.Email отправлено письмо: подтвердите адрес, чтобы при необходимости восстановить пароль.
+        </MudAlert>
     }
     else
     {

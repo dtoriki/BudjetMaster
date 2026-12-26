@@ -24,6 +24,7 @@
     <Project Path="src/apps/Janus.Api.Auth/Janus.Api.Auth.csproj" />
     <Project Path="src/apps/Janus.AppHost/Janus.AppHost.csproj" />
     <Project Path="src/apps/Janus.Auth/Janus.Auth.csproj" />
+    <Project Path="src/apps/Janus.Mail.Worker/Janus.Mail.Worker.csproj" />
   </Folder>
   <Folder Name="/src/libs/" />
   <Folder Name="/src/libs/janus/">
@@ -32,6 +33,9 @@
     <Project Path="src/libs/janus/Janus.DataProtection.Data.Migrations/Janus.DataProtection.Data.Migrations.csproj" />
     <Project Path="src/libs/janus/Janus.Identity.Data/Janus.Identity.Data.csproj" />
     <Project Path="src/libs/janus/Janus.Identity.Data.Migrations/Janus.Identity.Data.Migrations.csproj" />
+    <Project Path="src/libs/janus/Janus.Mail.Data/Janus.Mail.Data.csproj" />
+    <Project Path="src/libs/janus/Janus.Mail.Data.Migrations/Janus.Mail.Data.Migrations.csproj" />
+    <Project Path="src/libs/janus/Janus.Mail.Layout/Janus.Mail.Layout.csproj" />
     <Project Path="src/libs/janus/Janus.Mud/Janus.Mud.csproj" />
   </Folder>
   <Folder Name="/src/libs/core/">
@@ -43,6 +47,7 @@
     <Project Path="src/libs/core/Dtoriki.Data.Npgsql/Dtoriki.Data.Npgsql.csproj" />
     <Project Path="src/libs/core/Dtoriki.Identity.Data/Dtoriki.Identity.Data.csproj" />
     <Project Path="src/libs/core/Dtoriki.Identity.Services/Dtoriki.Identity.Services.csproj" />
+    <Project Path="src/libs/core/Dtoriki.Mail/Dtoriki.Mail.csproj" />
     <Project Path="src/libs/core/Dtoriki.Mud.Authentication/Dtoriki.Mud.Authentication.csproj" />
   </Folder>
   <Folder Name="/tests/" />
@@ -50,14 +55,21 @@
     <Project Path="tests/janus/Janus.AppHost.Tests/Janus.AppHost.Tests.csproj" />
     <Project Path="tests/janus/Janus.Api.Auth.Tests/Janus.Api.Auth.Tests.csproj" />
     <Project Path="tests/janus/Janus.Auth.Tests/Janus.Auth.Tests.csproj" />
+    <Project Path="tests/janus/Janus.Mail.Data.Tests/Janus.Mail.Data.Tests.csproj" />
+    <Project Path="tests/janus/Janus.Mail.Layout.Tests/Janus.Mail.Layout.Tests.csproj" />
+    <Project Path="tests/janus/Janus.Mail.Worker.Tests/Janus.Mail.Worker.Tests.csproj" />
     <Project Path="tests/janus/Janus.Mud.Tests/Janus.Mud.Tests.csproj" />
   </Folder>
   <Folder Name="/tests/core/">
     <Project Path="tests/core/Dtoriki.Data.Core.Tests/Dtoriki.Data.Core.Tests.csproj" />
     <Project Path="tests/core/Dtoriki.Identity.Data.Tests/Dtoriki.Identity.Data.Tests.csproj" />
     <Project Path="tests/core/Dtoriki.Identity.Services.Tests/Dtoriki.Identity.Services.Tests.csproj" />
+    <Project Path="tests/core/Dtoriki.Mail.Tests/Dtoriki.Mail.Tests.csproj" />
   </Folder>
   <Folder Name="/tests/items/">
+    <File Path="tests/Shared/CapturingMailQueue.cs" />
+    <File Path="tests/Shared/MailQueueFixture.cs" />
+    <File Path="tests/Shared/ManualTimeProvider.cs" />
     <File Path="tests/Shared/TestTimeouts.cs" />
     <File Path="tests/xunit.runner.json" />
     <File Path="tests/Directory.Build.props" />

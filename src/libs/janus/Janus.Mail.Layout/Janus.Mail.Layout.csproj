@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\core\Dtoriki.Mail\Dtoriki.Mail.csproj" />
+  </ItemGroup>
+
+</Project>

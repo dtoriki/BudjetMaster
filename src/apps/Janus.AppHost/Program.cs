@@ -36,6 +36,15 @@ if (builder.ExecutionContext.IsRunMode)
 IResourceBuilder<PostgresDatabaseResource> janusDb = postgres
     .AddDatabase("JanusDb", databaseName: "janus");
 
+/*
+ * Mailpit принимает письма и никуда их не пересылает: они открываются на его странице, ссылка есть в панели Aspire.
+ * Настройки повторяют секцию Mail приложения Janus.Mail.Worker, поэтому для настоящего почтового сервиса код не меняется.
+ */
+IResourceBuilder<MailPitContainerResource> mailpit = builder
+    .AddMailPit("mailpit")
+    // Обратный поиск имени отправителя внутри контейнера задерживает каждое письмо на 8 секунд.
+    .WithEnvironment("MP_SMTP_DISABLE_RDNS", "true");
+
 IResourceBuilder<DotnetProjectResource> auth = builder
     .AddDotnetProject("auth", "../Janus.Auth/Janus.Auth.csproj")
     .WithReference(janusDb)
@@ -67,5 +76,18 @@ builder
     .WithReference(janusDb)
     .WithEnvironment("AuthApi__Issuer", auth.GetEndpoint("https"))
     .WaitFor(auth);
+
+/*
+ * Отправка ждёт сервер авторизации по той же причине: таблицу очереди создают его миграции.
+ * Только этому приложению нужен почтовый сервер, остальные лишь ставят письма в очередь.
+ */
+builder
+    .AddDotnetProject("mail-worker", "../Janus.Mail.Worker/Janus.Mail.Worker.csproj")
+    .WithReference(janusDb)
+    .WithEnvironment("Mail__Host", mailpit.Resource.Host)
+    .WithEnvironment("Mail__Port", mailpit.Resource.Port)
+    .WithHttpHealthCheck("/health", endpointName: "http")
+    .WaitFor(auth)
+    .WaitFor(mailpit);
 
 await builder.Build().RunAsync();

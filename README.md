@@ -36,6 +36,7 @@
 | Интерфейс входа | Blazor Server + MudBlazor 9.x |
 | База данных | PostgreSQL 18 |
 | ORM | Entity Framework Core 11 |
+| Почта | MailKit; при разработке — Mailpit |
 | Тесты | xUnit v3, Moq |
 
 ---
@@ -54,6 +55,7 @@ Janus/
 │   │   │   ├── Dtoriki.Identity.HostDefault/  — основной и резервный хосты
 │   │   │   ├── Dtoriki.Identity.Data/         — сущности и контексты Identity
 │   │   │   ├── Dtoriki.Identity.Services/     — регистрация и вход по одноразовому токену
+│   │   │   ├── Dtoriki.Mail/                  — отправка писем по SMTP
 │   │   │   ├── Dtoriki.OpenIddict.Data/       — сущности OpenIddict
 │   │   │   └── Dtoriki.Mud.Authentication/    — формы входа и регистрации на MudBlazor
 │   │   └── janus/                             — библиотеки приложения
@@ -61,10 +63,14 @@ Janus/
 │   │       ├── Janus.DataProtection.Data.Migrations/
 │   │       ├── Janus.Identity.Data/           — контекст Identity + OpenIddict
 │   │       ├── Janus.Identity.Data.Migrations/
+│   │       ├── Janus.Mail.Data/               — очередь писем в базе
+│   │       ├── Janus.Mail.Data.Migrations/
+│   │       ├── Janus.Mail.Layout/             — оформление писем
 │   │       └── Janus.Mud/                     — тема, рисунок и каркас страниц входа
 │   └── apps/
 │       ├── Janus.Auth/                        — сервер авторизации (OpenIddict)
 │       ├── Janus.Api.Auth/                    — API управления пользователями
+│       ├── Janus.Mail.Worker/                 — отправка писем из очереди
 │       ├── Janus.Api/                         — REST API (планируется)
 │       └── Janus.Web/                         — Blazor WebAssembly (планируется)
 ├── tests/
@@ -125,6 +131,10 @@ dotnet run --project src/apps/Janus.Auth
 ```bash
 dotnet run --project src/apps/Janus.AppHost
 ```
+
+Для этого нужен Docker. Письма при таком запуске никуда не уходят: их показывает Mailpit, ссылка на него
+есть в панели Aspire. Если сервер авторизации запущен отдельно, письма ждут в базе, пока не запущен
+`Janus.Mail.Worker`; тот отправляет их на порт 1025 этого компьютера.
 
 Как завести первого администратора, описано в разделе
 [Регистрация и первый администратор](./docs/architecture/auth-server.md#регистрация-и-первый-администратор).
