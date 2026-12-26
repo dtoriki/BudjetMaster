@@ -47,6 +47,7 @@
   </Folder>
   <Folder Name="/tests/" />
   <Folder Name="/tests/janus/">
+    <Project Path="tests/janus/Janus.AppHost.Tests/Janus.AppHost.Tests.csproj" />
     <Project Path="tests/janus/Janus.Api.Auth.Tests/Janus.Api.Auth.Tests.csproj" />
     <Project Path="tests/janus/Janus.Auth.Tests/Janus.Auth.Tests.csproj" />
     <Project Path="tests/janus/Janus.Mud.Tests/Janus.Mud.Tests.csproj" />
