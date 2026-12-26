@@ -8,4 +8,8 @@
     <ProjectReference Include="..\..\..\src\libs\core\Dtoriki.Identity.Services\Dtoriki.Identity.Services.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Include="..\..\Shared\CapturingMailQueue.cs" Link="CapturingMailQueue.cs" />
+  </ItemGroup>
+
 </Project>

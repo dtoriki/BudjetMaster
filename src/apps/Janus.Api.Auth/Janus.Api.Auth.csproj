@@ -13,7 +13,10 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\libs\janus\Janus.ServiceDefaults\Janus.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\..\libs\janus\Janus.DataProtection.Data\Janus.DataProtection.Data.csproj" />
     <ProjectReference Include="..\..\libs\janus\Janus.Identity.Data\Janus.Identity.Data.csproj" />
+    <ProjectReference Include="..\..\libs\janus\Janus.Mail.Data\Janus.Mail.Data.csproj" />
+    <ProjectReference Include="..\..\libs\janus\Janus.Mail.Layout\Janus.Mail.Layout.csproj" />
     <ProjectReference Include="..\..\libs\core\Dtoriki.Hosting\Dtoriki.Hosting.csproj" />
     <ProjectReference Include="..\..\libs\core\Dtoriki.Identity.HostDefault\Dtoriki.Identity.HostDefault.csproj" />
     <ProjectReference Include="..\..\libs\core\Dtoriki.Identity.Services\Dtoriki.Identity.Services.csproj" />

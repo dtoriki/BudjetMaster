@@ -35,6 +35,13 @@
                      Disabled="@IsBusy"
                      Class="mb-4" />
 
+        @if (!string.IsNullOrWhiteSpace(ForgotPasswordUrl))
+        {
+            <MudText Typo="Typo.body2" Class="mb-6">
+                <MudLink Href="@ForgotPasswordUrl">Забыли пароль?</MudLink>
+            </MudText>
+        }
+
         <MudButton ButtonType="ButtonType.Submit"
                    Variant="Variant.Filled"
                    Color="Color.Primary"

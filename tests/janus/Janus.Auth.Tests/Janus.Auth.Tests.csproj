@@ -9,4 +9,8 @@
     <ProjectReference Include="..\..\..\src\apps\Janus.Auth\Janus.Auth.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Include="..\..\Shared\CapturingMailQueue.cs" Link="CapturingMailQueue.cs" />
+  </ItemGroup>
+
 </Project>

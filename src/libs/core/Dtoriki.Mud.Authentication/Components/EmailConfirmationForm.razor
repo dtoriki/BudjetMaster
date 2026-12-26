@@ -1,0 +1,49 @@
+@namespace Dtoriki.Mud.Authentication.Components
+
+<MudPaper Class="pa-8" Elevation="4" Width="100%" MaxWidth="420px">
+    <MudText Typo="Typo.h5" HtmlTag="h2" Class="mb-6">@Title</MudText>
+
+    @if (IsConfirmed)
+    {
+        <MudAlert Severity="Severity.Success" Dense="true" role="status">Адрес подтверждён. Теперь через него можно восстановить пароль.</MudAlert>
+    }
+    else if (!HasLink)
+    {
+        <MudAlert Severity="Severity.Error" Dense="true" role="alert">Ссылка неполная. Откройте её из письма целиком.</MudAlert>
+    }
+    else if (LetterMessage is not null)
+    {
+        <MudAlert Severity="@LetterSeverity" Dense="true" role="status">@LetterMessage</MudAlert>
+    }
+    else
+    {
+        @if (IsRejected)
+        {
+            <MudAlert Severity="Severity.Error" Class="mb-6" Dense="true" role="alert">Ссылка недействительна или устарела.</MudAlert>
+        }
+        else
+        {
+            <MudText Typo="Typo.body2" Class="mb-6">Нажмите кнопку, чтобы подтвердить адрес электронной почты.</MudText>
+        }
+
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   FullWidth="true"
+                   Disabled="@IsBusy"
+                   OnClick="@(IsRejected ? SendLetterAsync : ConfirmAsync)">
+            @if (IsBusy)
+            {
+                <MudProgressCircular Class="mr-2" Size="Size.Small" Indeterminate="true" />
+                <text>Подождите…</text>
+            }
+            else if (IsRejected)
+            {
+                <text>Прислать новую ссылку</text>
+            }
+            else
+            {
+                <text>Подтвердить адрес</text>
+            }
+        </MudButton>
+    }
+</MudPaper>

@@ -6,6 +6,7 @@ using Dtoriki.Identity.Services.Sign;
 using Janus.Auth.Seed;
 using Janus.Identity.Data;
 using Microsoft.AspNetCore.DataProtection;
+using Dtoriki.Mail;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Data.Sqlite;
@@ -46,8 +47,11 @@ internal sealed class AuthServerFixture : IAsyncDisposable
     private readonly HttpClient _client;
     private readonly CookieContainer _cookies = new();
 
-    private AuthServerFixture(SqliteConnection connection, IHost host)
+    public CapturingMailQueue MailQueue { get; }
+
+    private AuthServerFixture(SqliteConnection connection, IHost host, CapturingMailQueue mailQueue)
     {
+        MailQueue = mailQueue;
         _connection = connection;
         _host = host;
         _client = host.GetTestServer().CreateClient();
@@ -59,10 +63,11 @@ internal sealed class AuthServerFixture : IAsyncDisposable
         SqliteConnection connection = new("DataSource=:memory:");
         await connection.OpenAsync(cancellationToken);
 
-        IHost host = BuildHost(connection);
+        CapturingMailQueue mailQueue = new();
+        IHost host = BuildHost(connection, mailQueue);
         await InitializeAsync(host, cancellationToken);
 
-        return new AuthServerFixture(connection, host);
+        return new AuthServerFixture(connection, host, mailQueue);
     }
 
     public static string BuildAuthorizeUri(string extraQuery = "", string scope = "openid profile budget-api")
@@ -172,7 +177,7 @@ internal sealed class AuthServerFixture : IAsyncDisposable
         return JsonElement.Parse(await response.Content.ReadAsStringAsync(cancellationToken));
     }
 
-    private static IHost BuildHost(SqliteConnection connection)
+    private static IHost BuildHost(SqliteConnection connection, CapturingMailQueue mailQueue)
     {
         Dictionary<string, string?> settings = new()
         {
@@ -201,6 +206,7 @@ internal sealed class AuthServerFixture : IAsyncDisposable
                     services.RemoveAll<DbContextOptions<JanusIdentityContext>>();
                     services.RemoveAll<IDbContextOptionsConfiguration<JanusIdentityContext>>();
                     services.AddDbContext<JanusIdentityContext>(options => options.UseSqlite(connection));
+                    services.AddSingleton<IMailQueue>(mailQueue);
                     services.AddSingleton<IDataProtectionProvider, EphemeralDataProtectionProvider>();
                 }))
             .Build();

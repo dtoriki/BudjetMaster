@@ -4,8 +4,12 @@ using Dtoriki.Identity.Services.DependencyInjection;
 using Dtoriki.Identity.Services.Errors;
 using Janus.Api.Auth.Authorization;
 using Janus.Api.Auth.Options;
+using Janus.DataProtection.Data;
+using Janus.DataProtection.Data.DependencyInjection;
 using Janus.Identity.Data;
 using Janus.Identity.Data.DependencyInjection;
+using Janus.Mail.Data.DependencyInjection;
+using Janus.Mail.Layout.DependencyInjection;
 using Janus.ServiceDefaults;
 using Microsoft.AspNetCore.Authorization;
 using OpenIddict.Validation.AspNetCore;
@@ -51,9 +55,25 @@ public sealed class AppStartup
 
         services.AddJanusIdentityData(_configuration);
 
+        /*
+         * Ссылку из письма проверяет сервер авторизации, поэтому код в ней должен быть защищён его ключами.
+         * Они лежат в той же базе, и для них нужно то же имя приложения.
+         */
+        services.AddJanusDataProtection(_configuration, JanusDataProtectionDefaults.APPLICATION_NAME);
+
         ConfigureIdentity(services);
         ConfigureAuthentication(services, options);
         ConfigureAuthorization(services);
+
+        services.AddJanusMailQueue(_configuration);
+        services.AddJanusMailLayout();
+        services.AddAccountMail(
+            mail =>
+            {
+                mail.ProductName = JanusApplication.NAME;
+                mail.BaseUrl = options.Issuer;
+            },
+            _configuration);
 
         services.AddCors(cors => cors.AddDefaultPolicy(policy => policy
             .WithOrigins(options.AllowedOrigins)
@@ -107,7 +127,9 @@ public sealed class AppStartup
             .AddIdentityCore<IdentityUserEntity>(options => options.ApplyJanusRules())
             .AddRoles<IdentityRoleEntity>()
             .AddIdentityContextStores<JanusIdentityContext>()
-            .AddErrorDescriber<RussianIdentityErrorDescriber>();
+            .AddErrorDescriber<RussianIdentityErrorDescriber>()
+            .AddAccountTokenProviders()
+            .AddNewPasswordValidator();
 
         services.AddIdentityRegisterServices();
     }

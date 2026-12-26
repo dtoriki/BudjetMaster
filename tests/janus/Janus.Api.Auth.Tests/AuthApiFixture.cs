@@ -6,6 +6,8 @@ using Dtoriki.Identity.Data.Entities;
 using Dtoriki.Identity.Services.Register;
 using Dtoriki.Identity.Services.Results;
 using Janus.Identity.Data;
+using Dtoriki.Mail;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.TestHost;
@@ -44,8 +46,11 @@ internal sealed class AuthApiFixture : IAsyncDisposable
 
     public Guid UserId { get; private set; }
 
-    private AuthApiFixture(SqliteConnection connection, IHost host, RsaSecurityKey signingKey)
+    public CapturingMailQueue MailQueue { get; }
+
+    private AuthApiFixture(SqliteConnection connection, IHost host, RsaSecurityKey signingKey, CapturingMailQueue mailQueue)
     {
+        MailQueue = mailQueue;
         _connection = connection;
         _host = host;
         _signingKey = signingKey;
@@ -59,7 +64,9 @@ internal sealed class AuthApiFixture : IAsyncDisposable
         await connection.OpenAsync(cancellationToken);
 
         RsaSecurityKey signingKey = new(RSA.Create(2048)) { KeyId = "test-key" };
-        AuthApiFixture fixture = new(connection, await StartHostAsync(connection, signingKey, cancellationToken), signingKey);
+        CapturingMailQueue mailQueue = new();
+        IHost host = await StartHostAsync(connection, signingKey, mailQueue, cancellationToken);
+        AuthApiFixture fixture = new(connection, host, signingKey, mailQueue);
 
         await fixture.ExecuteAsync(async provider =>
         {
@@ -150,7 +157,11 @@ internal sealed class AuthApiFixture : IAsyncDisposable
         _signingKey.Rsa.Dispose();
     }
 
-    private static async Task<IHost> StartHostAsync(SqliteConnection connection, RsaSecurityKey signingKey, CancellationToken cancellationToken)
+    private static async Task<IHost> StartHostAsync(
+        SqliteConnection connection,
+        RsaSecurityKey signingKey,
+        CapturingMailQueue mailQueue,
+        CancellationToken cancellationToken)
     {
         Dictionary<string, string?> settings = new()
         {
@@ -176,6 +187,8 @@ internal sealed class AuthApiFixture : IAsyncDisposable
                     services.RemoveAll<DbContextOptions<JanusIdentityContext>>();
                     services.RemoveAll<IDbContextOptionsConfiguration<JanusIdentityContext>>();
                     services.AddDbContext<JanusIdentityContext>(options => options.UseSqlite(connection));
+                    services.AddSingleton<IMailQueue>(mailQueue);
+                    services.AddSingleton<IDataProtectionProvider, EphemeralDataProtectionProvider>();
                     services.Configure<OpenIddictValidationOptions>(options => options.Configuration = configuration);
                 }))
             .Build();

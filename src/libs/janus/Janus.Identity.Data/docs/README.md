@@ -44,6 +44,8 @@
 
 - `JanusIdentityDbConnection` — параметры подключения к базе данных сервера авторизации. Имя секции конфигурации по умолчанию — `JanusDb` (константа `SECTION_NAME`).
 
+- `JanusApplication` — название приложения.
+
 - `JanusRoles` — имена ролей приложения: `ADMINISTRATOR`.
 
 - `JanusScopes` — имена областей доступа: `BUDGET_API` и `AUTH_API`.

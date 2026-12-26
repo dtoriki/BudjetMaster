@@ -7,9 +7,12 @@ using Dtoriki.Mud.Authentication.DependencyInjection;
 using Dtoriki.OpenIddict.Data.DependencyInjection;
 using Janus.Auth.Options;
 using Janus.Auth.Seed;
+using Janus.DataProtection.Data;
 using Janus.DataProtection.Data.DependencyInjection;
 using Janus.Identity.Data;
 using Janus.Identity.Data.DependencyInjection;
+using Janus.Mail.Data.DependencyInjection;
+using Janus.Mail.Layout.DependencyInjection;
 using Janus.ServiceDefaults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.SignalR;
@@ -31,7 +34,6 @@ namespace Janus.Auth;
 /// <exception cref="InvalidOperationException"/>
 public sealed class AppStartup
 {
-    private const string DATA_PROTECTION_APPLICATION_NAME = "Janus.Auth";
     private const string LOGIN_PATH = "/login";
     private const string ACCESS_DENIED_PATH = "/access-denied";
 
@@ -71,7 +73,7 @@ public sealed class AppStartup
          * Ключи хранятся в базе в открытом виде: шифрование подключается здесь же методом
          * ProtectKeysWithCertificate, когда для рабочей среды появятся сертификаты.
          */
-        services.AddJanusDataProtection(_configuration, DATA_PROTECTION_APPLICATION_NAME);
+        services.AddJanusDataProtection(_configuration, JanusDataProtectionDefaults.APPLICATION_NAME);
 
         ConfigureIdentity(services);
         ConfigureOpenIddict(services, authServerOptions);
@@ -79,6 +81,15 @@ public sealed class AppStartup
 
         services.AddIdentityRegisterServices();
         services.AddSelfRegistration(_configuration);
+        services.AddJanusMailQueue(_configuration);
+        services.AddJanusMailLayout();
+        services.AddAccountMail(
+            options =>
+            {
+                options.ProductName = JanusApplication.NAME;
+                options.BaseUrl = authServerOptions.Issuer;
+            },
+            _configuration);
         services.AddMudBlazorAuthentication(_configuration, options => options.LoginUrl = LOGIN_PATH);
 
         services.AddSingleton<OpenIddictSeeder>();
@@ -164,7 +175,9 @@ public sealed class AppStartup
             .AddIdentity<IdentityUserEntity, IdentityRoleEntity>(options => options.ApplyJanusRules())
             .AddIdentityContextStores<JanusIdentityContext>()
             .AddErrorDescriber<RussianIdentityErrorDescriber>()
-            .AddDefaultTokenProviders();
+            .AddDefaultTokenProviders()
+            .AddAccountTokenProviders()
+            .AddNewPasswordValidator();
 
         services.ConfigureApplicationCookie(options =>
         {

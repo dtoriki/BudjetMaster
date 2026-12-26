@@ -22,6 +22,8 @@
     <ProjectReference Include="..\..\src\libs\janus\Janus.DataProtection.Data.Migrations\Janus.DataProtection.Data.Migrations.csproj" />
     <ProjectReference Include="..\..\src\libs\janus\Janus.Identity.Data\Janus.Identity.Data.csproj" />
     <ProjectReference Include="..\..\src\libs\janus\Janus.Identity.Data.Migrations\Janus.Identity.Data.Migrations.csproj" />
+    <ProjectReference Include="..\..\src\libs\janus\Janus.Mail.Data\Janus.Mail.Data.csproj" />
+    <ProjectReference Include="..\..\src\libs\janus\Janus.Mail.Data.Migrations\Janus.Mail.Data.Migrations.csproj" />
   </ItemGroup>
 
 </Project>

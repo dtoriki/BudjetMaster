@@ -345,6 +345,7 @@ healthchecksdb
 
 /src/libs/janus/Janus.DataProtection.Data.Migrations/Migrations/JanusDataProtectionContextModelSnapshot.cs
 /src/libs/janus/Janus.Identity.Data.Migrations/Migrations/JanusIdentityContextModelSnapshot.cs
+/src/libs/janus/Janus.Mail.Data.Migrations/Migrations/JanusMailContextModelSnapshot.cs
 
 # Путь к AppHost: Aspire CLI создаёт этот файл сам при запуске
 aspire.config.json

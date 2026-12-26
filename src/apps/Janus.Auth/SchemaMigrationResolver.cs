@@ -1,6 +1,7 @@
 using Dtoriki.Hosting;
 using Janus.DataProtection.Data;
 using Janus.Identity.Data;
+using Janus.Mail.Data;
 using Microsoft.EntityFrameworkCore;
 
 namespace Janus.Auth;
@@ -26,5 +27,9 @@ internal sealed class SchemaMigrationResolver : ISchemaMigrationResolver
         JanusDataProtectionContext dataProtectionContext = serviceProvider.GetRequiredService<JanusDataProtectionContext>();
 
         await dataProtectionContext.Database.MigrateAsync(cancellationToken).ConfigureAwait(false);
+
+        JanusMailContext mailContext = serviceProvider.GetRequiredService<JanusMailContext>();
+
+        await mailContext.Database.MigrateAsync(cancellationToken).ConfigureAwait(false);
     }
 }

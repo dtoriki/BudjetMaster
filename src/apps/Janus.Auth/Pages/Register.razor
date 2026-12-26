@@ -9,7 +9,7 @@
 <AuthenticationFrame>
     <ChildContent>
         <RegistrationForm ReturnUrl="@ReturnUrl"
-                          PasswordHint="Не менее 12 символов: строчные и заглавные латинские буквы, цифры и другие знаки." />
+                          PasswordHint="@PasswordRules.HINT" />
     </ChildContent>
     <Footer>
         Уже есть учётная запись? <MudLink Href="@LoginUrl">Войти</MudLink>

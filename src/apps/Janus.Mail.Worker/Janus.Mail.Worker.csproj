@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <UserSecretsId>janus-mail-worker</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\libs\janus\Janus.ServiceDefaults\Janus.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\..\libs\janus\Janus.DataProtection.Data\Janus.DataProtection.Data.csproj" />
+    <ProjectReference Include="..\..\libs\janus\Janus.Mail.Data\Janus.Mail.Data.csproj" />
+    <ProjectReference Include="..\..\libs\core\Dtoriki.Hosting\Dtoriki.Hosting.csproj" />
+    <ProjectReference Include="..\..\libs\core\Dtoriki.Identity.HostDefault\Dtoriki.Identity.HostDefault.csproj" />
+    <ProjectReference Include="..\..\libs\core\Dtoriki.Mail\Dtoriki.Mail.csproj" />
+  </ItemGroup>
+
+  <!-- Конфигурация встраивается в сборку и читается потоком, поэтому не зависит от рабочего каталога процесса. -->
+  <ItemGroup>
+    <Content Remove="appsettings*.json" />
+    <EmbeddedResource Include="appsettings.json" />
+    <EmbeddedResource Include="appsettings.Development.json" />
+    <EmbeddedResource Include="appsettings.Staging.json" />
+    <EmbeddedResource Include="appsettings.Production.json" />
+  </ItemGroup>
+
+</Project>
